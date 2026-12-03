@@ -2476,10 +2476,25 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('flumea_notifications_master_enabled', true);
     await prefs.setBool(key, value);
+    if (key == 'flumea_notify_habits') {
+      if (value) {
+        await FlumeaNotificationService.instance.syncHabitReminders(
+          hasHabits: true,
+          allHabitsCompleted: false,
+        );
+      } else {
+        await FlumeaNotificationService.instance.syncHabitReminders(
+          hasHabits: false,
+          allHabitsCompleted: false,
+        );
+      }
+    }
     if (key == 'flumea_notify_water') {
       if (value) {
         for (var i = 0; i < _waterTimes.length && i < 20; i++) {
-          await FlumeaNotificationService.instance.scheduleWaterReminder(_waterTimes[i]);
+          await FlumeaNotificationService.instance.scheduleWaterReminder(
+            _waterTimes[i], reminderIndex: i,
+          );
         }
       } else {
         await FlumeaNotificationService.instance.cancelWaterReminder();
@@ -2553,7 +2568,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (_water) {
       await FlumeaNotificationService.instance.cancelWaterReminder();
       for (var i = 0; i < _waterTimes.length && i < 20; i++) {
-        await FlumeaNotificationService.instance.scheduleWaterReminder(_waterTimes[i]);
+        await FlumeaNotificationService.instance.scheduleWaterReminder(
+            _waterTimes[i], reminderIndex: i,
+          );
       }
     }
   }
@@ -2578,7 +2595,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (_water) {
       await FlumeaNotificationService.instance.cancelWaterReminder();
       for (var i = 0; i < _waterTimes.length && i < 20; i++) {
-        await FlumeaNotificationService.instance.scheduleWaterReminder(_waterTimes[i]);
+        await FlumeaNotificationService.instance.scheduleWaterReminder(
+            _waterTimes[i], reminderIndex: i,
+          );
       }
     }
   }
