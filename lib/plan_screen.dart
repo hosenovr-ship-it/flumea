@@ -323,6 +323,16 @@ class _PlanScreenState extends State<PlanScreen> {
         })
         .eq('id', id)
         .eq('user_id', userId);
+    final taskIndex = tasks.indexWhere((task) => _safeString(task['id']) == id);
+    if (taskIndex != -1) {
+      final task = tasks[taskIndex];
+      await FlumeaNotificationService.instance.scheduleTaskReminder(
+        taskId: id,
+        title: _safeString(task['title']),
+        time: _safeString(task['time']),
+        dueDate: _dateKey(date),
+      );
+    }
   }
 
   Future<void> _loadTasks() async {
@@ -555,6 +565,21 @@ class _PlanScreenState extends State<PlanScreen> {
       // مكتملة تلقائياً في اليوم التالي.
       await _setHabitDailyState(id, date, newValue);
 
+      final today = DateTime.now();
+      if (_dateKey(date) == _dateKey(today)) {
+        final dailyStates = <bool>[];
+        for (final item in habits) {
+          final habitId = _safeString(item['id']);
+          if (habitId.isNotEmpty) {
+            dailyStates.add(await _getHabitDailyState(habitId, today));
+          }
+        }
+        await FlumeaNotificationService.instance.syncHabitReminders(
+          hasHabits: dailyStates.isNotEmpty,
+          allHabitsCompleted: dailyStates.isNotEmpty && dailyStates.every((v) => v),
+        );
+      }
+
       // نبقي حالة habits متوافقة مع البيانات القديمة، لكن واجهة
       // الخطة تعتمد على السجل اليومي أعلاه.
       try {
@@ -660,6 +685,16 @@ class _PlanScreenState extends State<PlanScreen> {
         id: id,
         completed: newValue,
       );
+      if (newValue) {
+        await FlumeaNotificationService.instance.cancelTaskReminder(id);
+      } else {
+        await FlumeaNotificationService.instance.scheduleTaskReminder(
+          taskId: id,
+          title: _safeString(task['title']),
+          time: _safeString(task['time']),
+          dueDate: _safeString(task['due_date']),
+        );
+      }
 
       await _loadActiveDays();
 
@@ -708,6 +743,7 @@ class _PlanScreenState extends State<PlanScreen> {
 
     try {
       await _taskService.deleteTask(id);
+      await FlumeaNotificationService.instance.cancelTaskReminder(id);
 
       if (!mounted) {
         return;
@@ -2465,6 +2501,13 @@ class _PlanScreenState extends State<PlanScreen> {
                                               });
 
                                               await _loadActiveDays();
+                                              await FlumeaNotificationService.instance
+                                                  .scheduleTaskReminder(
+                                                taskId: id,
+                                                title: _safeString(updatedTask['title']),
+                                                time: _safeString(updatedTask['time']),
+                                                dueDate: _safeString(updatedTask['due_date']),
+                                              );
 
                                               if (!mounted) return;
                                               if (!dialogContext.mounted) return;
@@ -2488,6 +2531,13 @@ class _PlanScreenState extends State<PlanScreen> {
                                                 tasks.add(newTask);
                                                 _isSavingTask = false;
                                               });
+                                              await FlumeaNotificationService.instance
+                                                  .scheduleTaskReminder(
+                                                taskId: _safeString(newTask['id']),
+                                                title: _safeString(newTask['title']),
+                                                time: _safeString(newTask['time']),
+                                                dueDate: _safeString(newTask['due_date']),
+                                              );
 
                                               if (!dialogContext.mounted) return;
                                               Navigator.of(dialogContext).pop();
