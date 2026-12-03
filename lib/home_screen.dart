@@ -223,13 +223,6 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       }
 
-      if (newValue) {
-        await FlumeaNotificationService.instance.show(
-          title: 'تم إكمال المهمة! 📝',
-          body: 'أحسنت! استمر في تنفيذ مهامك اليومية.',
-          type: FlumeaNotificationType.task,
-        );
-      }
     } catch (e) {
       if (!mounted) return;
       setState(() => task['completed'] = oldValue);
@@ -300,13 +293,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 _habitCompleted[item['id']?.toString()] == true),
       );
 
-      if (newValue) {
-        await FlumeaNotificationService.instance.show(
-          title: 'تم إكمال العادة اليومية! 🎯',
-          body: 'أحسنت! استمر على هذا التقدم.',
-          type: FlumeaNotificationType.habit,
-        );
-      }
     } catch (e) {
       if (!mounted) return;
       setState(() => _habitCompleted[habitId] = oldValue);
