@@ -315,7 +315,9 @@ class FlumeaNotificationService {
     var hour = int.tryParse(match.group(1)!);
     final minute = int.tryParse(match.group(2)!);
     if (hour == null || minute == null || hour < 0 || hour > 23 ||
-        minute < 0 || minute > 59) return null;
+        minute < 0 || minute > 59) {
+      return null;
+    }
     final isPm = text.contains('م') || text.contains('pm');
     final isAm = text.contains('ص') || text.contains('am');
     if (isPm && hour < 12) hour += 12;
