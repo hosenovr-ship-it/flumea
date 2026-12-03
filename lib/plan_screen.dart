@@ -610,13 +610,6 @@ class _PlanScreenState extends State<PlanScreen> {
 
       await _loadActiveDays();
 
-      if (newValue) {
-        await FlumeaNotificationService.instance.show(
-          title: 'تم إكمال العادة اليومية! 🎯',
-          body: 'أحسنت! استمر على هذا التقدم.',
-          type: FlumeaNotificationType.habit,
-        );
-      }
     } catch (error) {
       if (!mounted) {
         return;
@@ -715,13 +708,6 @@ class _PlanScreenState extends State<PlanScreen> {
 
       await _loadActiveDays();
 
-      if (newValue) {
-        await FlumeaNotificationService.instance.show(
-          title: 'تم إكمال المهمة! 📝',
-          body: 'أحسنت! استمر في تنفيذ مهامك اليومية.',
-          type: FlumeaNotificationType.task,
-        );
-      }
     } catch (error) {
       if (!mounted) {
         return;
@@ -2564,13 +2550,6 @@ class _PlanScreenState extends State<PlanScreen> {
                                                 'تم حفظ المهمة بنجاح ✅',
                                               );
 
-                                              await FlumeaNotificationService
-                                                  .instance
-                                                  .show(
-                                                title: 'لديك مهمة جديدة! 📝',
-                                                body: 'حان وقت تنفيذ مهمتك التالية.',
-                                                type: FlumeaNotificationType.task,
-                                              );
                                             }
                                           } catch (error) {
                                             if (!mounted) {
@@ -3578,11 +3557,6 @@ class _PlanScreenState extends State<PlanScreen> {
                                     'تم حفظ العادة بنجاح ✅',
                                   );
 
-                                  await FlumeaNotificationService.instance.show(
-                                    title: 'تذكير بالعادات 📈',
-                                    body: 'تمت إضافة عادة جديدة إلى خطتك اليومية.',
-                                    type: FlumeaNotificationType.habit,
-                                  );
                                 }
                               } catch (error) {
                                 if (!mounted) {
