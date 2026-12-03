@@ -184,6 +184,21 @@ class _HomeScreenState extends State<HomeScreen> {
         ..addAll(mealCalories);
       _loading = false;
     });
+    await FlumeaNotificationService.instance.syncHabitReminders(
+      hasHabits: habits.isNotEmpty,
+      allHabitsCompleted: habits.isNotEmpty &&
+          habits.every((habit) => completedMap[habit['id']?.toString()] == true),
+    );
+    for (final task in tasks) {
+      if (task['completed'] != true) {
+        await FlumeaNotificationService.instance.scheduleTaskReminder(
+          taskId: task['id']?.toString() ?? '',
+          title: task['title']?.toString() ?? '',
+          time: task['time']?.toString() ?? '',
+          dueDate: task['due_date']?.toString() ?? _today(),
+        );
+      }
+    }
   }
 
   Future<void> _toggleTask(Map<String, dynamic> task) async {
@@ -197,6 +212,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
     try {
       await _supabase.from('tasks').update({'completed': newValue}).eq('id', id);
+      if (newValue) {
+        await FlumeaNotificationService.instance.cancelTaskReminder(id);
+      } else {
+        await FlumeaNotificationService.instance.scheduleTaskReminder(
+          taskId: id,
+          title: task['title']?.toString() ?? '',
+          time: task['time']?.toString() ?? '',
+          dueDate: task['due_date']?.toString() ?? _today(),
+        );
+      }
 
       if (newValue) {
         await FlumeaNotificationService.instance.show(
@@ -267,6 +292,13 @@ class _HomeScreenState extends State<HomeScreen> {
       } catch (logError) {
         debugPrint('FLUMEA optional habit log error: $logError');
       }
+
+      await FlumeaNotificationService.instance.syncHabitReminders(
+        hasHabits: _habits.isNotEmpty,
+        allHabitsCompleted: _habits.isNotEmpty &&
+            _habits.every((item) =>
+                _habitCompleted[item['id']?.toString()] == true),
+      );
 
       if (newValue) {
         await FlumeaNotificationService.instance.show(
