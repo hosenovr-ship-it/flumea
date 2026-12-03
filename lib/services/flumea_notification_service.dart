@@ -67,18 +67,25 @@ class FlumeaNotificationService {
           (prefs.getBool('flumea_notify_water') ?? false)) {
         final savedTimes = prefs.getStringList('flumea_water_times') ?? <String>[];
         if (savedTimes.isNotEmpty) {
-          for (var i = 0; i < savedTimes.length && i < 20; i++) {
-            final parts = savedTimes[i].split(':');
+          final parsedTimes = <TimeOfDay>[];
+          for (final savedTime in savedTimes.take(20)) {
+            final parts = savedTime.split(':');
             if (parts.length != 2) continue;
             final hour = int.tryParse(parts[0]);
             final minute = int.tryParse(parts[1]);
-            if (hour == null || minute == null || hour < 0 || hour > 23 || minute < 0 || minute > 59) continue;
-            await scheduleWaterReminder(TimeOfDay(hour: hour, minute: minute), reminderIndex: i);
+            if (hour == null || minute == null ||
+                hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+              continue;
+            }
+            parsedTimes.add(TimeOfDay(hour: hour, minute: minute));
           }
+          await syncWaterReminders(parsedTimes);
         } else {
           final hour = prefs.getInt('flumea_water_hour') ?? 9;
           final minute = prefs.getInt('flumea_water_minute') ?? 0;
-          await scheduleWaterReminder(TimeOfDay(hour: hour, minute: minute));
+          await syncWaterReminders(<TimeOfDay>[
+            TimeOfDay(hour: hour, minute: minute),
+          ]);
         }
       }
     } catch (_) {
@@ -183,6 +190,31 @@ class FlumeaNotificationService {
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
     );
+  }
+
+  /// يستبدل جميع مواعيد الماء بالمواعيد الحالية دون ترك مواعيد قديمة.
+  Future<void> syncWaterReminders(List<TimeOfDay> times) async {
+    await initialize();
+    if (!_initialized) return;
+
+    await cancelWaterReminder();
+    if (!await _isEnabled(FlumeaNotificationType.water)) return;
+
+    final prefs = await SharedPreferences.getInstance();
+    final normalized = times.take(20).toList()
+      ..sort((a, b) =>
+          (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute));
+
+    await prefs.setStringList(
+      'flumea_water_times',
+      normalized.map((time) =>
+          '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}'
+      ).toList(),
+    );
+
+    for (var i = 0; i < normalized.length; i++) {
+      await scheduleWaterReminder(normalized[i], reminderIndex: i);
+    }
   }
 
   Future<void> cancelWaterReminder({int? reminderIndex}) async {
