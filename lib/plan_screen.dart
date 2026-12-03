@@ -402,6 +402,23 @@ class _PlanScreenState extends State<PlanScreen> {
         }
       }
 
+      // أعد جدولة كل المهام المستقبلية غير المكتملة عند فتح صفحة الخطة،
+      // حتى تبقى تذكيرات المهام محفوظة حتى لو أُنشئت من جلسة سابقة.
+      for (final task in allTasks) {
+        final taskId = _safeString(task['id']);
+        if (taskId.isEmpty) continue;
+        if (!_safeBool(task['completed'])) {
+          await FlumeaNotificationService.instance.scheduleTaskReminder(
+            taskId: taskId,
+            title: _safeString(task['title']),
+            time: _safeString(task['time']),
+            dueDate: _safeString(task['due_date']),
+          );
+        } else {
+          await FlumeaNotificationService.instance.cancelTaskReminder(taskId);
+        }
+      }
+
       final selectedDateKey = _dateKey(_selectedDate);
       final selectedTasks = allTasks.where((task) {
         return _safeString(task['due_date']) == selectedDateKey;
