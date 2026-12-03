@@ -65,9 +65,21 @@ class FlumeaNotificationService {
       final prefs = await SharedPreferences.getInstance();
       if ((prefs.getBool('flumea_notifications_master_enabled') ?? true) &&
           (prefs.getBool('flumea_notify_water') ?? false)) {
-        final hour = prefs.getInt('flumea_water_hour') ?? 9;
-        final minute = prefs.getInt('flumea_water_minute') ?? 0;
-        await scheduleWaterReminder(TimeOfDay(hour: hour, minute: minute));
+        final savedTimes = prefs.getStringList('flumea_water_times') ?? <String>[];
+        if (savedTimes.isNotEmpty) {
+          for (var i = 0; i < savedTimes.length && i < 20; i++) {
+            final parts = savedTimes[i].split(':');
+            if (parts.length != 2) continue;
+            final hour = int.tryParse(parts[0]);
+            final minute = int.tryParse(parts[1]);
+            if (hour == null || minute == null || hour < 0 || hour > 23 || minute < 0 || minute > 59) continue;
+            await scheduleWaterReminder(TimeOfDay(hour: hour, minute: minute), reminderIndex: i);
+          }
+        } else {
+          final hour = prefs.getInt('flumea_water_hour') ?? 9;
+          final minute = prefs.getInt('flumea_water_minute') ?? 0;
+          await scheduleWaterReminder(TimeOfDay(hour: hour, minute: minute));
+        }
       }
     } catch (_) {
       // لا نوقف التطبيق إذا تعذر تشغيل الإشعارات.
@@ -132,8 +144,9 @@ class FlumeaNotificationService {
 
 
   static const int _waterReminderId = 730041;
+  static const int _waterReminderIdLimit = 730060;
 
-  Future<void> scheduleWaterReminder(TimeOfDay time) async {
+  Future<void> scheduleWaterReminder(TimeOfDay time, {int reminderIndex = 0}) async {
     await initialize();
     if (!_initialized) return;
     final prefs = await SharedPreferences.getInstance();
@@ -162,7 +175,7 @@ class FlumeaNotificationService {
       ),
     );
     await _plugin.zonedSchedule(
-      id: _waterReminderId,
+      id: _waterReminderId + reminderIndex,
       title: 'حان وقت شرب الماء 💧',
       body: 'خذ لحظة واشرب بعض الماء لتحافظ على ترطيبك.',
       scheduledDate: scheduled,
@@ -172,9 +185,142 @@ class FlumeaNotificationService {
     );
   }
 
-  Future<void> cancelWaterReminder() async {
+  Future<void> cancelWaterReminder({int? reminderIndex}) async {
     await initialize();
-    await _plugin.cancel(id: _waterReminderId);
+    if (reminderIndex != null) {
+      await _plugin.cancel(id: _waterReminderId + reminderIndex);
+      return;
+    }
+    for (var id = _waterReminderId; id <= _waterReminderIdLimit; id++) {
+      await _plugin.cancel(id: id);
+    }
+  }
+
+  static const int _habitReminderIdStart = 730061;
+  static const List<TimeOfDay> _habitReminderTimes = <TimeOfDay>[
+    TimeOfDay(hour: 7, minute: 0),
+    TimeOfDay(hour: 11, minute: 0),
+    TimeOfDay(hour: 15, minute: 0),
+  ];
+
+  /// يزامن تذكيرات العادات: إذا اكتملت كل العادات اليوم تبدأ التذكيرات غداً.
+  Future<void> syncHabitReminders({
+    required bool hasHabits,
+    required bool allHabitsCompleted,
+  }) async {
+    await initialize();
+    if (!_initialized) return;
+    for (var i = 0; i < _habitReminderTimes.length; i++) {
+      await _plugin.cancel(id: _habitReminderIdStart + i);
+    }
+    if (!hasHabits || !await _isEnabled(FlumeaNotificationType.habit)) return;
+    if (Platform.isAndroid) {
+      final android = _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      final granted = await android?.requestNotificationsPermission();
+      if (granted == false) return;
+    }
+
+    final now = tz.TZDateTime.now(tz.local);
+    for (var i = 0; i < _habitReminderTimes.length; i++) {
+      final time = _habitReminderTimes[i];
+      var scheduled = tz.TZDateTime(
+        tz.local, now.year, now.month, now.day, time.hour, time.minute,
+      );
+      if (allHabitsCompleted || !scheduled.isAfter(now)) {
+        scheduled = scheduled.add(const Duration(days: 1));
+      }
+      await _plugin.zonedSchedule(
+        id: _habitReminderIdStart + i,
+        title: 'حان وقت عاداتك اليومية 🎯',
+        body: 'خصص دقائق لإنجاز عاداتك والمحافظة على تقدمك.',
+        scheduledDate: scheduled,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'flumea_habit_reminders', 'تذكيرات العادات',
+            channelDescription: 'تذكيرات يومية لمتابعة العادات.',
+            importance: Importance.high, priority: Priority.high,
+            playSound: true, enableVibration: true,
+          ),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    }
+  }
+
+  static const int _taskReminderIdStart = 731000;
+
+  int _taskNotificationId(String taskId) {
+    var hash = 0;
+    for (final unit in taskId.codeUnits) {
+      hash = (hash * 31 + unit) & 0x7fffffff;
+    }
+    return _taskReminderIdStart + (hash % 100000);
+  }
+
+  Future<void> scheduleTaskReminder({
+    required String taskId,
+    required String title,
+    required String time,
+    required String dueDate,
+  }) async {
+    await initialize();
+    if (!_initialized || taskId.isEmpty) return;
+    final id = _taskNotificationId(taskId);
+    await _plugin.cancel(id: id);
+    if (!await _isEnabled(FlumeaNotificationType.task)) return;
+    if (Platform.isAndroid) {
+      final android = _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      final granted = await android?.requestNotificationsPermission();
+      if (granted == false) return;
+    }
+    final parsedTime = _parseTaskTime(time);
+    final parsedDate = DateTime.tryParse(dueDate);
+    if (parsedTime == null || parsedDate == null) return;
+    final now = tz.TZDateTime.now(tz.local);
+    final scheduled = tz.TZDateTime(
+      tz.local, parsedDate.year, parsedDate.month, parsedDate.day,
+      parsedTime.hour, parsedTime.minute,
+    );
+    if (!scheduled.isAfter(now)) return;
+    await _plugin.zonedSchedule(
+      id: id,
+      title: 'موعد مهمتك 📝',
+      body: 'حان وقت تنفيذ: $title',
+      scheduledDate: scheduled,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'flumea_task_reminders', 'تذكيرات المهام',
+          channelDescription: 'تنبيهات في الوقت المحدد للمهام.',
+          importance: Importance.high, priority: Priority.high,
+          playSound: true, enableVibration: true,
+        ),
+      ),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    );
+  }
+
+  Future<void> cancelTaskReminder(String taskId) async {
+    await initialize();
+    if (taskId.isEmpty) return;
+    await _plugin.cancel(id: _taskNotificationId(taskId));
+  }
+
+  TimeOfDay? _parseTaskTime(String value) {
+    final text = value.trim().toLowerCase();
+    final match = RegExp(r'(\d{1,2}):(\d{2})').firstMatch(text);
+    if (match == null) return null;
+    var hour = int.tryParse(match.group(1)!);
+    final minute = int.tryParse(match.group(2)!);
+    if (hour == null || minute == null || hour < 0 || hour > 23 ||
+        minute < 0 || minute > 59) return null;
+    final isPm = text.contains('م') || text.contains('pm');
+    final isAm = text.contains('ص') || text.contains('am');
+    if (isPm && hour < 12) hour += 12;
+    if (isAm && hour == 12) hour = 0;
+    return TimeOfDay(hour: hour, minute: minute);
   }
 
   Future<void> cancelAllNotifications() async {
