@@ -2491,11 +2491,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
     if (key == 'flumea_notify_water') {
       if (value) {
-        for (var i = 0; i < _waterTimes.length && i < 20; i++) {
-          await FlumeaNotificationService.instance.scheduleWaterReminder(
-            _waterTimes[i], reminderIndex: i,
-          );
-        }
+        await FlumeaNotificationService.instance.syncWaterReminders(_waterTimes);
       } else {
         await FlumeaNotificationService.instance.cancelWaterReminder();
       }
@@ -2566,12 +2562,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     await prefs.setInt('flumea_water_hour', _waterTime.hour);
     await prefs.setInt('flumea_water_minute', _waterTime.minute);
     if (_water) {
-      await FlumeaNotificationService.instance.cancelWaterReminder();
-      for (var i = 0; i < _waterTimes.length && i < 20; i++) {
-        await FlumeaNotificationService.instance.scheduleWaterReminder(
-            _waterTimes[i], reminderIndex: i,
-          );
-      }
+      await FlumeaNotificationService.instance.syncWaterReminders(_waterTimes);
     }
   }
 
@@ -2593,12 +2584,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }).toList();
     await prefs.setStringList('flumea_water_times', savedTimes);
     if (_water) {
-      await FlumeaNotificationService.instance.cancelWaterReminder();
-      for (var i = 0; i < _waterTimes.length && i < 20; i++) {
-        await FlumeaNotificationService.instance.scheduleWaterReminder(
-            _waterTimes[i], reminderIndex: i,
-          );
-      }
+      await FlumeaNotificationService.instance.syncWaterReminders(_waterTimes);
     }
   }
 
