@@ -37,8 +37,14 @@ class FlumeaBottomNavigation extends StatelessWidget {
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (_) => page,
+      PageRouteBuilder<void>(
+        pageBuilder: (context, animation, secondaryAnimation) => page,
+        transitionDuration: Duration.zero,
+        reverseTransitionDuration: Duration.zero,
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          // Switch pages immediately, without the default sliding animation.
+          return child;
+        },
       ),
     );
   }
@@ -48,12 +54,8 @@ class FlumeaBottomNavigation extends StatelessWidget {
     const turquoise = Color(0xFF20C7B7);
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    // Keep the existing light design and make the navigation
-    // match the dark theme when dark mode is enabled.
     final navigationBackground =
         isDark ? const Color(0xFF111217) : Colors.white;
-
     final topBorderColor =
         isDark ? const Color(0xFF2B3440) : const Color(0xFFEFE5EE);
 
@@ -74,7 +76,6 @@ class FlumeaBottomNavigation extends StatelessWidget {
           ),
           child: Row(
             children: [
-              // 1 — الرئيسية
               Expanded(
                 child: _NavItem(
                   icon: Icons.home_outlined,
@@ -85,8 +86,6 @@ class FlumeaBottomNavigation extends StatelessWidget {
                   onTap: () => _navigate(context, 0),
                 ),
               ),
-
-              // 2 — الخطة
               Expanded(
                 child: _NavItem(
                   icon: Icons.calendar_month_outlined,
@@ -97,8 +96,6 @@ class FlumeaBottomNavigation extends StatelessWidget {
                   onTap: () => _navigate(context, 1),
                 ),
               ),
-
-              // 3 — التقدم
               Expanded(
                 child: _NavItem(
                   icon: Icons.bar_chart_outlined,
@@ -109,8 +106,6 @@ class FlumeaBottomNavigation extends StatelessWidget {
                   onTap: () => _navigate(context, 2),
                 ),
               ),
-
-              // 4 — الحساب
               Expanded(
                 child: _NavItem(
                   icon: Icons.person_outline,
