@@ -2436,7 +2436,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   bool _tasks = true;
   bool _achievements = true;
   bool _water = false;
+  bool _food = false;
   bool _loading = true;
+  TimeOfDay? _breakfastTime;
+  TimeOfDay? _lunchTime;
+  TimeOfDay? _dinnerTime;
+  List<TimeOfDay> _snackTimes = <TimeOfDay>[];
   TimeOfDay _waterTime = const TimeOfDay(hour: 9, minute: 0);
   List<TimeOfDay> _waterTimes = <TimeOfDay>[const TimeOfDay(hour: 9, minute: 0)];
 
@@ -2446,6 +2451,19 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     _load();
   }
 
+  TimeOfDay? _parseStoredTime(String? value) {
+    if (value == null) return null;
+    final parts = value.split(':');
+    if (parts.length != 2) return null;
+    final hour = int.tryParse(parts[0]);
+    final minute = int.tryParse(parts[1]);
+    if (hour == null || minute == null || hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
+    return TimeOfDay(hour: hour, minute: minute);
+  }
+
+  String _storeTime(TimeOfDay time) =>
+      '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
@@ -2454,6 +2472,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       _tasks = prefs.getBool('flumea_notify_tasks') ?? true;
       _achievements = prefs.getBool('flumea_notify_achievements') ?? true;
       _water = prefs.getBool('flumea_notify_water') ?? false;
+      _food = prefs.getBool('flumea_notify_food') ?? false;
+      _breakfastTime = _parseStoredTime(prefs.getString('flumea_food_breakfast_time'));
+      _lunchTime = _parseStoredTime(prefs.getString('flumea_food_lunch_time'));
+      _dinnerTime = _parseStoredTime(prefs.getString('flumea_food_dinner_time'));
+      _snackTimes = (prefs.getStringList('flumea_food_snack_times') ?? <String>[])
+          .map(_parseStoredTime).whereType<TimeOfDay>().take(10).toList();
       _waterTime = TimeOfDay(
         hour: prefs.getInt('flumea_water_hour') ?? 9,
         minute: prefs.getInt('flumea_water_minute') ?? 0,
@@ -2496,6 +2520,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         await FlumeaNotificationService.instance.cancelWaterReminder();
       }
     }
+    if (key == 'flumea_notify_food') {
+      if (value) {
+        await _syncFoodReminders();
+      } else {
+        await FlumeaNotificationService.instance.cancelFoodReminders();
+      }
+    }
   }
 
   Future<void> _cancelAll() async {
@@ -2505,6 +2536,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     await prefs.setBool('flumea_notify_tasks', false);
     await prefs.setBool('flumea_notify_achievements', false);
     await prefs.setBool('flumea_notify_water', false);
+    await prefs.setBool('flumea_notify_food', false);
     await FlumeaNotificationService.instance.cancelAllNotifications();
     if (!mounted) return;
     setState(() {
@@ -2512,11 +2544,131 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       _tasks = false;
       _achievements = false;
       _water = false;
+      _food = false;
     });
     FlumeaNotificationService.showTopMessage(
       context,
       'تم إيقاف جميع الإشعارات',
       success: true,
+    );
+  }
+
+  Future<void> _syncFoodReminders() async {
+    await FlumeaNotificationService.instance.syncFoodReminders(
+      breakfast: _breakfastTime,
+      lunch: _lunchTime,
+      dinner: _dinnerTime,
+      snacks: _snackTimes,
+    );
+  }
+
+  Future<void> _saveFoodTimes() async {
+    final prefs = await SharedPreferences.getInstance();
+    Future<void> saveOne(String key, TimeOfDay? time) async {
+      if (time == null) {
+        await prefs.remove(key);
+      } else {
+        await prefs.setString(key, _storeTime(time));
+      }
+    }
+    await saveOne('flumea_food_breakfast_time', _breakfastTime);
+    await saveOne('flumea_food_lunch_time', _lunchTime);
+    await saveOne('flumea_food_dinner_time', _dinnerTime);
+    await prefs.setStringList(
+      'flumea_food_snack_times',
+      _snackTimes.map(_storeTime).toList(),
+    );
+    if (_food) await _syncFoodReminders();
+  }
+
+  Future<void> _chooseFoodTime(String meal, {int? snackIndex}) async {
+    final current = snackIndex != null
+        ? _snackTimes[snackIndex]
+        : meal == 'breakfast'
+            ? _breakfastTime
+            : meal == 'lunch'
+                ? _lunchTime
+                : _dinnerTime;
+    final selected = await showTimePicker(
+      context: context,
+      initialTime: current ?? const TimeOfDay(hour: 8, minute: 0),
+      helpText: 'حدد وقت تذكير الوجبة',
+      cancelText: 'إلغاء',
+      confirmText: 'حفظ الوقت',
+    );
+    if (selected == null || !mounted) return;
+
+    setState(() {
+      if (snackIndex != null) {
+        _snackTimes[snackIndex] = selected;
+      } else if (meal == 'breakfast') {
+        _breakfastTime = selected;
+      } else if (meal == 'lunch') {
+        _lunchTime = selected;
+      } else {
+        _dinnerTime = selected;
+      }
+      _snackTimes.sort((a, b) =>
+          (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute));
+    });
+    await _saveFoodTimes();
+  }
+
+  Future<void> _addSnackTime() async {
+    if (_snackTimes.length >= 10) {
+      FlumeaNotificationService.showTopMessage(
+        context, 'يمكنك إضافة 10 أوقات للوجبة الخفيفة كحد أقصى');
+      return;
+    }
+    final selected = await showTimePicker(
+      context: context,
+      initialTime: const TimeOfDay(hour: 16, minute: 0),
+      helpText: 'أضف وقت الوجبة الخفيفة',
+      cancelText: 'إلغاء',
+      confirmText: 'إضافة الوقت',
+    );
+    if (selected == null || !mounted) return;
+    if (_snackTimes.any((t) => t.hour == selected.hour && t.minute == selected.minute)) {
+      FlumeaNotificationService.showTopMessage(context, 'هذا الوقت مضاف بالفعل');
+      return;
+    }
+    setState(() => _snackTimes.add(selected));
+    _snackTimes.sort((a, b) =>
+        (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute));
+    await _saveFoodTimes();
+  }
+
+  Future<void> _removeSnackTime(int index) async {
+    setState(() => _snackTimes.removeAt(index));
+    await _saveFoodTimes();
+  }
+
+  Widget _foodMealTimeRow(
+    String title, String key, TimeOfDay? time,
+    Color primary, Color secondary, bool isDark,
+  ) {
+    return Container(
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF202A35) : const Color(0xFFF3F7FC),
+        borderRadius: BorderRadius.circular(13),
+      ),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: time == null ? 'تحديد الوقت' : 'تعديل الوقت',
+            onPressed: () => _chooseFoodTime(key),
+            icon: Icon(time == null ? Icons.add_alarm_rounded : Icons.edit_outlined, color: _blue, size: 20),
+          ),
+          const Spacer(),
+          Text(title, style: TextStyle(color: primary, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          const SizedBox(width: 10),
+          Text(time?.format(context) ?? 'لم يحدد', style: TextStyle(color: time == null ? secondary : _blue, fontSize: 13, fontWeight: FontWeight.w800)),
+          const SizedBox(width: 4),
+          const Icon(Icons.schedule_rounded, color: _blue, size: 19),
+        ],
+      ),
     );
   }
 
@@ -2687,6 +2839,64 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             value: _achievements,
                             onChanged: (v) async { setState(() => _achievements = v); await _setOption('flumea_notify_achievements', v); },
                             card: card, border: border, primary: primary, secondary: secondary,
+                          ),
+                          const SizedBox(height: 12),
+                          Container(
+                            padding: const EdgeInsets.all(15),
+                            decoration: BoxDecoration(color: card, borderRadius: BorderRadius.circular(20), border: Border.all(color: border)),
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(width: 42, height: 42, decoration: BoxDecoration(color: const Color(0xFFE6A62C).withValues(alpha: 0.14), shape: BoxShape.circle), child: const Icon(Icons.restaurant_menu_rounded, color: Color(0xFFE6A62C))),
+                                    const SizedBox(width: 10),
+                                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                                      Text('تذكيرات الطعام', textAlign: TextAlign.right, style: TextStyle(color: primary, fontSize: 14, fontWeight: FontWeight.w800)),
+                                      const SizedBox(height: 3),
+                                      Text('حدد أوقات وجباتك لتتكرر يومياً تلقائياً.', textAlign: TextAlign.right, style: TextStyle(color: secondary, fontSize: 11.5)),
+                                    ])),
+                                    Switch.adaptive(value: _food, activeTrackColor: _mint, onChanged: (v) async { setState(() => _food = v); await _setOption('flumea_notify_food', v); }),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                _foodMealTimeRow('الإفطار', 'breakfast', _breakfastTime, primary, secondary, isDark),
+                                _foodMealTimeRow('الغداء', 'lunch', _lunchTime, primary, secondary, isDark),
+                                _foodMealTimeRow('العشاء', 'dinner', _dinnerTime, primary, secondary, isDark),
+                                const SizedBox(height: 12),
+                                Row(children: [
+                                  const Icon(Icons.restaurant_rounded, color: Color(0xFFE6A62C), size: 21),
+                                  const SizedBox(width: 7),
+                                  Expanded(child: Text('الوجبة الخفيفة', textAlign: TextAlign.right, style: TextStyle(color: primary, fontSize: 13, fontWeight: FontWeight.w800))),
+                                  Text('${_snackTimes.length}/10', style: TextStyle(color: secondary, fontSize: 11)),
+                                ]),
+                                ..._snackTimes.asMap().entries.map((entry) {
+                                  final index = entry.key;
+                                  final time = entry.value;
+                                  return Container(
+                                    margin: const EdgeInsets.only(top: 8),
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                    decoration: BoxDecoration(color: isDark ? const Color(0xFF202A35) : const Color(0xFFF3F7FC), borderRadius: BorderRadius.circular(13)),
+                                    child: Row(children: [
+                                      IconButton(tooltip: 'حذف الوقت', onPressed: () => _removeSnackTime(index), icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFFE45B5B), size: 20)),
+                                      IconButton(tooltip: 'تعديل الوقت', onPressed: () => _chooseFoodTime('snack', snackIndex: index), icon: const Icon(Icons.edit_outlined, color: _blue, size: 19)),
+                                      const Spacer(),
+                                      Text('تذكير ${index + 1}', style: TextStyle(color: primary, fontSize: 12, fontWeight: FontWeight.w700)),
+                                      const SizedBox(width: 10),
+                                      Text(time.format(context), style: const TextStyle(color: _blue, fontSize: 13, fontWeight: FontWeight.w800)),
+                                      const SizedBox(width: 4),
+                                      const Icon(Icons.schedule_rounded, color: _blue, size: 19),
+                                    ]),
+                                  );
+                                }),
+                                const SizedBox(height: 8),
+                                SizedBox(width: double.infinity, child: OutlinedButton.icon(
+                                  onPressed: _addSnackTime,
+                                  icon: const Icon(Icons.add_rounded),
+                                  label: const Text('إضافة وقت للوجبة الخفيفة'),
+                                  style: OutlinedButton.styleFrom(foregroundColor: _blue, side: BorderSide(color: _blue.withValues(alpha: 0.35)), padding: const EdgeInsets.symmetric(vertical: 10), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                                )),
+                              ],
+                            ),
                           ),
                           const SizedBox(height: 12),
                           Container(
