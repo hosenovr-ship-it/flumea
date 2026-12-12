@@ -61,6 +61,18 @@ class FlumeaNotificationService {
           AndroidFlutterLocalNotificationsPlugin>();
 
       await android?.createNotificationChannel(_channel);
+      // أنشئ قناة الطعام صراحةً قبل جدولة التذكيرات حتى تكون متاحة
+      // على إصدارات Android المختلفة ولا نعتمد على إنشائها عند أول عرض.
+      await android?.createNotificationChannel(
+        const AndroidNotificationChannel(
+          'flumea_food_reminders',
+          'تذكيرات الطعام',
+          description: 'تذكيرات يومية بمواعيد الوجبات التي يحددها المستخدم.',
+          importance: Importance.high,
+          playSound: true,
+          enableVibration: true,
+        ),
+      );
       _initialized = true;
 
       final prefs = await SharedPreferences.getInstance();
@@ -294,8 +306,10 @@ class FlumeaNotificationService {
             channelDescription: 'تذكيرات يومية بمواعيد الوجبات التي يحددها المستخدم.',
             importance: Importance.high,
             priority: Priority.high,
+            icon: '@mipmap/ic_launcher',
             playSound: true,
             enableVibration: true,
+            autoCancel: true,
           ),
         ),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
