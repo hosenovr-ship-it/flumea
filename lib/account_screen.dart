@@ -2655,6 +2655,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         borderRadius: BorderRadius.circular(13),
       ),
       child: Row(
+        textDirection: TextDirection.rtl,
         children: [
           IconButton(
             tooltip: time == null ? 'تحديد الوقت' : 'تعديل الوقت',
@@ -2847,6 +2848,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             child: Column(
                               children: [
                                 Row(
+                                  textDirection: TextDirection.rtl,
                                   children: [
                                     Container(width: 42, height: 42, decoration: BoxDecoration(color: const Color(0xFFE6A62C).withValues(alpha: 0.14), shape: BoxShape.circle), child: const Icon(Icons.restaurant_menu_rounded, color: Color(0xFFE6A62C))),
                                     const SizedBox(width: 10),
