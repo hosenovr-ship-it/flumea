@@ -12,6 +12,7 @@ enum FlumeaNotificationType {
   task,
   achievement,
   water,
+  food,
 }
 
 class FlumeaNotificationService {
@@ -67,30 +68,48 @@ class FlumeaNotificationService {
           (prefs.getBool('flumea_notify_water') ?? false)) {
         final savedTimes = prefs.getStringList('flumea_water_times') ?? <String>[];
         if (savedTimes.isNotEmpty) {
-          final parsedTimes = <TimeOfDay>[];
-          for (final savedTime in savedTimes.take(20)) {
-            final parts = savedTime.split(':');
+          for (var i = 0; i < savedTimes.length && i < 20; i++) {
+            final parts = savedTimes[i].split(':');
             if (parts.length != 2) continue;
             final hour = int.tryParse(parts[0]);
             final minute = int.tryParse(parts[1]);
-            if (hour == null || minute == null ||
-                hour < 0 || hour > 23 || minute < 0 || minute > 59) {
-              continue;
-            }
-            parsedTimes.add(TimeOfDay(hour: hour, minute: minute));
+            if (hour == null || minute == null || hour < 0 || hour > 23 || minute < 0 || minute > 59) continue;
+            await scheduleWaterReminder(TimeOfDay(hour: hour, minute: minute), reminderIndex: i);
           }
-          await syncWaterReminders(parsedTimes);
         } else {
           final hour = prefs.getInt('flumea_water_hour') ?? 9;
           final minute = prefs.getInt('flumea_water_minute') ?? 0;
-          await syncWaterReminders(<TimeOfDay>[
-            TimeOfDay(hour: hour, minute: minute),
-          ]);
+          await scheduleWaterReminder(TimeOfDay(hour: hour, minute: minute));
         }
+      }
+
+      if ((prefs.getBool('flumea_notifications_master_enabled') ?? true) &&
+          (prefs.getBool('flumea_notify_food') ?? false)) {
+        final breakfast = _parseSavedTime(prefs.getString('flumea_food_breakfast_time'));
+        final lunch = _parseSavedTime(prefs.getString('flumea_food_lunch_time'));
+        final dinner = _parseSavedTime(prefs.getString('flumea_food_dinner_time'));
+        final snackTimes = (prefs.getStringList('flumea_food_snack_times') ?? <String>[])
+            .map(_parseSavedTime).whereType<TimeOfDay>().take(10).toList();
+        await syncFoodReminders(
+          breakfast: breakfast,
+          lunch: lunch,
+          dinner: dinner,
+          snacks: snackTimes,
+        );
       }
     } catch (_) {
       // لا نوقف التطبيق إذا تعذر تشغيل الإشعارات.
     }
+  }
+
+  TimeOfDay? _parseSavedTime(String? value) {
+    if (value == null) return null;
+    final parts = value.split(':');
+    if (parts.length != 2) return null;
+    final hour = int.tryParse(parts[0]);
+    final minute = int.tryParse(parts[1]);
+    if (hour == null || minute == null || hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
+    return TimeOfDay(hour: hour, minute: minute);
   }
 
   @pragma('vm:entry-point')
@@ -196,7 +215,6 @@ class FlumeaNotificationService {
   Future<void> syncWaterReminders(List<TimeOfDay> times) async {
     await initialize();
     if (!_initialized) return;
-
     await cancelWaterReminder();
     if (!await _isEnabled(FlumeaNotificationType.water)) return;
 
@@ -204,14 +222,11 @@ class FlumeaNotificationService {
     final normalized = times.take(20).toList()
       ..sort((a, b) =>
           (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute));
-
     await prefs.setStringList(
       'flumea_water_times',
       normalized.map((time) =>
-          '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}'
-      ).toList(),
+          '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}').toList(),
     );
-
     for (var i = 0; i < normalized.length; i++) {
       await scheduleWaterReminder(normalized[i], reminderIndex: i);
     }
@@ -224,6 +239,74 @@ class FlumeaNotificationService {
       return;
     }
     for (var id = _waterReminderId; id <= _waterReminderIdLimit; id++) {
+      await _plugin.cancel(id: id);
+    }
+  }
+
+  static const int _foodReminderIdStart = 730100;
+  static const int _foodReminderIdEnd = 730112;
+
+  /// يزامن تذكيرات الطعام اليومية: تذكير واحد لكل وجبة رئيسية،
+  /// وحتى عشرة تذكيرات للوجبة الخفيفة.
+  Future<void> syncFoodReminders({
+    required TimeOfDay? breakfast,
+    required TimeOfDay? lunch,
+    required TimeOfDay? dinner,
+    required List<TimeOfDay> snacks,
+  }) async {
+    await initialize();
+    if (!_initialized) return;
+    for (var id = _foodReminderIdStart; id <= _foodReminderIdEnd; id++) {
+      await _plugin.cancel(id: id);
+    }
+    if (!await _isEnabled(FlumeaNotificationType.food)) return;
+
+    if (Platform.isAndroid) {
+      final android = _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      final granted = await android?.requestNotificationsPermission();
+      if (granted == false) return;
+    }
+
+    final reminders = <({int id, String title, TimeOfDay time})>[];
+    if (breakfast != null) reminders.add((id: _foodReminderIdStart, title: 'حان وقت الإفطار 🍳', time: breakfast));
+    if (lunch != null) reminders.add((id: _foodReminderIdStart + 1, title: 'حان وقت الغداء 🍽️', time: lunch));
+    if (dinner != null) reminders.add((id: _foodReminderIdStart + 2, title: 'حان وقت العشاء 🌙', time: dinner));
+    for (var i = 0; i < snacks.length && i < 10; i++) {
+      reminders.add((id: _foodReminderIdStart + 3 + i, title: 'حان وقت وجبتك الخفيفة 🍎', time: snacks[i]));
+    }
+
+    final now = tz.TZDateTime.now(tz.local);
+    for (final reminder in reminders) {
+      var scheduled = tz.TZDateTime(
+        tz.local, now.year, now.month, now.day,
+        reminder.time.hour, reminder.time.minute,
+      );
+      if (!scheduled.isAfter(now)) scheduled = scheduled.add(const Duration(days: 1));
+      await _plugin.zonedSchedule(
+        id: reminder.id,
+        title: reminder.title,
+        body: 'حافظ على انتظام وجباتك وسجّل طعامك في FLUMEA.',
+        scheduledDate: scheduled,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'flumea_food_reminders', 'تذكيرات الطعام',
+            channelDescription: 'تذكيرات يومية بمواعيد الوجبات التي يحددها المستخدم.',
+            importance: Importance.high,
+            priority: Priority.high,
+            playSound: true,
+            enableVibration: true,
+          ),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    }
+  }
+
+  Future<void> cancelFoodReminders() async {
+    await initialize();
+    for (var id = _foodReminderIdStart; id <= _foodReminderIdEnd; id++) {
       await _plugin.cancel(id: id);
     }
   }
@@ -412,6 +495,8 @@ class FlumeaNotificationService {
         return prefs.getBool('flumea_notify_achievements') ?? true;
       case FlumeaNotificationType.water:
         return prefs.getBool('flumea_notify_water') ?? true;
+      case FlumeaNotificationType.food:
+        return prefs.getBool('flumea_notify_food') ?? false;
       case FlumeaNotificationType.general:
         return true;
     }
