@@ -26,6 +26,7 @@ class FlumeaNotificationService {
 
   Future<void>? _initializing;
   bool _initialized = false;
+  bool _exactAlarmPermissionAsked = false;
 
   static const AndroidNotificationChannel _channel =
       AndroidNotificationChannel(
@@ -114,6 +115,26 @@ class FlumeaNotificationService {
     }
   }
 
+  /// يفضّل التوقيت الدقيق، ويطلب إذنه مرة واحدة عند الحاجة.
+  /// إذا لم يمنح المستخدم الإذن، يعود تلقائياً إلى الجدولة غير الدقيقة.
+  Future<AndroidScheduleMode> _getScheduleMode() async {
+    if (!Platform.isAndroid) return AndroidScheduleMode.inexactAllowWhileIdle;
+
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    var canScheduleExact = await android?.canScheduleExactNotifications() ?? false;
+
+    if (!canScheduleExact && !_exactAlarmPermissionAsked) {
+      _exactAlarmPermissionAsked = true;
+      await android?.requestExactAlarmsPermission();
+      canScheduleExact = await android?.canScheduleExactNotifications() ?? false;
+    }
+
+    return canScheduleExact
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+  }
+
   TimeOfDay? _parseSavedTime(String? value) {
     if (value == null) return null;
     final parts = value.split(':');
@@ -196,6 +217,7 @@ class FlumeaNotificationService {
       final granted = await android?.requestNotificationsPermission();
       if (granted == false) return;
     }
+    final scheduleMode = await _getScheduleMode();
     final now = tz.TZDateTime.now(tz.local);
     var scheduled = tz.TZDateTime(
       tz.local, now.year, now.month, now.day, time.hour, time.minute,
@@ -218,7 +240,7 @@ class FlumeaNotificationService {
       body: 'خذ لحظة واشرب بعض الماء لتحافظ على ترطيبك.',
       scheduledDate: scheduled,
       notificationDetails: details,
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: scheduleMode,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
@@ -288,6 +310,7 @@ class FlumeaNotificationService {
       reminders.add((id: _foodReminderIdStart + 3 + i, title: 'حان وقت وجبتك الخفيفة 🍎', time: snacks[i]));
     }
 
+    final scheduleMode = await _getScheduleMode();
     final now = tz.TZDateTime.now(tz.local);
     for (final reminder in reminders) {
       var scheduled = tz.TZDateTime(
@@ -312,7 +335,7 @@ class FlumeaNotificationService {
             autoCancel: true,
           ),
         ),
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        androidScheduleMode: scheduleMode,
         matchDateTimeComponents: DateTimeComponents.time,
       );
     }
@@ -350,6 +373,7 @@ class FlumeaNotificationService {
       if (granted == false) return;
     }
 
+    final scheduleMode = await _getScheduleMode();
     final now = tz.TZDateTime.now(tz.local);
     for (var i = 0; i < _habitReminderTimes.length; i++) {
       final time = _habitReminderTimes[i];
@@ -372,7 +396,7 @@ class FlumeaNotificationService {
             playSound: true, enableVibration: true,
           ),
         ),
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        androidScheduleMode: scheduleMode,
         matchDateTimeComponents: DateTimeComponents.time,
       );
     }
@@ -414,6 +438,7 @@ class FlumeaNotificationService {
       parsedTime.hour, parsedTime.minute,
     );
     if (!scheduled.isAfter(now)) return;
+    final scheduleMode = await _getScheduleMode();
     await _plugin.zonedSchedule(
       id: id,
       title: 'موعد مهمتك 📝',
@@ -427,7 +452,7 @@ class FlumeaNotificationService {
           playSound: true, enableVibration: true,
         ),
       ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: scheduleMode,
     );
   }
 
