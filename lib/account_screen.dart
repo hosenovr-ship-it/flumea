@@ -12,7 +12,6 @@ import 'theme_controller.dart';
 import 'services/flumea_notification_service.dart';
 import 'privacy_screen.dart';
 import 'login_screen.dart';
-import 'localization_controller.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -462,38 +461,6 @@ class _AccountScreenState extends State<AccountScreen> {
         ],
       ),
     );
-  }
-
-  Future<void> _showLanguagePicker() async {
-    final current = FlumeaLocalizationController.locale.value.languageCode;
-    final selected = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) {
-        final isDark = Theme.of(dialogContext).brightness == Brightness.dark;
-        return AlertDialog(
-          title: const Text('اختر اللغة', textAlign: TextAlign.center),
-          content: SizedBox(
-            width: double.maxFinite,
-            child: ListView(
-              shrinkWrap: true,
-              children: FlumeaLocalizationController.languageNames.entries.map((entry) {
-                return RadioListTile<String>(
-                  value: entry.key,
-                  groupValue: current,
-                  title: Text(entry.value, textAlign: TextAlign.start),
-                  onChanged: (value) => Navigator.pop(dialogContext, value),
-                  activeColor: isDark ? const Color(0xFF6EA8FF) : blue,
-                );
-              }).toList(),
-            ),
-          ),
-          actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('إلغاء'))],
-        );
-      },
-    );
-    if (selected != null) {
-      await FlumeaLocalizationController.setLanguage(selected);
-    }
   }
 
   Future<void> _showAppearance() async {
@@ -1063,16 +1030,6 @@ class _AccountScreenState extends State<AccountScreen> {
                   title: 'الإعدادات',
                   icon: Icons.settings,
                   children: [
-                    ValueListenableBuilder<Locale>(
-                      valueListenable: FlumeaLocalizationController.locale,
-                      builder: (context, locale, _) => _settingRow(
-                        icon: Icons.language_rounded,
-                        title: 'اللغة',
-                        subtitle: FlumeaLocalizationController.languageNames[locale.languageCode] ?? 'العربية',
-                        color: blue,
-                        onTap: _showLanguagePicker,
-                      ),
-                    ),
                     ValueListenableBuilder<ThemeMode>(
                       valueListenable: FlumeaThemeController.mode,
                       builder: (context, mode, _) {
