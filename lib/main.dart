@@ -4,7 +4,6 @@ import 'login_screen.dart';
 import 'home_screen.dart';
 import 'theme_controller.dart';
 import 'services/flumea_notification_service.dart';
-import 'localization_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,7 +15,6 @@ Future<void> main() async {
   );
 
   await FlumeaThemeController.load();
-  await FlumeaLocalizationController.load();
 
   runApp(const FlumeaApp());
 }
@@ -55,16 +53,12 @@ class FlumeaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<Locale>(
-      valueListenable: FlumeaLocalizationController.locale,
-      builder: (context, locale, _) => ValueListenableBuilder<ThemeMode>(
+    return ValueListenableBuilder<ThemeMode>(
       valueListenable: FlumeaThemeController.mode,
       builder: (context, themeMode, _) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'FLUMEA',
-          locale: locale,
-          supportedLocales: FlumeaLocalizationController.supportedLocales,
           themeMode: themeMode,
           theme: ThemeData(
             brightness: Brightness.light,
@@ -84,14 +78,9 @@ class FlumeaApp extends StatelessWidget {
             scaffoldBackgroundColor: const Color(0xFF0F1720),
             useMaterial3: true,
           ),
-          builder: (context, child) => Directionality(
-            textDirection: locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-            child: child ?? const SizedBox.shrink(),
-          ),
           home: const _AuthGate(),
         );
       },
-    ),
     );
   }
 }
