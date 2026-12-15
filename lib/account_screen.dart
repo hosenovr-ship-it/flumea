@@ -12,6 +12,8 @@ import 'theme_controller.dart';
 import 'services/flumea_notification_service.dart';
 import 'privacy_screen.dart';
 import 'login_screen.dart';
+import 'language_screen.dart';
+import 'language_controller.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -400,7 +402,7 @@ class _AccountScreenState extends State<AccountScreen> {
           Expanded(
             child: Row(
               // RTL: الأيقونة أقصى اليمين، والنص مباشرة إلى يسارها.
-              textDirection: TextDirection.rtl,
+              textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -510,7 +512,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 ),
               ),
               child: Row(
-                textDirection: TextDirection.rtl,
+                textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                 children: [
                   Container(
                     width: 50,
@@ -590,7 +592,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 ),
                 const SizedBox(height: 18),
                 Row(
-                  textDirection: TextDirection.rtl,
+                  textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                   children: [
                     Container(
                       width: 48,
@@ -673,7 +675,7 @@ class _AccountScreenState extends State<AccountScreen> {
             isDark ? const Color(0xFFB8C2CC) : const Color(0xFF718096);
 
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: AlertDialog(
             backgroundColor: surface,
             shape: RoundedRectangleBorder(
@@ -793,7 +795,7 @@ class _AccountScreenState extends State<AccountScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: MediaQuery(
@@ -1030,6 +1032,25 @@ class _AccountScreenState extends State<AccountScreen> {
                   title: 'الإعدادات',
                   icon: Icons.settings,
                   children: [
+                    ValueListenableBuilder<Locale>(
+                      valueListenable: FlumeaLanguageController.locale,
+                      builder: (context, locale, _) {
+                        final language = FlumeaLanguageController.selected;
+                        return _settingRow(
+                          icon: Icons.language,
+                          title: FlumeaLanguageController.isRtl ? 'اللغة' : 'Language',
+                          subtitle: '${language.flag} ${language.nativeName}',
+                          color: blue,
+                          onTap: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const LanguageScreen(),
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
                     ValueListenableBuilder<ThemeMode>(
                       valueListenable: FlumeaThemeController.mode,
                       builder: (context, mode, _) {
@@ -1159,7 +1180,7 @@ class _AccountScreenState extends State<AccountScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
             child: Row(
-              textDirection: TextDirection.rtl,
+              textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
               children: [
                 Icon(
                   icon,
@@ -1390,7 +1411,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
       builder: (sheetContext) {
         final primary = Theme.of(sheetContext).colorScheme.onSurface;
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(18, 12, 18, 20),
@@ -1563,7 +1584,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
         content: Text(
           message,
           textAlign: TextAlign.right,
-          textDirection: TextDirection.rtl,
+          textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
         ),
         behavior: SnackBarBehavior.floating,
       ),
@@ -1581,7 +1602,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
         isDark ? const Color(0xFF2A3540) : const Color(0xFFE4EBF2);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
@@ -1754,7 +1775,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                     const SizedBox(height: 15),
                     TextField(
                       controller: _nameController,
-                      textDirection: TextDirection.rtl,
+                      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                       textAlign: TextAlign.right,
                       textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
@@ -1841,7 +1862,7 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
         isDark ? const Color(0xFFB8C2CC) : const Color(0xFF8290A2);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
@@ -1887,7 +1908,7 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Row(
-                  textDirection: TextDirection.rtl,
+                  textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Expanded(
@@ -2132,7 +2153,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                   ],
                 ),
                 child: Directionality(
-                  textDirection: TextDirection.rtl,
+                  textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                   child: Row(
                     children: [
                       Container(
@@ -2190,7 +2211,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
     final border = isDark ? const Color(0xFF2A3540) : const Color(0xFFE4EBF2);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
@@ -2236,7 +2257,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                 ),
                 const SizedBox(height: 10),
                 Row(
-                  textDirection: TextDirection.rtl,
+                  textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Expanded(
@@ -2311,7 +2332,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                       TextField(
                         controller: _subjectController,
                         textAlign: TextAlign.right,
-                        textDirection: TextDirection.rtl,
+                        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                         decoration: InputDecoration(
                           labelText: 'الموضوع',
                           hintText: 'اكتب موضوع الرسالة',
@@ -2333,7 +2354,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                         minLines: 6,
                         maxLines: 8,
                         textAlign: TextAlign.right,
-                        textDirection: TextDirection.rtl,
+                        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                         decoration: InputDecoration(
                           labelText: 'الرسالة',
                           hintText: 'اكتب رسالتك هنا...',
@@ -2655,7 +2676,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         borderRadius: BorderRadius.circular(13),
       ),
       child: Row(
-        textDirection: TextDirection.rtl,
+        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
         children: [
           IconButton(
             tooltip: time == null ? 'تحديد الوقت' : 'تعديل الوقت',
@@ -2751,7 +2772,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final border = isDark ? const Color(0xFF2A3540) : const Color(0xFFE4EBF2);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
@@ -2848,7 +2869,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             child: Column(
                               children: [
                                 Row(
-                                  textDirection: TextDirection.rtl,
+                                  textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                                   children: [
                                     Container(width: 42, height: 42, decoration: BoxDecoration(color: const Color(0xFFE6A62C).withValues(alpha: 0.14), shape: BoxShape.circle), child: const Icon(Icons.restaurant_menu_rounded, color: Color(0xFFE6A62C))),
                                     const SizedBox(width: 10),
@@ -2912,7 +2933,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                     const SizedBox(width: 10),
                                     Expanded(
                                       child: Directionality(
-                                        textDirection: TextDirection.rtl,
+                                        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
@@ -3027,7 +3048,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           const SizedBox(width: 9),
           Expanded(
             child: Row(
-              textDirection: TextDirection.rtl,
+              textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
               children: [
                 Container(width: 40, height: 40, decoration: BoxDecoration(color: color.withValues(alpha: 0.13), shape: BoxShape.circle), child: Icon(icon, color: color, size: 21)),
                 const SizedBox(width: 10),
