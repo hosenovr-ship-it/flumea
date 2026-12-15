@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'login_screen.dart';
 import 'home_screen.dart';
 import 'theme_controller.dart';
+import 'language_controller.dart';
 import 'services/flumea_notification_service.dart';
 
 Future<void> main() async {
@@ -15,6 +17,7 @@ Future<void> main() async {
   );
 
   await FlumeaThemeController.load();
+  await FlumeaLanguageController.load();
 
   runApp(const FlumeaApp());
 }
@@ -56,7 +59,17 @@ class FlumeaApp extends StatelessWidget {
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: FlumeaThemeController.mode,
       builder: (context, themeMode, _) {
-        return MaterialApp(
+        return ValueListenableBuilder<Locale>(
+          valueListenable: FlumeaLanguageController.locale,
+          builder: (context, locale, _) => MaterialApp(
+          locale: locale,
+          supportedLocales: FlumeaLanguageController.languages
+              .map((language) => language.locale).toList(),
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
           debugShowCheckedModeBanner: false,
           title: 'FLUMEA',
           themeMode: themeMode,
@@ -79,6 +92,7 @@ class FlumeaApp extends StatelessWidget {
             useMaterial3: true,
           ),
           home: const _AuthGate(),
+        ),
         );
       },
     );
