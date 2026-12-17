@@ -992,7 +992,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             const SizedBox(height: 14),
             ElevatedButton(
               onPressed: _loadProgress,
-              child: Text(FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('retry'))),
+              child: Text(FlumeaLocalizations.of(context).text('retry')),
             ),
           ],
         ),
