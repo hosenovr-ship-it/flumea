@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'language_controller.dart';
+import 'flumea_localizations.dart';
 
 class LanguageScreen extends StatelessWidget {
   const LanguageScreen({super.key});
@@ -10,7 +11,7 @@ class LanguageScreen extends StatelessWidget {
     final foreground = Theme.of(context).colorScheme.onSurface;
     return Scaffold(
       appBar: AppBar(
-        title: Text(FlumeaLanguageController.isRtl ? 'اللغة' : 'Language'),
+        title: Text(FlumeaLocalizations.of(context).text('اللغة')),
         centerTitle: true,
       ),
       body: ValueListenableBuilder<Locale>(
