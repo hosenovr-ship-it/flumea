@@ -4,6 +4,8 @@ import 'home_screen.dart';
 import 'plan_screen.dart';
 import 'progress_screen.dart';
 import 'account_screen.dart';
+import 'flumea_localizations.dart';
+import 'language_controller.dart';
 
 class FlumeaBottomNavigation extends StatelessWidget {
   final int selectedIndex;
@@ -59,8 +61,11 @@ class FlumeaBottomNavigation extends StatelessWidget {
     final topBorderColor =
         isDark ? const Color(0xFF2B3440) : const Color(0xFFEFE5EE);
 
+    final strings = FlumeaLocalizations.of(context);
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: FlumeaLanguageController.isRtl
+          ? TextDirection.rtl
+          : TextDirection.ltr,
       child: SafeArea(
         top: false,
         child: Container(
@@ -80,7 +85,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
                 child: _NavItem(
                   icon: Icons.home_outlined,
                   activeIcon: Icons.home,
-                  label: 'الرئيسية',
+                  label: strings.text('home'),
                   selected: selectedIndex == 0,
                   color: turquoise,
                   onTap: () => _navigate(context, 0),
@@ -90,7 +95,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
                 child: _NavItem(
                   icon: Icons.calendar_month_outlined,
                   activeIcon: Icons.calendar_month,
-                  label: 'الخطة',
+                  label: strings.text('plan'),
                   selected: selectedIndex == 1,
                   color: turquoise,
                   onTap: () => _navigate(context, 1),
@@ -100,7 +105,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
                 child: _NavItem(
                   icon: Icons.bar_chart_outlined,
                   activeIcon: Icons.bar_chart,
-                  label: 'التقدم',
+                  label: strings.text('progress'),
                   selected: selectedIndex == 2,
                   color: turquoise,
                   onTap: () => _navigate(context, 2),
@@ -110,7 +115,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
                 child: _NavItem(
                   icon: Icons.person_outline,
                   activeIcon: Icons.person,
-                  label: 'الحساب',
+                  label: strings.text('account'),
                   selected: selectedIndex == 3,
                   color: turquoise,
                   onTap: () => _navigate(context, 3),
