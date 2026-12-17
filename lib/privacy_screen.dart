@@ -122,6 +122,214 @@ String _privacyText(BuildContext context, String key) {
 }
 
 
+
+String _privacyPolicyText(BuildContext context, int index) {
+  final language = FlumeaLocalizations.of(context).locale.languageCode;
+  const policy = <String, List<String>>{
+    'ar': [
+      '1. البيانات التي نجمعها',
+      'قد يحتفظ FLUMEA ببيانات الحساب التي تدخلها مثل الاسم والبريد الإلكتروني وصورة الملف الشخصي.',
+      'قد تُحفظ أيضًا البيانات التي تنشئها داخل التطبيق، مثل المهام والعادات والأهداف وسجلات الطعام والتقدم.',
+      '2. كيف نستخدم بياناتك',
+      'نستخدم البيانات لتشغيل ميزات FLUMEA وعرض معلومات حسابك وحفظ خططك ومهامك وعاداتك وأهدافك.',
+      'قد نستخدم بياناتك لتقديم الميزات التي تطلبها وتحسين تجربة استخدام التطبيق.',
+      '3. حماية بياناتك',
+      'نستخدم خدمات Supabase لإدارة المصادقة وقاعدة البيانات والتخزين وفق إعدادات الأمان المطبقة على المشروع.',
+      'لا تشارك كلمة مرور حسابك مع أي شخص، وحافظ على بيانات تسجيل الدخول الخاصة بك.',
+      '4. مشاركة البيانات',
+      'لا نبيع بياناتك الشخصية. قد تتم معالجة البيانات عبر الخدمات الضرورية لتشغيل ميزات التطبيق، وفق إعدادات تلك الخدمات.',
+      '5. حذف بياناتك',
+      'يمكنك استخدام خيار حذف الحساب من إعدادات الخصوصية لبدء حذف حسابك والبيانات المرتبطة به.',
+      'حذف الحساب إجراء نهائي ولا يمكن التراجع عنه بعد اكتماله.',
+      '6. تحديث سياسة الخصوصية',
+      'قد نحدّث هذه السياسة عند إضافة ميزات أو تغييرات جديدة إلى FLUMEA. سيتم عرض النسخة المحدثة داخل التطبيق.',
+    ],
+    'en': [
+      '1. Data We Collect',
+      'FLUMEA may store account information you provide, such as your name, email address, and profile photo.',
+      'Information you create in the app may also be saved, including tasks, habits, goals, food logs, and progress records.',
+      '2. How We Use Your Data',
+      'We use data to operate FLUMEA features, display your account information, and save your plans, tasks, habits, and goals.',
+      'We may use your data to provide the features you request and improve your app experience.',
+      '3. Data Protection',
+      'We use Supabase services for authentication, database, and storage, according to the security settings applied to the project.',
+      'Do not share your account password with anyone, and keep your sign-in details secure.',
+      '4. Data Sharing',
+      'We do not sell your personal data. Data may be processed by services necessary to operate app features, according to those services’ settings.',
+      '5. Deleting Your Data',
+      'You can use the Delete Account option in Privacy Settings to start deleting your account and its associated data.',
+      'Account deletion is permanent and cannot be reversed once completed.',
+      '6. Privacy Policy Updates',
+      'We may update this policy when new FLUMEA features or changes are introduced. The updated version will be shown in the app.',
+    ],
+    'es': [
+      '1. Datos que recopilamos',
+      'FLUMEA puede guardar los datos de cuenta que proporcionas, como tu nombre, correo electrónico y foto de perfil.',
+      'También pueden guardarse los datos que creas en la aplicación, como tareas, hábitos, objetivos, registros de comida y progreso.',
+      '2. Cómo usamos tus datos',
+      'Usamos los datos para operar las funciones de FLUMEA, mostrar la información de tu cuenta y guardar tus planes, tareas, hábitos y objetivos.',
+      'Podemos usar tus datos para ofrecer las funciones que solicitas y mejorar tu experiencia en la aplicación.',
+      '3. Protección de datos',
+      'Usamos los servicios de Supabase para la autenticación, la base de datos y el almacenamiento, según la configuración de seguridad del proyecto.',
+      'No compartas tu contraseña con nadie y mantén seguros tus datos de inicio de sesión.',
+      '4. Compartición de datos',
+      'No vendemos tus datos personales. Los servicios necesarios para operar las funciones de la aplicación pueden procesar datos según su configuración.',
+      '5. Eliminación de tus datos',
+      'Puedes usar la opción Eliminar cuenta en los ajustes de privacidad para iniciar la eliminación de tu cuenta y sus datos asociados.',
+      'La eliminación de la cuenta es permanente y no se puede deshacer una vez completada.',
+      '6. Actualizaciones de la política de privacidad',
+      'Podemos actualizar esta política cuando se añadan funciones o cambios a FLUMEA. La versión actualizada se mostrará en la aplicación.',
+    ],
+    'fr': [
+      '1. Données collectées',
+      'FLUMEA peut enregistrer les informations de compte que vous fournissez, comme votre nom, votre adresse e-mail et votre photo de profil.',
+      'Les données que vous créez dans l’application peuvent également être enregistrées : tâches, habitudes, objectifs, repas et progression.',
+      '2. Utilisation de vos données',
+      'Nous utilisons les données pour faire fonctionner les fonctionnalités de FLUMEA, afficher les informations de votre compte et enregistrer vos plans, tâches, habitudes et objectifs.',
+      'Nous pouvons utiliser vos données pour fournir les fonctionnalités demandées et améliorer votre expérience.',
+      '3. Protection des données',
+      'Nous utilisons les services Supabase pour l’authentification, la base de données et le stockage, selon les paramètres de sécurité du projet.',
+      'Ne partagez votre mot de passe avec personne et protégez vos identifiants.',
+      '4. Partage des données',
+      'Nous ne vendons pas vos données personnelles. Les services nécessaires au fonctionnement de l’application peuvent traiter des données selon leurs paramètres.',
+      '5. Suppression de vos données',
+      'Vous pouvez utiliser l’option Supprimer le compte dans les paramètres de confidentialité pour lancer la suppression de votre compte et des données associées.',
+      'La suppression du compte est définitive et ne peut pas être annulée une fois terminée.',
+      '6. Mises à jour de la politique',
+      'Nous pouvons mettre cette politique à jour lorsque FLUMEA ajoute des fonctionnalités ou évolue. La version actualisée sera affichée dans l’application.',
+    ],
+    'de': [
+      '1. Erhobene Daten',
+      'FLUMEA kann die von dir angegebenen Kontodaten speichern, etwa deinen Namen, deine E-Mail-Adresse und dein Profilbild.',
+      'Auch in der App erstellte Daten können gespeichert werden, darunter Aufgaben, Gewohnheiten, Ziele, Mahlzeiten und Fortschrittsdaten.',
+      '2. Verwendung deiner Daten',
+      'Wir verwenden Daten, um FLUMEA-Funktionen bereitzustellen, deine Kontoinformationen anzuzeigen und Pläne, Aufgaben, Gewohnheiten und Ziele zu speichern.',
+      'Wir können deine Daten verwenden, um angeforderte Funktionen bereitzustellen und die Nutzungserfahrung zu verbessern.',
+      '3. Datenschutz',
+      'Wir verwenden Supabase für Authentifizierung, Datenbank und Speicherung gemäß den für das Projekt geltenden Sicherheitseinstellungen.',
+      'Teile dein Kontopasswort nicht und bewahre deine Anmeldedaten sicher auf.',
+      '4. Weitergabe von Daten',
+      'Wir verkaufen keine personenbezogenen Daten. Für den Betrieb der App erforderliche Dienste können Daten gemäß ihren Einstellungen verarbeiten.',
+      '5. Löschen deiner Daten',
+      'Mit der Option Konto löschen in den Datenschutzeinstellungen kannst du die Löschung deines Kontos und der zugehörigen Daten starten.',
+      'Die Kontolöschung ist endgültig und kann nach Abschluss nicht rückgängig gemacht werden.',
+      '6. Aktualisierungen der Datenschutzerklärung',
+      'Wir können diese Erklärung bei neuen FLUMEA-Funktionen oder Änderungen aktualisieren. Die aktuelle Version wird in der App angezeigt.',
+    ],
+    'tr': [
+      '1. Toplanan Veriler',
+      'FLUMEA; adın, e-posta adresin ve profil fotoğrafın gibi sağladığın hesap bilgilerini saklayabilir.',
+      'Uygulamada oluşturduğun görevler, alışkanlıklar, hedefler, yemek kayıtları ve ilerleme verileri de saklanabilir.',
+      '2. Verilerini Nasıl Kullanıyoruz',
+      'Verileri FLUMEA özelliklerini çalıştırmak, hesap bilgilerini göstermek ve planlarını, görevlerini, alışkanlıklarını ve hedeflerini kaydetmek için kullanırız.',
+      'Verilerini istediğin özellikleri sunmak ve uygulama deneyimini geliştirmek için kullanabiliriz.',
+      '3. Veri Güvenliği',
+      'Kimlik doğrulama, veritabanı ve depolama için projeye uygulanan güvenlik ayarlarına uygun olarak Supabase hizmetlerini kullanırız.',
+      'Hesap şifreni kimseyle paylaşma ve giriş bilgilerini güvende tut.',
+      '4. Veri Paylaşımı',
+      'Kişisel verilerini satmayız. Uygulama özelliklerini çalıştırmak için gerekli hizmetler, kendi ayarlarına göre verileri işleyebilir.',
+      '5. Verilerini Silme',
+      'Hesabını ve ilişkili verileri silme işlemini başlatmak için Gizlilik Ayarları bölümündeki Hesabı Sil seçeneğini kullanabilirsin.',
+      'Hesap silme işlemi kalıcıdır ve tamamlandıktan sonra geri alınamaz.',
+      '6. Gizlilik Politikası Güncellemeleri',
+      'FLUMEA’ya yeni özellikler veya değişiklikler eklendiğinde bu politikayı güncelleyebiliriz. Güncel sürüm uygulamada gösterilir.',
+    ],
+    'pt': [
+      '1. Dados que recolhemos',
+      'O FLUMEA pode guardar os dados de conta que fornece, como nome, endereço de e-mail e fotografia de perfil.',
+      'Os dados criados na aplicação também podem ser guardados, incluindo tarefas, hábitos, objetivos, registos de refeições e progresso.',
+      '2. Como utilizamos os seus dados',
+      'Utilizamos os dados para operar as funcionalidades do FLUMEA, apresentar as informações da conta e guardar planos, tarefas, hábitos e objetivos.',
+      'Podemos utilizar os seus dados para fornecer as funcionalidades solicitadas e melhorar a experiência na aplicação.',
+      '3. Proteção de dados',
+      'Utilizamos os serviços Supabase para autenticação, base de dados e armazenamento, de acordo com as definições de segurança do projeto.',
+      'Não partilhe a sua palavra-passe e mantenha os dados de acesso protegidos.',
+      '4. Partilha de dados',
+      'Não vendemos os seus dados pessoais. Os serviços necessários ao funcionamento da aplicação podem processar dados de acordo com as respetivas definições.',
+      '5. Eliminar os seus dados',
+      'Pode utilizar a opção Eliminar conta nas definições de privacidade para iniciar a eliminação da conta e dos dados associados.',
+      'A eliminação da conta é permanente e não pode ser revertida após a conclusão.',
+      '6. Atualizações da política de privacidade',
+      'Podemos atualizar esta política quando forem adicionadas funcionalidades ou alterações ao FLUMEA. A versão atualizada será apresentada na aplicação.',
+    ],
+    'zh': [
+      '1. 我们收集的数据',
+      'FLUMEA 可能会保存你提供的账户信息，例如姓名、电子邮件地址和个人头像。',
+      '应用中创建的数据也可能被保存，包括任务、习惯、目标、饮食记录和进度记录。',
+      '2. 我们如何使用你的数据',
+      '我们使用这些数据来运行 FLUMEA 功能、显示账户信息，并保存你的计划、任务、习惯和目标。',
+      '我们可能会使用你的数据来提供你请求的功能并改善应用体验。',
+      '我们使用 Supabase 服务进行身份验证、数据库和存储，并遵循项目中适用的安全设置。',
+      '我们使用 Supabase 服务进行身份验证、数据库和存储，并遵循项目中 लागू 的安全设置。',
+      '请勿与他人分享账户密码，并妥善保管登录信息。',
+      '4. 数据共享',
+      '我们不会出售你的个人数据。运行应用功能所必需的服务可能会根据其设置处理数据。',
+      '5. 删除你的数据',
+      '你可以在隐私设置中使用“删除账户”选项，开始删除账户及相关数据。',
+      '账户删除是永久操作，完成后无法撤销。',
+      '6. 隐私政策更新',
+      '当 FLUMEA 添加新功能或发生变化时，我们可能会更新本政策。更新后的版本将在应用中显示。',
+    ],
+    'hi': [
+      '1. हम कौन-सा डेटा एकत्र करते हैं',
+      'FLUMEA आपके द्वारा दी गई खाता जानकारी, जैसे नाम, ईमेल पता और प्रोफ़ाइल फ़ोटो, संग्रहीत कर सकता है।',
+      'ऐप में आपके द्वारा बनाया गया डेटा भी सहेजा जा सकता है, जैसे कार्य, आदतें, लक्ष्य, भोजन रिकॉर्ड और प्रगति।',
+      '2. हम आपके डेटा का उपयोग कैसे करते हैं',
+      'हम FLUMEA सुविधाएँ चलाने, खाता जानकारी दिखाने और आपकी योजनाएँ, कार्य, आदतें तथा लक्ष्य सहेजने के लिए डेटा का उपयोग करते हैं।',
+      'आपके अनुरोधित फीचर प्रदान करने और ऐप अनुभव बेहतर बनाने के लिए हम डेटा का उपयोग कर सकते हैं।',
+      '3. डेटा सुरक्षा',
+      'हम परियोजना की सुरक्षा सेटिंग्स के अनुसार प्रमाणीकरण, डेटाबेस और स्टोरेज के लिए Supabase सेवाओं का उपयोग करते हैं।',
+      'अपना पासवर्ड किसी के साथ साझा न करें और लॉगिन विवरण सुरक्षित रखें।',
+      '4. डेटा साझा करना',
+      'हम आपका व्यक्तिगत डेटा नहीं बेचते। ऐप सुविधाएँ चलाने के लिए आवश्यक सेवाएँ अपनी सेटिंग्स के अनुसार डेटा संसाधित कर सकती हैं।',
+      '5. अपना डेटा हटाना',
+      'आप गोपनीयता सेटिंग्स में खाता हटाएँ विकल्प का उपयोग करके अपना खाता और उससे जुड़ा डेटा हटाने की प्रक्रिया शुरू कर सकते हैं।',
+      'खाता हटाना स्थायी है और पूरा होने के बाद इसे वापस नहीं किया जा सकता।',
+      '6. गोपनीयता नीति में अपडेट',
+      'FLUMEA में नई सुविधाएँ या बदलाव आने पर हम इस नीति को अपडेट कर सकते हैं। नया संस्करण ऐप में दिखाया जाएगा।',
+    ],
+    'ja': [
+      '1. 収集するデータ',
+      'FLUMEA は、氏名、メールアドレス、プロフィール写真など、提供されたアカウント情報を保存する場合があります。',
+      'アプリ内で作成したタスク、習慣、目標、食事記録、進捗データも保存される場合があります。',
+      '2. データの利用方法',
+      'FLUMEA の機能提供、アカウント情報の表示、プラン・タスク・習慣・目標の保存のためにデータを使用します。',
+      'リクエストされた機能の提供やアプリ体験の改善にデータを使用する場合があります。',
+      '3. データの保護',
+      'プロジェクトに適用されたセキュリティ設定に従い、認証、データベース、ストレージに Supabase のサービスを使用します。',
+      'アカウントのパスワードを他人と共有せず、ログイン情報を安全に管理してください。',
+      '4. データの共有',
+      '個人データを販売することはありません。アプリ機能の運用に必要なサービスが、それぞれの設定に従ってデータを処理する場合があります。',
+      '5. データの削除',
+      'プライバシー設定の「アカウントを削除」から、アカウントと関連データの削除を開始できます。',
+      'アカウントの削除は永久的で、完了後に取り消すことはできません。',
+      '6. プライバシーポリシーの更新',
+      'FLUMEA に新機能や変更が追加された場合、このポリシーを更新することがあります。更新版はアプリ内に表示されます。',
+    ],
+    'ru': [
+      '1. Какие данные мы собираем',
+      'FLUMEA может сохранять предоставленные вами данные аккаунта, например имя, адрес электронной почты и фотографию профиля.',
+      'Также могут сохраняться данные, созданные в приложении: задачи, привычки, цели, записи о питании и прогрессе.',
+      '2. Как мы используем ваши данные',
+      'Мы используем данные для работы функций FLUMEA, отображения информации аккаунта и сохранения планов, задач, привычек и целей.',
+      'Мы можем использовать данные для предоставления запрошенных функций и улучшения работы приложения.',
+      '3. Защита данных',
+      'Мы используем сервисы Supabase для аутентификации, базы данных и хранения в соответствии с настройками безопасности проекта.',
+      'Не сообщайте пароль от аккаунта другим людям и храните данные для входа в безопасности.',
+      '4. Передача данных',
+      'Мы не продаём ваши персональные данные. Сервисы, необходимые для работы функций приложения, могут обрабатывать данные согласно своим настройкам.',
+      '5. Удаление ваших данных',
+      'Вы можете начать удаление аккаунта и связанных с ним данных с помощью пункта «Удалить аккаунт» в настройках конфиденциальности.',
+      'Удаление аккаунта необратимо после завершения.',
+      '6. Обновления политики конфиденциальности',
+      'Мы можем обновлять эту политику при добавлении функций или изменений в FLUMEA. Обновлённая версия будет доступна в приложении.',
+    ],
+  };
+  final texts = policy[language] ?? policy['en']!;
+  return index >= 0 && index < texts.length ? texts[index] : '';
+}
+
+
 class PrivacyScreen extends StatelessWidget {
   const PrivacyScreen({super.key});
 
@@ -2143,340 +2351,4 @@ class PrivacyPolicyDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final primary = theme.colorScheme.onSurface;
-    final secondary = isDark
-        ? const Color(0xFFB8C2CC)
-        : const Color(0xFF8290A2);
-    final background = theme.scaffoldBackgroundColor;
-    final card = isDark ? const Color(0xFF121820) : Colors.white;
-    final border = isDark ? const Color(0xFF2A3540) : const Color(0xFFE4EBF2);
-
-    return Scaffold(
-      backgroundColor: background,
-      body: SafeArea(
-        child: Directionality(
-          textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 18, 24, 32),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  textDirection: TextDirection.ltr,
-                  children: [
-                    Text(
-                      'FLUMEA',
-                      style: TextStyle(
-                        color: isDark
-                            ? const Color(0xFF6EA7E6)
-                            : PrivacyScreen.navy,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 4,
-                      ),
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      tooltip: _privacyText(context, 'back'),
-                      icon: Icon(
-                        Icons.arrow_forward,
-                        color: primary,
-                        size: 28,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 22),
-                Row(
-                  textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: Text(
-                              _privacyText(context, 'policy'),
-                              textAlign: TextAlign.right,
-                              style: TextStyle(
-                                color: primary,
-                                fontSize: 25,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: Text(
-                              _privacyText(context, 'policy_intro'),
-                              textAlign: TextAlign.right,
-                              style: TextStyle(
-                                color: secondary,
-                                fontSize: 13,
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Container(
-                      width: 58,
-                      height: 58,
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? const Color(0xFF2D2746)
-                            : const Color(0xFFF0ECFF),
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                      child: const Icon(
-                        Icons.description_outlined,
-                        color: Color(0xFF8067D8),
-                        size: 31,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 28),
-                _PolicyCard(
-                  title: '1. البيانات التي نجمعها',
-                  icon: Icons.person_outline_rounded,
-                  iconColor: PrivacyScreen.blue,
-                  iconBackground: isDark
-                      ? const Color(0xFF1C3857)
-                      : PrivacyScreen.lightBlue,
-                  card: card,
-                  border: border,
-                  primary: primary,
-                  secondary: secondary,
-                  children: const [
-                    'قد يحتفظ FLUMEA ببيانات الحساب التي تدخلها مثل الاسم والبريد الإلكتروني وصورة الملف الشخصي.',
-                    'قد تُحفظ أيضًا البيانات التي تنشئها داخل التطبيق، مثل المهام والعادات والأهداف وسجلات الطعام والتقدم.',
-                  ],
-                ),
-                const SizedBox(height: 16),
-                _PolicyCard(
-                  title: '2. كيف نستخدم بياناتك',
-                  icon: Icons.settings_outlined,
-                  iconColor: PrivacyScreen.mint,
-                  iconBackground: isDark
-                      ? const Color(0xFF12372F)
-                      : const Color(0xFFE4F8F3),
-                  card: card,
-                  border: border,
-                  primary: primary,
-                  secondary: secondary,
-                  children: const [
-                    'نستخدم البيانات لتشغيل ميزات FLUMEA وعرض معلومات حسابك وحفظ خططك ومهامك وعاداتك وأهدافك.',
-                    'قد نستخدم بياناتك لتقديم الميزات التي تطلبها وتحسين تجربة استخدام التطبيق.',
-                  ],
-                ),
-                const SizedBox(height: 16),
-                _PolicyCard(
-                  title: '3. حماية بياناتك',
-                  icon: Icons.verified_user_outlined,
-                  iconColor: PrivacyScreen.mint,
-                  iconBackground: isDark
-                      ? const Color(0xFF12372F)
-                      : const Color(0xFFE4F8F3),
-                  card: card,
-                  border: border,
-                  primary: primary,
-                  secondary: secondary,
-                  children: const [
-                    'نستخدم خدمات Supabase لإدارة المصادقة وقاعدة البيانات والتخزين وفق إعدادات الأمان المطبقة على المشروع.',
-                    'لا تشارك كلمة مرور حسابك مع أي شخص، وحافظ على بيانات تسجيل الدخول الخاصة بك.',
-                  ],
-                ),
-                const SizedBox(height: 16),
-                _PolicyCard(
-                  title: '4. مشاركة البيانات',
-                  icon: Icons.share_outlined,
-                  iconColor: const Color(0xFFE79B22),
-                  iconBackground: isDark
-                      ? const Color(0xFF3A2D18)
-                      : const Color(0xFFFFF5DF),
-                  card: card,
-                  border: border,
-                  primary: primary,
-                  secondary: secondary,
-                  children: const [
-                    'لا نبيع بياناتك الشخصية. قد تتم معالجة البيانات عبر الخدمات الضرورية لتشغيل ميزات التطبيق، وفق إعدادات تلك الخدمات.',
-                  ],
-                ),
-                const SizedBox(height: 16),
-                _PolicyCard(
-                  title: '5. حذف بياناتك',
-                  icon: Icons.delete_outline_rounded,
-                  iconColor: const Color(0xFFE45B5B),
-                  iconBackground: isDark
-                      ? const Color(0xFF3A2024)
-                      : const Color(0xFFFFE9E9),
-                  card: card,
-                  border: border,
-                  primary: primary,
-                  secondary: secondary,
-                  children: const [
-                    'يمكنك استخدام خيار حذف الحساب من إعدادات الخصوصية لبدء حذف حسابك والبيانات المرتبطة به.',
-                    'حذف الحساب إجراء نهائي ولا يمكن التراجع عنه بعد اكتماله.',
-                  ],
-                ),
-                const SizedBox(height: 16),
-                _PolicyCard(
-                  title: '6. تحديث سياسة الخصوصية',
-                  icon: Icons.update_outlined,
-                  iconColor: const Color(0xFF8067D8),
-                  iconBackground: isDark
-                      ? const Color(0xFF2D2746)
-                      : const Color(0xFFF0ECFF),
-                  card: card,
-                  border: border,
-                  primary: primary,
-                  secondary: secondary,
-                  children: const [
-                    'قد نحدّث هذه السياسة عند إضافة ميزات أو تغييرات جديدة إلى FLUMEA. سيتم عرض النسخة المحدثة داخل التطبيق.',
-                  ],
-                ),
-                const SizedBox(height: 22),
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? const Color(0xFF102C29)
-                        : const Color(0xFFEAFBF7),
-                    borderRadius: BorderRadius.circular(28),
-                    border: Border.all(
-                      color: isDark
-                          ? const Color(0xFF22534C)
-                          : const Color(0xFFD1F2EA),
-                    ),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          _privacyText(context, 'policy_footer'),
-                          textAlign: TextAlign.right,
-                          style: TextStyle(
-                            color: primary,
-                            fontSize: 13,
-                            height: 1.5,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Container(
-                        width: 54,
-                        height: 54,
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? const Color(0xFF17443D)
-                              : const Color(0xFFDDF7F0),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.shield_outlined,
-                          color: PrivacyScreen.mint,
-                          size: 29,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PolicyCard extends StatelessWidget {
-  const _PolicyCard({
-    required this.title,
-    required this.icon,
-    required this.iconColor,
-    required this.iconBackground,
-    required this.card,
-    required this.border,
-    required this.primary,
-    required this.secondary,
-    required this.children,
-  });
-
-  final String title;
-  final IconData icon;
-  final Color iconColor;
-  final Color iconBackground;
-  final Color card;
-  final Color border;
-  final Color primary;
-  final Color secondary;
-  final List<String> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-      decoration: BoxDecoration(
-        color: card,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                    color: primary,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 14),
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: iconBackground,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Icon(icon, color: iconColor, size: 27),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          ...children.map(
-            (text) => Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Text(
-                text,
-                textAlign: TextAlign.right,
-                style: TextStyle(
-                  color: secondary,
-                  fontSize: 14.5,
-                  height: 1.65,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+    final isDark = theme.br
