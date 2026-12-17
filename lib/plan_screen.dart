@@ -7,6 +7,8 @@ import 'bottom_navigation.dart';
 import 'services/task_service.dart';
 import 'services/habit_service.dart';
 import 'services/flumea_notification_service.dart';
+import 'flumea_localizations.dart';
+import 'language_controller.dart';
 
 class PlanScreen extends StatefulWidget {
   const PlanScreen({super.key});
@@ -776,7 +778,7 @@ class _PlanScreenState extends State<PlanScreen> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: background,
         body: MediaQuery(
@@ -866,7 +868,7 @@ class _PlanScreenState extends State<PlanScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  'الخطة',
+                  FlumeaLocalizations.of(context).text('plan_title'),
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     fontSize: 27,
@@ -884,7 +886,7 @@ class _PlanScreenState extends State<PlanScreen> {
             ),
             const SizedBox(height: 4),
             Text(
-              'نظم يومك وحقق أهدافك',
+              FlumeaLocalizations.of(context).text('plan_subtitle'),
               textAlign: TextAlign.right,
               style: TextStyle(
                 fontSize: 14.4,
@@ -942,7 +944,7 @@ class _PlanScreenState extends State<PlanScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'اليوم',
+                  FlumeaLocalizations.of(context).text('today'),
                   style: TextStyle(
                     color: navy,
                     fontSize: 14.4,
@@ -968,13 +970,13 @@ class _PlanScreenState extends State<PlanScreen> {
 
   Widget _buildDays() {
     const dayNames = [
-      'الأحد',
-      'الاثنين',
-      'الثلاثاء',
-      'الأربعاء',
-      'الخميس',
-      'الجمعة',
-      'السبت',
+      FlumeaLocalizations.of(context).text('sunday'),
+      FlumeaLocalizations.of(context).text('monday'),
+      FlumeaLocalizations.of(context).text('tuesday'),
+      FlumeaLocalizations.of(context).text('wednesday'),
+      FlumeaLocalizations.of(context).text('thursday'),
+      FlumeaLocalizations.of(context).text('friday'),
+      FlumeaLocalizations.of(context).text('saturday'),
     ];
 
     final now = DateTime.now();
@@ -1106,7 +1108,7 @@ class _PlanScreenState extends State<PlanScreen> {
                           MainAxisAlignment.start,
                       children: [
                         Text(
-                          'خطة اليوم',
+                          FlumeaLocalizations.of(context).text('today_plan'),
                           style: TextStyle(
                             fontSize: 18.9,
                             fontWeight:
@@ -1154,7 +1156,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 child: _summaryItem(
                   Icons.check_circle,
                   '$completed',
-                  'مهام مكتملة',
+                  FlumeaLocalizations.of(context).text('completed_tasks'),
                   cyan,
                 ),
               ),
@@ -1162,7 +1164,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 child: _summaryItem(
                   Icons.gps_fixed,
                   '$remaining',
-                  'مهام متبقية',
+                  FlumeaLocalizations.of(context).text('remaining_tasks'),
                   blue,
                 ),
               ),
@@ -1170,7 +1172,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 child: _summaryItem(
                   Icons.local_fire_department,
                   '$_activeDays',
-                  'يوم نشط',
+                  FlumeaLocalizations.of(context).text('active_day'),
                   const Color(
                     0xFFEF5350,
                   ),
@@ -1292,7 +1294,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 ),
               ),
               Text(
-                'مكتملة',
+                FlumeaLocalizations.of(context).text('completed'),
                 style: TextStyle(
                   fontSize: 8.1,
                   color:
@@ -1333,7 +1335,7 @@ class _PlanScreenState extends State<PlanScreen> {
               children: [
                 Expanded(
                   child: Text(
-                    'مهام اليوم',
+                    FlumeaLocalizations.of(context).text('tasks_today'),
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight:
@@ -1367,7 +1369,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 horizontal: 20,
               ),
               child: Text(
-                'لا توجد مهام بعد',
+                FlumeaLocalizations.of(context).text('no_tasks'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: _subtle,
@@ -1416,7 +1418,7 @@ class _PlanScreenState extends State<PlanScreen> {
                     Text(
                       _isSavingTask
                           ? 'جاري الحفظ...'
-                          : 'إضافة مهمة جديدة',
+                          : FlumeaLocalizations.of(context).text('add_new_task'),
                       style: TextStyle(
                         color: blue,
                         fontSize: 14.4,
@@ -1689,7 +1691,7 @@ class _PlanScreenState extends State<PlanScreen> {
     int index,
   ) {
     return PopupMenuButton<String>(
-      tooltip: 'خيارات المهمة',
+      tooltip: FlumeaLocalizations.of(context).text('task_options'),
       padding: EdgeInsets.zero,
       color: _surface,
       elevation: 10,
@@ -1717,19 +1719,19 @@ class _PlanScreenState extends State<PlanScreen> {
             value: 'view',
             icon: Icons.visibility_outlined,
             iconColor: blue,
-            label: 'عرض المهمة',
+            label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('view_task')),
           ),
           _menuItem(
             value: 'reset',
             icon: Icons.refresh_rounded,
             iconColor: cyan,
-            label: 'إعادة المهمة',
+            label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('reset_task')),
           ),
           _menuItem(
             value: 'delete',
             icon: Icons.delete_outline_rounded,
             iconColor: const Color(0xFFD64545),
-            label: 'حذف المهمة',
+            label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('delete_task')),
             destructive: true,
           ),
         ];
@@ -1786,7 +1788,7 @@ class _PlanScreenState extends State<PlanScreen> {
       context: context,
       barrierColor: Colors.black54,
       builder: (dialogContext) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
         child: AlertDialog(
           backgroundColor: _surface,
           elevation: 12,
@@ -1809,7 +1811,7 @@ class _PlanScreenState extends State<PlanScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'تفاصيل المهمة',
+                  FlumeaLocalizations.of(context).text('task_details'),
                   textAlign: TextAlign.right,
                   style: TextStyle(color: navy, fontSize: 20, fontWeight: FontWeight.w800),
                 ),
@@ -1849,7 +1851,7 @@ class _PlanScreenState extends State<PlanScreen> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   padding: const EdgeInsets.symmetric(vertical: 13),
                 ),
-                child: Text('إغلاق', style: TextStyle(color: navy, fontWeight: FontWeight.w800)),
+                child: Text(FlumeaLocalizations.of(context).text('close'), style: TextStyle(color: navy, fontWeight: FontWeight.w800)),
               ),
             ),
           ],
@@ -1929,7 +1931,7 @@ class _PlanScreenState extends State<PlanScreen> {
             ),
           ),
           child: Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
             child: child,
           ),
         );
@@ -2093,7 +2095,7 @@ class _PlanScreenState extends State<PlanScreen> {
       barrierColor: Colors.black54,
       builder: (dialogContext) {
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: Dialog(
             backgroundColor: Colors.transparent,
             insetPadding: EdgeInsets.symmetric(
@@ -2136,7 +2138,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                         CrossAxisAlignment.end,
                                     children: [
                                       Text(
-                                        'إضافة مهمة جديدة',
+                                        FlumeaLocalizations.of(context).text('add_new_task'),
                                         textAlign: TextAlign.right,
                                         style: TextStyle(
                                           color: navy,
@@ -2213,7 +2215,7 @@ class _PlanScreenState extends State<PlanScreen> {
 
                           _modernTaskField(
                             controller: nameController,
-                            label: 'اسم المهمة *',
+                            label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('task_name_required')),
                             hint: '',
                             icon: Icons.edit_outlined,
                             iconBackground: _taskAdd,
@@ -2257,7 +2259,7 @@ class _PlanScreenState extends State<PlanScreen> {
                             child: AbsorbPointer(
                               child: _modernTaskField(
                                 controller: timeController,
-                                label: 'الوقت *',
+                                label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('time_required')),
                                 hint: '',
                                 icon: Icons.access_time_rounded,
                                 iconBackground: const Color(0xFFFFEEF0),
@@ -2292,7 +2294,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                 ),
                                 builder: (sheetContext) {
                                   return Directionality(
-                                    textDirection: TextDirection.rtl,
+                                    textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                                     child: SafeArea(
                                       child: Padding(
                                         padding: EdgeInsets.fromLTRB(
@@ -2315,7 +2317,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                             ),
                                             SizedBox(height: 14),
                                             Text(
-                                              'اختر التصنيف',
+                                              FlumeaLocalizations.of(context).text('choose_category'),
                                               style: TextStyle(
                                                 color: navy,
                                                 fontSize: 18,
@@ -2367,7 +2369,7 @@ class _PlanScreenState extends State<PlanScreen> {
                             child: AbsorbPointer(
                               child: _modernTaskField(
                                 controller: categoryController,
-                                label: 'التصنيف *',
+                                label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('category_required')),
                                 hint: '',
                                 icon: Icons.local_offer_outlined,
                                 iconBackground: const Color(0xFFFFF3DD),
@@ -2382,7 +2384,7 @@ class _PlanScreenState extends State<PlanScreen> {
 
                           _modernTaskField(
                             controller: emojiController,
-                            label: 'الإيموجي',
+                            label: FlumeaLocalizations.of(context).text('الإيموجي'),
                             hint: '',
                             icon: Icons.sentiment_satisfied_alt_outlined,
                             iconBackground: const Color(0xFFEDEBFF),
@@ -2414,7 +2416,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                     ),
                                   ),
                                   child: Text(
-                                    'إلغاء',
+                                    FlumeaLocalizations.of(context).text('cancel'),
                                     style: TextStyle(
                                       color: navy,
                                       fontSize: 14.4,
@@ -2710,7 +2712,7 @@ class _PlanScreenState extends State<PlanScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text(
-                'أهداف الأسبوع',
+                FlumeaLocalizations.of(context).text('weekly_goals'),
                 textAlign: TextAlign.right,
                 style: TextStyle(
                   color: navy,
@@ -2729,7 +2731,7 @@ class _PlanScreenState extends State<PlanScreen> {
           if (_weeklyGoals.isEmpty) ...[
             const SizedBox(height: 18),
             Text(
-              'لا توجد أهداف أسبوعية بعد',
+              FlumeaLocalizations.of(context).text('no_weekly_goals'),
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: _subtle,
@@ -2760,7 +2762,7 @@ class _PlanScreenState extends State<PlanScreen> {
               size: MediaQuery.sizeOf(context).width < 600 ? 20 * 0.90 : 20,
             ),
             label: Text(
-              _weeklyGoals.length >= 3 ? 'الحد الأقصى 3 أهداف' : 'إضافة هدف',
+              _weeklyGoals.length >= 3 ? 'الحد الأقصى 3 أهداف' : FlumeaLocalizations.of(context).text('add_goal'),
               style: const TextStyle(
                 fontSize: 12.6,
                 fontWeight: FontWeight.w800,
@@ -2782,7 +2784,7 @@ class _PlanScreenState extends State<PlanScreen> {
   }
 
   Widget _goalRow(int index, Map<String, dynamic> goal) {
-    final title = _safeString(goal['title'], fallback: 'هدف أسبوعي');
+    final title = _safeString(goal['title'], fallback: FlumeaLocalizations.of(context).text('weekly_goal'));
     final current = (goal['current'] as int?) ?? 0;
     const total = 1;
     final completed = current >= total;
@@ -2833,7 +2835,7 @@ class _PlanScreenState extends State<PlanScreen> {
           ),
           const SizedBox(width: 4),
           PopupMenuButton<String>(
-            tooltip: 'خيارات الهدف',
+            tooltip: FlumeaLocalizations.of(context).text('goal_options'),
             padding: EdgeInsets.zero,
             icon: Icon(
               Icons.more_vert_rounded,
@@ -2865,9 +2867,9 @@ class _PlanScreenState extends State<PlanScreen> {
               }
             },
             itemBuilder: (context) => [
-              _menuItem(value: 'view', icon: Icons.visibility_outlined, iconColor: blue, label: 'عرض الهدف'),
-              _menuItem(value: 'reset', icon: Icons.refresh_rounded, iconColor: cyan, label: 'إعادة الهدف'),
-              _menuItem(value: 'delete', icon: Icons.delete_outline_rounded, iconColor: const Color(0xFFD64545), label: 'حذف الهدف', destructive: true),
+              _menuItem(value: 'view', icon: Icons.visibility_outlined, iconColor: blue, label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('view_goal'))),
+              _menuItem(value: 'reset', icon: Icons.refresh_rounded, iconColor: cyan, label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('reset_goal'))),
+              _menuItem(value: 'delete', icon: Icons.delete_outline_rounded, iconColor: const Color(0xFFD64545), label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('delete_goal')), destructive: true),
             ],
           ),
           const SizedBox(width: 4),
@@ -2908,7 +2910,7 @@ class _PlanScreenState extends State<PlanScreen> {
       context: context,
       barrierColor: Colors.black54,
       builder: (dialogContext) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
         child: AlertDialog(
           backgroundColor: _surface,
           elevation: 12,
@@ -2930,7 +2932,7 @@ class _PlanScreenState extends State<PlanScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'تفاصيل الهدف',
+                  FlumeaLocalizations.of(context).text('goal_details'),
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     color: navy,
@@ -2994,7 +2996,7 @@ class _PlanScreenState extends State<PlanScreen> {
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
               child: Text(
-                'إغلاق',
+                FlumeaLocalizations.of(context).text('close'),
                 style: TextStyle(color: blue, fontWeight: FontWeight.w800),
               ),
             ),
@@ -3026,7 +3028,7 @@ class _PlanScreenState extends State<PlanScreen> {
       barrierColor: Colors.black54,
       builder: (dialogContext) {
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: AlertDialog(
             backgroundColor: _surface,
             shape: RoundedRectangleBorder(
@@ -3070,7 +3072,7 @@ class _PlanScreenState extends State<PlanScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext),
-                child: Text('إلغاء', style: TextStyle(color: _subtle)),
+                child: Text(FlumeaLocalizations.of(context).text('cancel'), style: TextStyle(color: _subtle)),
               ),
               ElevatedButton.icon(
                 onPressed: () async {
@@ -3129,7 +3131,7 @@ class _PlanScreenState extends State<PlanScreen> {
                   Navigator.pop(dialogContext);
                 },
                 icon: const Icon(Icons.add),
-                label: const Text('إضافة'),
+                label: Text(FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('add'))),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: blue,
                   foregroundColor: Colors.white,
@@ -3166,7 +3168,7 @@ class _PlanScreenState extends State<PlanScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text(
-                'عادات اليوم',
+                FlumeaLocalizations.of(context).text('habits_today'),
                 style: TextStyle(
                   color: navy,
                   fontSize: 15.3,
@@ -3186,7 +3188,7 @@ class _PlanScreenState extends State<PlanScreen> {
             Padding(
               padding: EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                'لا توجد عادات بعد',
+                FlumeaLocalizations.of(context).text('no_habits'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Color(0xFF7B8798),
@@ -3220,7 +3222,7 @@ class _PlanScreenState extends State<PlanScreen> {
               size: MediaQuery.sizeOf(context).width < 600 ? 20 * 0.90 : 20,
             ),
             label: Text(
-              _isSavingHabit ? 'جاري الحفظ...' : 'إضافة عادة',
+              _isSavingHabit ? 'جاري الحفظ...' : FlumeaLocalizations.of(context).text('add_habit'),
               style: TextStyle(
                 fontSize: 12.6,
                 fontWeight: FontWeight.w800,
@@ -3265,11 +3267,11 @@ class _PlanScreenState extends State<PlanScreen> {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
         child: AlertDialog(
           backgroundColor: _surface,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26), side: BorderSide(color: _border)),
-          title: Text('تفاصيل العادة', textAlign: TextAlign.right, style: TextStyle(color: navy, fontWeight: FontWeight.w800)),
+          title: Text(FlumeaLocalizations.of(context).text('habit_details'), textAlign: TextAlign.right, style: TextStyle(color: navy, fontWeight: FontWeight.w800)),
           content: Row(
             children: [
               Container(width: 48, height: 48, decoration: BoxDecoration(color: blue.withValues(alpha: _isDark ? .16 : .08), shape: BoxShape.circle), child: Icon(icon, color: blue)),
@@ -3277,7 +3279,7 @@ class _PlanScreenState extends State<PlanScreen> {
               Expanded(child: Text(title, textAlign: TextAlign.right, style: TextStyle(color: navy, fontSize: 17, fontWeight: FontWeight.w800, height: 1.4))),
             ],
           ),
-          actions: [TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: Text('إغلاق', style: TextStyle(color: blue, fontWeight: FontWeight.w800)))],
+          actions: [TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: Text(FlumeaLocalizations.of(context).text('close'), style: TextStyle(color: blue, fontWeight: FontWeight.w800)))],
         ),
       ),
     );
@@ -3344,7 +3346,7 @@ class _PlanScreenState extends State<PlanScreen> {
           ),
           SizedBox(width: 4),
           PopupMenuButton<String>(
-            tooltip: 'خيارات العادة',
+            tooltip: FlumeaLocalizations.of(context).text('habit_options'),
             padding: EdgeInsets.zero,
             icon: Icon(
               Icons.more_vert_rounded,
@@ -3367,9 +3369,9 @@ class _PlanScreenState extends State<PlanScreen> {
               }
             },
             itemBuilder: (context) => [
-              _menuItem(value: 'view', icon: Icons.visibility_outlined, iconColor: blue, label: 'عرض العادة'),
-              _menuItem(value: 'reset', icon: Icons.refresh_rounded, iconColor: cyan, label: 'إعادة العادة'),
-              _menuItem(value: 'delete', icon: Icons.delete_outline_rounded, iconColor: const Color(0xFFD64545), label: 'حذف العادة', destructive: true),
+              _menuItem(value: 'view', icon: Icons.visibility_outlined, iconColor: blue, label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('view_habit'))),
+              _menuItem(value: 'reset', icon: Icons.refresh_rounded, iconColor: cyan, label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('reset_habit'))),
+              _menuItem(value: 'delete', icon: Icons.delete_outline_rounded, iconColor: const Color(0xFFD64545), label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('delete_habit')), destructive: true),
             ],
           ),
           SizedBox(width: 4),
@@ -3419,14 +3421,14 @@ class _PlanScreenState extends State<PlanScreen> {
       context: context,
       builder: (dialogContext) {
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: AlertDialog(
             backgroundColor: _surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(28),
             ),
             title: Text(
-              'إضافة عادة جديدة',
+              FlumeaLocalizations.of(context).text('add_new_habit'),
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: navy,
@@ -3436,7 +3438,7 @@ class _PlanScreenState extends State<PlanScreen> {
             ),
             content: _habitDialogField(
               controller: nameController,
-              label: 'اسم العادة',
+              label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('habit_name')),
               icon: Icons.repeat,
             ),
             actionsPadding: EdgeInsets.fromLTRB(
@@ -3461,7 +3463,7 @@ class _PlanScreenState extends State<PlanScreen> {
                         ),
                       ),
                       child: Text(
-                        'إلغاء',
+                        FlumeaLocalizations.of(context).text('cancel'),
                         style: TextStyle(
                           color: navy,
                           fontSize: 14.4,
@@ -3580,7 +3582,7 @@ class _PlanScreenState extends State<PlanScreen> {
                         ),
                       ),
                       child: Text(
-                        'إضافة',
+                        FlumeaLocalizations.of(context).text('add'),
                         style: TextStyle(
                           fontSize: 14.4,
                           fontWeight: FontWeight.w800,
