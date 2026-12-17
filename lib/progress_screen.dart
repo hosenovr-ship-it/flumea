@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'bottom_navigation.dart';
 import 'services/flumea_notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'flumea_localizations.dart';
+import 'language_controller.dart';
 
 class ProgressScreen extends StatefulWidget {
   const ProgressScreen({super.key});
@@ -232,7 +234,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
     if (data.achievements.isEmpty) return;
 
     final achievement = data.achievements.first;
-    if (achievement.title == 'ابدأ تسجيل إنجازاتك') return;
+    if (achievement.title == FlumeaLocalizations.of(context).text('start_tracking_achievements')) return;
 
     final prefs = await SharedPreferences.getInstance();
     final today = _dateKey(DateTime.now());
@@ -426,8 +428,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
       periodLabel: _periodLabel(_selectedPeriod),
       improvement: improvement,
       improvementLabel: previousRate == 0 && currentRate == 0
-          ? 'لا توجد بيانات كافية للمقارنة'
-          : 'مقارنة بالفترة السابقة',
+          ? FlumeaLocalizations.of(context).text('not_enough_comparison_data')
+          : FlumeaLocalizations.of(context).text('compared_to_previous_period'),
       achievements: _buildAchievements(
         habitLogs: habitLogs,
         tasks: tasks,
@@ -719,7 +721,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         Icons.check_circle_rounded,
         green,
         'أكملت ${completedTodayIds.length} من ${habits.length} عادات اليوم',
-        'استمر على نفس الإيقاع وحافظ على تقدمك.',
+        FlumeaLocalizations.of(context).text('keep_your_momentum'),
       ));
     }
 
@@ -728,7 +730,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         Icons.local_fire_department_rounded,
         green,
         'سلسلة عادات: $currentStreak ${currentStreak == 1 ? 'يوم' : 'أيام'}',
-        'استمر يومًا بعد يوم لبناء عادة أقوى.',
+        FlumeaLocalizations.of(context).text('build_stronger_habit'),
       ));
     }
 
@@ -745,14 +747,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
         Icons.school_rounded,
         blue,
         'أنجزت $studyTasks ${studyTasks == 1 ? 'مهمة' : 'مهام'} مرتبطة بالتعلم',
-        'كل جلسة مكتملة تقرّبك من هدفك.',
+        FlumeaLocalizations.of(context).text('each_session_brings_you_closer'),
       ));
     } else if (completedTasks.isNotEmpty) {
       result.add(_AchievementData(
         Icons.task_alt_rounded,
         blue,
         'أنجزت ${completedTasks.length} ${completedTasks.length == 1 ? 'مهمة' : 'مهام'}',
-        'تقدمك في المهام يظهر هنا تلقائيًا.',
+        FlumeaLocalizations.of(context).text('task_progress_appears_here'),
       ));
     }
 
@@ -761,7 +763,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         Icons.flag_rounded,
         Colors.orange,
         'أكملت $completedGoals ${completedGoals == 1 ? 'هدفًا' : 'أهدافًا'}',
-        'إنجاز حقيقي يُضاف إلى رحلتك.',
+        FlumeaLocalizations.of(context).text('real_achievement'),
       ));
     }
 
@@ -770,7 +772,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         Icons.track_changes_rounded,
         blue,
         'سجلت ${completedLogs.length} إكمالات للعادات',
-        'كل تسجيل جديد يساعدك على رؤية تقدمك بوضوح.',
+        FlumeaLocalizations.of(context).text('each_log_shows_progress'),
       ));
     }
 
@@ -778,8 +780,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
       result.add(const _AchievementData(
         Icons.auto_awesome_rounded,
         green,
-        'ابدأ تسجيل إنجازاتك',
-        'أكمل عادة أو مهمة لتظهر إنجازاتك هنا.',
+        FlumeaLocalizations.of(context).text('start_tracking_achievements'),
+        FlumeaLocalizations.of(context).text('complete_habit_or_task'),
       ));
     }
 
@@ -831,9 +833,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
       case 0:
         return 'اليوم';
       case 1:
-        return 'آخر 7 أيام';
+        return FlumeaLocalizations.of(context).text('last_7_days');
       default:
-        return 'هذا الشهر';
+        return FlumeaLocalizations.of(context).text('this_month');
     }
   }
 
@@ -901,7 +903,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: _pageBackground,
         body: MediaQuery(
@@ -990,7 +992,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             const SizedBox(height: 14),
             ElevatedButton(
               onPressed: _loadProgress,
-              child: Text('إعادة المحاولة'),
+              child: Text(FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('retry'))),
             ),
           ],
         ),
@@ -1011,7 +1013,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   Icon(Icons.bar_chart_rounded, color: _primaryText, size: 27),
                   const SizedBox(width: 8),
                   Text(
-                    'التقدم',
+                    FlumeaLocalizations.of(context).text('progress'),
                     style: TextStyle(
                       color: _primaryText,
                       fontSize: 27,
@@ -1036,7 +1038,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         Align(
           alignment: Alignment.centerRight,
           child: Text(
-            'رحلتك نحو نسخة أفضل من نفسك',
+            FlumeaLocalizations.of(context).text('progress_subtitle'),
             style: TextStyle(color: _secondaryText, fontSize: 14.4),
           ),
         ),
@@ -1045,7 +1047,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   }
 
   Widget _periodSelector() {
-    const titles = ['اليوم', 'الأسبوع', 'الشهر'];
+    final titles = [FlumeaLocalizations.of(context).text('today'), FlumeaLocalizations.of(context).text('week'), FlumeaLocalizations.of(context).text('month')];
     return Container(
       height: 52,
       decoration: BoxDecoration(
@@ -1097,7 +1099,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           child: _statCard(
             icon: Icons.local_fire_department_rounded,
             value: '${_data.activityDays}',
-            title: 'أيام النشاط',
+            title: FlumeaLocalizations.of(context).text('activity_days'),
             background: _greenBackground,
             iconColor: green,
           ),
@@ -1107,7 +1109,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           child: _statCard(
             icon: Icons.track_changes_rounded,
             value: '${_data.completedHabitLogs}',
-            title: 'العادات المكتملة',
+            title: FlumeaLocalizations.of(context).text('completed_habits'),
             background: _blueBackground,
             iconColor: blue,
           ),
@@ -1117,7 +1119,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           child: _statCard(
             icon: Icons.task_alt_rounded,
             value: '${_data.timeSummary.completedTasks}',
-            title: 'المهام المكتملة',
+            title: FlumeaLocalizations.of(context).text('completed_tasks'),
             background: _yellowBackground,
             iconColor: Colors.orange,
           ),
@@ -1189,7 +1191,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  'معدل إكمال العادات',
+                  FlumeaLocalizations.of(context).text('habit_completion_rate'),
                   style: TextStyle(
                     color: _primaryText,
                     fontSize: 18.9,
@@ -1214,7 +1216,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                       ),
                     ),
                     Text(
-                      'معدل اليوم',
+                      FlumeaLocalizations.of(context).text('daily_average'),
                       style: TextStyle(color: _primaryText, fontSize: 10.8),
                     ),
                   ],
@@ -1234,7 +1236,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             child: count == 0
                 ? Center(
                     child: Text(
-                      'أضف عاداتك لتظهر بيانات التقدم هنا',
+                      FlumeaLocalizations.of(context).text('add_habits_to_see_progress'),
                       style: TextStyle(color: _secondaryText, fontSize: 11.7),
                     ),
                   )
@@ -1515,7 +1517,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             children: [
               Expanded(
                 child: Text(
-                  'معدل إكمال المهمة',
+                  FlumeaLocalizations.of(context).text('task_completion_rate'),
                   style: TextStyle(
                     color: _primaryText,
                     fontSize: 16.2,
@@ -1562,7 +1564,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                             ),
                           ),
                           Text(
-                            'معدل الإكمال',
+                            FlumeaLocalizations.of(context).text('completion_rate'),
                             style: TextStyle(color: _secondaryText, fontSize: 10.8),
                           ),
                         ],
@@ -1603,7 +1605,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'تحسنك عبر الوقت',
+            FlumeaLocalizations.of(context).text('improvement_over_time'),
             textAlign: TextAlign.right,
             style: TextStyle(
               color: _primaryText,
@@ -1618,7 +1620,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 child: OutlinedButton.icon(
                   onPressed: _openWeeklyTrend,
                   icon: const Icon(Icons.calendar_view_week_rounded, size: 15),
-                  label: const Text('عرض الكل', maxLines: 1, overflow: TextOverflow.ellipsis),
+                  label: const Text(FlumeaLocalizations.of(context).text('view_all'), maxLines: 1, overflow: TextOverflow.ellipsis),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: blue,
                     side: BorderSide(color: blue.withValues(alpha: 0.25)),
@@ -1633,7 +1635,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 child: OutlinedButton.icon(
                   onPressed: _openFullMonthTrend,
                   icon: const Icon(Icons.calendar_month_rounded, size: 15),
-                  label: const Text('عرض الشهر', maxLines: 1, overflow: TextOverflow.ellipsis),
+                  label: const Text(FlumeaLocalizations.of(context).text('view_month'), maxLines: 1, overflow: TextOverflow.ellipsis),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: green,
                     side: BorderSide(color: green.withValues(alpha: 0.28)),
@@ -1668,7 +1670,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   ),
                   const SizedBox(height: 9),
                   Text(
-                    'كل يوم فرصة لتتقدم',
+                    FlumeaLocalizations.of(context).text('every_day_is_a_chance'),
                     textAlign: TextAlign.center,
                     style: TextStyle(color: _primaryText, fontSize: 12.2, fontWeight: FontWeight.w800),
                   ),
@@ -1713,7 +1715,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         builder: (context) => _TrendHistoryScreen(
           title: isMonth ? 'تقدم الشهر' : 'تقدم آخر 7 أيام',
           monthTitle: '${months[now.month - 1]} ${now.year}',
-          periodLabel: isMonth ? 'الشهر كاملًا' : 'آخر 7 أيام',
+          periodLabel: isMonth ? 'الشهر كاملًا' : FlumeaLocalizations.of(context).text('last_7_days'),
           habitValues: habitValues,
           habitLabels: habitLabels,
           taskValues: taskValues,
@@ -1817,7 +1819,7 @@ class _TrendHistoryScreen extends StatelessWidget {
     }
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: background,
         appBar: AppBar(
@@ -1865,7 +1867,7 @@ class _TrendHistoryScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text('${(average * 100).round()}%', style: TextStyle(color: green, fontSize: isPhone ? 19 : 22, fontWeight: FontWeight.w900)),
-                          Text('معدل إكمال العادات', style: TextStyle(color: secondary, fontSize: isPhone ? 8.5 : 10)),
+                          Text(FlumeaLocalizations.of(context).text('habit_completion_rate'), style: TextStyle(color: secondary, fontSize: isPhone ? 8.5 : 10)),
                         ],
                       ),
                     ],
@@ -1878,7 +1880,7 @@ class _TrendHistoryScreen extends StatelessWidget {
                   values: habitValues,
                   labels: habitLabels,
                   barColor: isDark ? const Color(0xFF60A5FA) : const Color(0xFF193B57),
-                  legend: 'نسبة إكمال العادات يوميًا',
+                  legend: FlumeaLocalizations.of(context).text('daily_habit_completion_rate'),
                 ),
                 SizedBox(height: isPhone ? 9 : 14),
                 chartCard(
@@ -1930,7 +1932,7 @@ class _TrendBarChart extends StatelessWidget {
     required this.isDark,
     required this.compact,
     this.barColor,
-    this.legend = 'نسبة إكمال العادات يوميًا',
+    this.legend = FlumeaLocalizations.of(context).text('daily_habit_completion_rate'),
   });
 
   @override
@@ -2111,13 +2113,13 @@ class _ProgressData {
         trendLabels: ['اليوم'],
         periodLabel: 'اليوم',
         improvement: 0,
-        improvementLabel: 'لا توجد بيانات كافية للمقارنة',
+        improvementLabel: FlumeaLocalizations.of(context).text('not_enough_comparison_data'),
         achievements: [
           _AchievementData(
             Icons.auto_awesome_rounded,
             Color(0xFF18B77A),
-            'ابدأ تسجيل إنجازاتك',
-            'أكمل عادة أو مهمة لتظهر إنجازاتك هنا.',
+            FlumeaLocalizations.of(context).text('start_tracking_achievements'),
+            FlumeaLocalizations.of(context).text('complete_habit_or_task'),
           ),
         ],
         timeSummary: _TimeSummary(totalTasks: 0, completedTasks: 0, inProgressTasks: 0, unfinishedTasks: 0, topTags: []),
