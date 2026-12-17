@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import 'language_controller.dart';
 
 enum FlumeaNotificationType {
   general,
@@ -20,17 +21,102 @@ class FlumeaNotificationService {
   static final FlumeaNotificationService instance =
       FlumeaNotificationService._();
 
+
+  static String _localizedNotificationText(String key, {String? value}) {
+    final language = FlumeaLanguageController.languageCode;
+    const messages = <String, Map<String, String>>{
+      'ar': {
+        'channel':_localizedNotificationText('channel'),
+        'channel_desc':'تنبيهات المهام والعادات والإنجازات في FLUMEA.',
+        'water_title':'حان وقت شرب الماء 💧',
+        'water_body':'خذ لحظة واشرب بعض الماء لتحافظ على ترطيبك.',
+        'habit_title':'حان وقت عاداتك اليومية 🎯',
+        'habit_body':'خصص دقائق لإنجاز عاداتك والمحافظة على تقدمك.',
+        'task_title':'موعد مهمتك 📝',
+        'task_body':'حان وقت تنفيذ: ${value ?? ''}',
+      },
+      'en': {
+        'channel':'FLUMEA notifications',
+        'channel_desc':'Reminders for tasks, habits, and achievements in FLUMEA.',
+        'water_title':'Time to drink water 💧',
+        'water_body':'Take a moment to drink some water and stay hydrated.',
+        'habit_title':'Time for your daily habits 🎯',
+        'habit_body':'Spend a few minutes completing your habits and keeping your progress.',
+        'task_title':'Task reminder 📝',
+        'task_body':'Time to work on: ${value ?? ''}',
+      },
+      'es': {
+        'channel':'Notificaciones de FLUMEA',
+        'channel_desc':'Recordatorios de tareas, hábitos y logros en FLUMEA.',
+        'water_title':'Hora de beber agua 💧','water_body':'Tómate un momento para beber agua y mantenerte hidratado.',
+        'habit_title':'Hora de tus hábitos diarios 🎯','habit_body':'Dedica unos minutos a completar tus hábitos y mantener tu progreso.',
+        'task_title':'Recordatorio de tarea 📝','task_body':'Es hora de realizar: ${value ?? ''}',
+      },
+      'fr': {
+        'channel':'Notifications FLUMEA','channel_desc':'Rappels de tâches, d’habitudes et de réussites dans FLUMEA.',
+        'water_title':'Il est temps de boire de l’eau 💧','water_body':'Prenez un instant pour boire de l’eau et rester hydraté.',
+        'habit_title':'C’est l’heure de vos habitudes 🎯','habit_body':'Prenez quelques minutes pour accomplir vos habitudes et progresser.',
+        'task_title':'Rappel de tâche 📝','task_body':'Il est temps de faire : ${value ?? ''}',
+      },
+      'de': {
+        'channel':'FLUMEA-Benachrichtigungen','channel_desc':'Erinnerungen an Aufgaben, Gewohnheiten und Erfolge in FLUMEA.',
+        'water_title':'Zeit, Wasser zu trinken 💧','water_body':'Trink etwas Wasser und achte auf eine gute Flüssigkeitszufuhr.',
+        'habit_title':'Zeit für deine täglichen Gewohnheiten 🎯','habit_body':'Nimm dir ein paar Minuten für deine Gewohnheiten und deinen Fortschritt.',
+        'task_title':'Aufgabenerinnerung 📝','task_body':'Zeit für folgende Aufgabe: ${value ?? ''}',
+      },
+      'tr': {
+        'channel':'FLUMEA bildirimleri','channel_desc':'FLUMEA görev, alışkanlık ve başarı hatırlatmaları.',
+        'water_title':'Su içme zamanı 💧','water_body':'Biraz su içerek sıvı dengenizi koruyun.',
+        'habit_title':'Günlük alışkanlıklarının zamanı 🎯','habit_body':'Alışkanlıklarını tamamlamak için birkaç dakika ayır.',
+        'task_title':'Görev hatırlatması 📝','task_body':'Şimdi yapılması gereken: ${value ?? ''}',
+      },
+      'pt': {
+        'channel':'Notificações FLUMEA','channel_desc':'Lembretes de tarefas, hábitos e conquistas no FLUMEA.',
+        'water_title':'Hora de beber água 💧','water_body':'Faça uma pausa para beber água e manter-se hidratado.',
+        'habit_title':'Hora dos seus hábitos diários 🎯','habit_body':'Reserve alguns minutos para concluir seus hábitos e manter seu progresso.',
+        'task_title':'Lembrete de tarefa 📝','task_body':'Está na hora de fazer: ${value ?? ''}',
+      },
+      'zh': {
+        'channel':'FLUMEA 通知','channel_desc':'FLUMEA 任务、习惯和成就提醒。',
+        'water_title':'该喝水了 💧','water_body':'花一点时间喝些水，保持身体水分充足。',
+        'habit_title':'每日习惯时间到了 🎯','habit_body':'花几分钟完成习惯，保持进步。',
+        'task_title':'任务提醒 📝','task_body':'现在该完成：${value ?? ''}',
+      },
+      'hi': {
+        'channel':'FLUMEA सूचनाएँ','channel_desc':'FLUMEA में कार्यों, आदतों और उपलब्धियों के रिमाइंडर।',
+        'water_title':'पानी पीने का समय 💧','water_body':'थोड़ा पानी पिएँ और खुद को हाइड्रेटेड रखें।',
+        'habit_title':'आपकी दैनिक आदतों का समय 🎯','habit_body':'अपनी आदतें पूरी करने और प्रगति बनाए रखने के लिए कुछ मिनट दें।',
+        'task_title':'कार्य रिमाइंडर 📝','task_body':'इसे पूरा करने का समय है: ${value ?? ''}',
+      },
+      'ja': {
+        'channel':'FLUMEA通知','channel_desc':'FLUMEAのタスク、習慣、達成のリマインダー。',
+        'water_title':'水を飲む時間です 💧','water_body':'少し休憩して水を飲み、水分を補給しましょう。',
+        'habit_title':'毎日の習慣の時間です 🎯','habit_body':'数分使って習慣を実行し、進歩を続けましょう。',
+        'task_title':'タスクリマインダー 📝','task_body':'次のタスクを行う時間です：${value ?? ''}',
+      },
+      'ru': {
+        'channel':'Уведомления FLUMEA','channel_desc':'Напоминания о задачах, привычках и достижениях в FLUMEA.',
+        'water_title':'Пора выпить воды 💧','water_body':'Сделайте паузу и выпейте воды, чтобы поддерживать водный баланс.',
+        'habit_title':'Время ежедневных привычек 🎯','habit_body':'Выделите несколько минут на привычки и сохраняйте прогресс.',
+        'task_title':'Напоминание о задаче 📝','task_body':'Пора выполнить: ${value ?? ''}',
+      },
+    };
+    final selected = messages[language] ?? messages['ar']!;
+    return selected[key] ?? messages['en']![key] ?? key;
+  }
+
+
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
 
   Future<void>? _initializing;
   bool _initialized = false;
 
-  static const AndroidNotificationChannel _channel =
+  static final AndroidNotificationChannel _channel =
       AndroidNotificationChannel(
     'flumea_notifications',
-    'إشعارات FLUMEA',
-    description: 'تنبيهات المهام والعادات والإنجازات في FLUMEA.',
+    _localizedNotificationText('channel'),
+    description: _localizedNotificationText('channel_desc'),
     importance: Importance.max,
     playSound: true,
     enableVibration: true,
@@ -176,8 +262,8 @@ class FlumeaNotificationService {
     );
     await _plugin.zonedSchedule(
       id: _waterReminderId + reminderIndex,
-      title: 'حان وقت شرب الماء 💧',
-      body: 'خذ لحظة واشرب بعض الماء لتحافظ على ترطيبك.',
+      title: _localizedNotificationText('water_title'),
+      body: _localizedNotificationText('water_body'),
       scheduledDate: scheduled,
       notificationDetails: details,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -232,8 +318,8 @@ class FlumeaNotificationService {
       }
       await _plugin.zonedSchedule(
         id: _habitReminderIdStart + i,
-        title: 'حان وقت عاداتك اليومية 🎯',
-        body: 'خصص دقائق لإنجاز عاداتك والمحافظة على تقدمك.',
+        title: _localizedNotificationText('habit_title'),
+        body: _localizedNotificationText('habit_body'),
         scheduledDate: scheduled,
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
@@ -287,8 +373,8 @@ class FlumeaNotificationService {
     if (!scheduled.isAfter(now)) return;
     await _plugin.zonedSchedule(
       id: id,
-      title: 'موعد مهمتك 📝',
-      body: 'حان وقت تنفيذ: $title',
+      title: _localizedNotificationText('task_title'),
+      body: _localizedNotificationText('task_body', value: title),
       scheduledDate: scheduled,
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
@@ -462,7 +548,7 @@ class _FlumeaTopMessageState extends State<_FlumeaTopMessage>
             child: Material(
               color: Colors.transparent,
               child: Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                 child: GestureDetector(
                   onTap: widget.onDismiss,
                   child: Container(
