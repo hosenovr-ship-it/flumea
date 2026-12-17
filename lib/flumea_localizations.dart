@@ -63,7 +63,7 @@ class FlumeaLocalizations {
       'today': "اليوم",
       'save_task_error': "تعذر حفظ حالة المهمة",
       'save_habit_error': "تعذر حفظ حالة العادة",
-      'from': "من",
+      'from': "من"
       'breakfast_ar': "الفطور",
       'calorie_unit': "سعرة",
       'completed_count': "المكتمل",
@@ -244,7 +244,7 @@ class FlumeaLocalizations {
       'today': "Today",
       'save_task_error': "Could not save task status",
       'save_habit_error': "Could not save habit status",
-      'from': "of",
+      'from': "of"
       'breakfast_ar': "Breakfast",
       'calorie_unit': "kcal",
       'completed_count': "Completed",
@@ -425,7 +425,7 @@ class FlumeaLocalizations {
       'today': "Hoy",
       'save_task_error': "No se pudo guardar el estado de la tarea",
       'save_habit_error': "No se pudo guardar el estado del hábito",
-      'from': "de",
+      'from': "de"
       'breakfast_ar': "Desayuno",
       'calorie_unit': "kcal",
       'completed_count': "Completado",
@@ -572,7 +572,7 @@ class FlumeaLocalizations {
       'today': "Aujourd’hui",
       'save_task_error': "Impossible d’enregistrer la tâche",
       'save_habit_error': "Impossible d’enregistrer l’habitude",
-      'from': "sur",
+      'from': "sur"
       'breakfast_ar': "Petit-déjeuner",
       'calorie_unit': "kcal",
       'completed_count': "Terminé",
@@ -719,7 +719,7 @@ class FlumeaLocalizations {
       'today': "Heute",
       'save_task_error': "Aufgabenstatus konnte nicht gespeichert werden",
       'save_habit_error': "Gewohnheitsstatus konnte nicht gespeichert werden",
-      'from': "von",
+      'from': "von"
       'breakfast_ar': "Frühstück",
       'calorie_unit': "kcal",
       'completed_count': "Erledigt",
@@ -866,7 +866,7 @@ class FlumeaLocalizations {
       'today': "Bugün",
       'save_task_error': "Görev durumu kaydedilemedi",
       'save_habit_error': "Alışkanlık durumu kaydedilemedi",
-      'from': "/ ",
+      'from': "/ "
       'breakfast_ar': "Kahvaltı",
       'calorie_unit': "kcal",
       'completed_count': "Tamamlandı",
@@ -1013,7 +1013,7 @@ class FlumeaLocalizations {
       'today': "Hoje",
       'save_task_error': "Não foi possível salvar o estado da tarefa",
       'save_habit_error': "Não foi possível salvar o estado do hábito",
-      'from': "de",
+      'from': "de"
       'breakfast_ar': "Café da manhã",
       'calorie_unit': "kcal",
       'completed_count': "Concluído",
@@ -1160,7 +1160,7 @@ class FlumeaLocalizations {
       'today': "今天",
       'save_task_error': "无法保存任务状态",
       'save_habit_error': "无法保存习惯状态",
-      'from': "共",
+      'from': "共"
       'breakfast_ar': "早餐",
       'calorie_unit': "千卡",
       'completed_count': "已完成",
@@ -1307,7 +1307,7 @@ class FlumeaLocalizations {
       'today': "आज",
       'save_task_error': "कार्य स्थिति सहेजी नहीं जा सकी",
       'save_habit_error': "आदत स्थिति सहेजी नहीं जा सकी",
-      'from': "में से",
+      'from': "में से"
       'breakfast_ar': "नाश्ता",
       'calorie_unit': "कैलोरी",
       'completed_count': "पूरा हुआ",
@@ -1454,7 +1454,7 @@ class FlumeaLocalizations {
       'today': "今日",
       'save_task_error': "タスクの状態を保存できませんでした",
       'save_habit_error': "習慣の状態を保存できませんでした",
-      'from': "中",
+      'from': "中"
       'breakfast_ar': "朝食",
       'calorie_unit': "kcal",
       'completed_count': "完了",
@@ -1601,7 +1601,7 @@ class FlumeaLocalizations {
       'today': "Сегодня",
       'save_task_error': "Не удалось сохранить состояние задачи",
       'save_habit_error': "Не удалось сохранить состояние привычки",
-      'from': "из",
+      'from': "из"
       'breakfast_ar': "Завтрак",
       'calorie_unit': "ккал",
       'completed_count': "Выполнено",
