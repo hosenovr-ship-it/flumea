@@ -91,6 +91,20 @@ class FlumeaLocalizations {
     'العادات': ['Habits', 'Hábitos', 'Habitudes', 'Gewohnheiten', 'Alışkanlıklar', 'Hábitos', '习惯', 'आदतें', '習慣', 'Привычки'],
     'المهام': ['Tasks', 'Tareas', 'Tâches', 'Aufgaben', 'Görevler', 'Tarefas', '任务', 'कार्य', 'タスク', 'Задачи'],
     'تسجيل وجبة': ['Log a meal', 'Registrar una comida', 'Enregistrer un repas', 'Mahlzeit erfassen', 'Öğün kaydet', 'Registrar uma refeição', '记录餐食', 'भोजन दर्ज करें', '食事を記録', 'Записать приём пищи'],
+    'عدد المكتمل': ['Completed', 'Completado', 'Terminé', 'Abgeschlossen', 'Tamamlandı', 'Concluído', '已完成', 'पूर्ण', '完了', 'Выполнено'],
+    'رسالتك اليومية': ['Your daily motivation', 'Tu motivación diaria', 'Votre motivation quotidienne', 'Deine tägliche Motivation', 'Günlük motivasyonun', 'Sua motivação diária', '每日激励', 'आपकी दैनिक प्रेरणा', '今日のモチベーション', 'Ваша ежедневная мотивация'],
+    'أنجز مهامك لتحافظ على تقدمك': ['Complete your tasks to keep moving forward', 'Completa tus tareas para seguir avanzando', 'Terminez vos tâches pour continuer à avancer', 'Erledige deine Aufgaben, um voranzukommen', 'İlerlemek için görevlerini tamamla', 'Conclua suas tarefas para continuar avançando', '完成任务，保持前进', 'आगे बढ़ने के लिए अपने कार्य पूरे करें', '前進するためにタスクを完了しましょう', 'Выполняйте задачи, чтобы двигаться вперёд'],
+    'صديقي': ['Friend', 'Amigo', 'Ami', 'Freund', 'Dostum', 'Amigo', '朋友', 'मित्र', '友達', 'Друг'],
+    'من': ['From', 'De', 'De', 'Von', '-den', 'De', '来自', 'से', 'から', 'От'],
+    'عام': ['General', 'General', 'Général', 'Allgemein', 'Genel', 'Geral', '通用', 'सामान्य', '一般', 'Общие'],
+    'لا توجد عادات بعد': ['No habits yet', 'Aún no hay hábitos', 'Aucune habitude pour le moment', 'Noch keine Gewohnheiten', 'Henüz alışkanlık yok', 'Ainda não há hábitos', '还没有习惯', 'अभी तक कोई आदत नहीं', 'まだ習慣がありません', 'Пока нет привычек'],
+    'لا توجد مهام بعد': ['No tasks yet', 'Aún no hay tareas', 'Aucune tâche pour le moment', 'Noch keine Aufgaben', 'Henüz görev yok', 'Ainda não há tarefas', '还没有任务', 'अभी तक कोई कार्य नहीं', 'まだタスクがありません', 'Пока нет задач'],
+    'تعذر حفظ العادة': ['Could not save habit', 'No se pudo guardar el hábito', 'Impossible d’enregistrer l’habitude', 'Gewohnheit konnte nicht gespeichert werden', 'Alışkanlık kaydedilemedi', 'Não foi possível salvar o hábito', '无法保存习惯', 'आदत सहेजी नहीं जा सकी', '習慣を保存できませんでした', 'Не удалось сохранить привычку'],
+    'تعذر حفظ المهمة': ['Could not save task', 'No se pudo guardar la tarea', 'Impossible d’enregistrer la tâche', 'Aufgabe konnte nicht gespeichert werden', 'Görev kaydedilemedi', 'Não foi possível salvar a tarefa', '无法保存任务', 'कार्य सहेजा नहीं जा सका', 'タスクを保存できませんでした', 'Не удалось сохранить задачу'],
+    'اقتراح ذكي': ['Smart suggestion', 'Sugerencia inteligente', 'Suggestion intelligente', 'Intelligenter Vorschlag', 'Akıllı öneri', 'Sugestão inteligente', '智能建议', 'स्मार्ट सुझाव', 'スマートな提案', 'Умная рекомендация'],
+    'تقدم اليوم': ['Today’s progress', 'Progreso de hoy', 'Progrès du jour', 'Heutiger Fortschritt', 'Bugünkü ilerleme', 'Progresso de hoje', '今日进度', 'आज की प्रगति', '今日の進捗', 'Прогресс за сегодня'],
+    'طعامك اليوم': ['Your food today', 'Tu comida de hoy', 'Votre alimentation aujourd’hui', 'Dein Essen heute', 'Bugünkü yemeğin', 'Sua alimentação hoje', '今日的饮食', 'आज का भोजन', '今日の食事', 'Ваша еда сегодня'],
+    'عاداتك': ['Your habits', 'Tus hábitos', 'Vos habitudes', 'Deine Gewohnheiten', 'Alışkanlıkların', 'Seus hábitos', '你的习惯', 'आपकी आदतें', 'あなたの習慣', 'Ваши привычки'],
   };
   // English identifiers used by screens are mapped to the Arabic source
   // phrases already present in the translation table. Unknown identifiers
