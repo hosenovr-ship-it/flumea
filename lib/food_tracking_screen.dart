@@ -906,7 +906,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                     children: [
                       Icon(Icons.edit_outlined, color: Color(0xFF18A980)),
                       SizedBox(width: 10),
-                      Text(FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('edit_meal'))),
+                      Text(FlumeaLocalizations.of(context).text('edit_meal')),
                     ],
                   ),
                 ),
@@ -916,7 +916,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                     children: [
                       Icon(Icons.delete_outline, color: Colors.redAccent),
                       SizedBox(width: 10),
-                      Text(FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('delete_meal'))),
+                      Text(FlumeaLocalizations.of(context).text('delete_meal')),
                     ],
                   ),
                 ),
@@ -1124,21 +1124,21 @@ class _AddCustomFoodScreenState extends State<AddCustomFoodScreen> {
                 const SizedBox(height: 10),
                 _field(
                   controller: nameController,
-                  label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('food_name')),
+                  label: FlumeaLocalizations.of(context).text('food_name'),
                   hint: 'مثال: ${_exampleFoodForMeal(widget.mealTitle)}',
                   icon: Icons.restaurant_outlined,
                 ),
                 const SizedBox(height: 14),
                 _field(
                   controller: amountController,
-                  label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('serving_size')),
+                  label: FlumeaLocalizations.of(context).text('serving_size'),
                   hint: 'مثال: 150 جرام',
                   icon: Icons.scale_outlined,
                 ),
                 const SizedBox(height: 14),
                 _field(
                   controller: caloriesController,
-                  label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('calories')),
+                  label: FlumeaLocalizations.of(context).text('calories'),
                   hint: 'مثال: 350',
                   icon: Icons.local_fire_department_outlined,
                   keyboardType: TextInputType.number,
