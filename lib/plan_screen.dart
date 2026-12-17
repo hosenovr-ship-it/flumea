@@ -1719,19 +1719,19 @@ class _PlanScreenState extends State<PlanScreen> {
             value: 'view',
             icon: Icons.visibility_outlined,
             iconColor: blue,
-            label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('view_task')),
+            label: FlumeaLocalizations.of(context).text('view_task'),
           ),
           _menuItem(
             value: 'reset',
             icon: Icons.refresh_rounded,
             iconColor: cyan,
-            label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('reset_task')),
+            label: FlumeaLocalizations.of(context).text('reset_task'),
           ),
           _menuItem(
             value: 'delete',
             icon: Icons.delete_outline_rounded,
             iconColor: const Color(0xFFD64545),
-            label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('delete_task')),
+            label: FlumeaLocalizations.of(context).text('delete_task'),
             destructive: true,
           ),
         ];
@@ -2215,7 +2215,7 @@ class _PlanScreenState extends State<PlanScreen> {
 
                           _modernTaskField(
                             controller: nameController,
-                            label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('task_name_required')),
+                            label: FlumeaLocalizations.of(context).text('task_name_required'),
                             hint: '',
                             icon: Icons.edit_outlined,
                             iconBackground: _taskAdd,
@@ -2259,7 +2259,7 @@ class _PlanScreenState extends State<PlanScreen> {
                             child: AbsorbPointer(
                               child: _modernTaskField(
                                 controller: timeController,
-                                label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('time_required')),
+                                label: FlumeaLocalizations.of(context).text('time_required'),
                                 hint: '',
                                 icon: Icons.access_time_rounded,
                                 iconBackground: const Color(0xFFFFEEF0),
@@ -2369,7 +2369,7 @@ class _PlanScreenState extends State<PlanScreen> {
                             child: AbsorbPointer(
                               child: _modernTaskField(
                                 controller: categoryController,
-                                label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('category_required')),
+                                label: FlumeaLocalizations.of(context).text('category_required'),
                                 hint: '',
                                 icon: Icons.local_offer_outlined,
                                 iconBackground: const Color(0xFFFFF3DD),
@@ -2867,9 +2867,9 @@ class _PlanScreenState extends State<PlanScreen> {
               }
             },
             itemBuilder: (context) => [
-              _menuItem(value: 'view', icon: Icons.visibility_outlined, iconColor: blue, label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('view_goal'))),
-              _menuItem(value: 'reset', icon: Icons.refresh_rounded, iconColor: cyan, label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('reset_goal'))),
-              _menuItem(value: 'delete', icon: Icons.delete_outline_rounded, iconColor: const Color(0xFFD64545), label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('delete_goal')), destructive: true),
+              _menuItem(value: 'view', icon: Icons.visibility_outlined, iconColor: blue, label: FlumeaLocalizations.of(context).text('view_goal')),
+              _menuItem(value: 'reset', icon: Icons.refresh_rounded, iconColor: cyan, label: FlumeaLocalizations.of(context).text('reset_goal')),
+              _menuItem(value: 'delete', icon: Icons.delete_outline_rounded, iconColor: const Color(0xFFD64545), label: FlumeaLocalizations.of(context).text('delete_goal'), destructive: true),
             ],
           ),
           const SizedBox(width: 4),
@@ -3131,7 +3131,7 @@ class _PlanScreenState extends State<PlanScreen> {
                   Navigator.pop(dialogContext);
                 },
                 icon: const Icon(Icons.add),
-                label: Text(FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('add'))),
+                label: Text(FlumeaLocalizations.of(context).text('add')),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: blue,
                   foregroundColor: Colors.white,
@@ -3369,9 +3369,9 @@ class _PlanScreenState extends State<PlanScreen> {
               }
             },
             itemBuilder: (context) => [
-              _menuItem(value: 'view', icon: Icons.visibility_outlined, iconColor: blue, label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('view_habit'))),
-              _menuItem(value: 'reset', icon: Icons.refresh_rounded, iconColor: cyan, label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('reset_habit'))),
-              _menuItem(value: 'delete', icon: Icons.delete_outline_rounded, iconColor: const Color(0xFFD64545), label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('delete_habit')), destructive: true),
+              _menuItem(value: 'view', icon: Icons.visibility_outlined, iconColor: blue, label: FlumeaLocalizations.of(context).text('view_habit')),
+              _menuItem(value: 'reset', icon: Icons.refresh_rounded, iconColor: cyan, label: FlumeaLocalizations.of(context).text('reset_habit')),
+              _menuItem(value: 'delete', icon: Icons.delete_outline_rounded, iconColor: const Color(0xFFD64545), label: FlumeaLocalizations.of(context).text('delete_habit'), destructive: true),
             ],
           ),
           SizedBox(width: 4),
@@ -3438,7 +3438,7 @@ class _PlanScreenState extends State<PlanScreen> {
             ),
             content: _habitDialogField(
               controller: nameController,
-              label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('habit_name')),
+              label: FlumeaLocalizations.of(context).text('habit_name'),
               icon: Icons.repeat,
             ),
             actionsPadding: EdgeInsets.fromLTRB(
