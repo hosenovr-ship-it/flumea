@@ -53,7 +53,10 @@ class FlumeaLanguageController {
       await prefs.setString(_languageKey, code);
       await prefs.setBool(_manualKey, false);
     }
-    locale.value = Locale(code);
+    locale.value = Locale.fromSubtags(
+      languageCode: code,
+      countryCode: code == 'zh' ? 'CN' : null,
+    );
   }
 
   static Future<void> setLanguage(String code) async {
@@ -61,7 +64,10 @@ class FlumeaLanguageController {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_languageKey, code);
     await prefs.setBool(_manualKey, true);
-    locale.value = Locale(code);
+    locale.value = Locale.fromSubtags(
+      languageCode: code,
+      countryCode: code == 'zh' ? 'CN' : null,
+    );
   }
 
   static FlumeaLanguage get selected => languages.firstWhere(
