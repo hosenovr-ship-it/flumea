@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'bottom_navigation.dart';
 import 'food_tracking_screen.dart';
 import 'services/flumea_notification_service.dart';
+import 'flumea_localizations.dart';
+import 'language_controller.dart';
 
 class HomeScreen extends StatefulWidget {
   static const darkBlue = Color(0xFF102A4C);
@@ -226,7 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => task['completed'] = oldValue);
-      FlumeaNotificationService.showTopMessage(context, 'تعذر حفظ حالة المهمة');
+      FlumeaNotificationService.showTopMessage(context, FlumeaLocalizations.of(context).text('save_task_error'));
     }
   }
 
@@ -296,7 +298,7 @@ class _HomeScreenState extends State<HomeScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _habitCompleted[habitId] = oldValue);
-      FlumeaNotificationService.showTopMessage(context, 'تعذر حفظ حالة العادة');
+      FlumeaNotificationService.showTopMessage(context, FlumeaLocalizations.of(context).text('save_habit_error'));
     }
   }
 
@@ -329,7 +331,7 @@ class _HomeScreenState extends State<HomeScreen> {
         textScaler: TextScaler.linear(homeTextScale),
       ),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
         child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
@@ -381,7 +383,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (userName.isEmpty && user?.email != null) {
       userName = user!.email!.split('@').first.trim();
     }
-    if (userName.isEmpty) userName = 'صديقي';
+    if (userName.isEmpty) userName = FlumeaLocalizations.of(context).text('friend');
 
     final avatarUrl = (_profileAvatarUrl != null &&
             _profileAvatarUrl!.trim().isNotEmpty)
@@ -389,7 +391,9 @@ class _HomeScreenState extends State<HomeScreen> {
         : metadata?['avatar_url']?.toString();
 
     final hour = DateTime.now().hour;
-    final greeting = hour >= 5 && hour < 12 ? 'صباح الخير' : 'مساء الخير';
+    final greeting = hour >= 5 && hour < 12
+        ? FlumeaLocalizations.of(context).text('morning')
+        : FlumeaLocalizations.of(context).text('evening');
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final flumeaColor =
         isDark ? const Color(0xFFD9E9F7) : darkBlue;
@@ -432,7 +436,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 10),
         Text(
           '$greeting، $userName 👋',
-          textAlign: TextAlign.right,
+          textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
           style: TextStyle(
             fontSize: 25,
             height: 1.15,
@@ -441,9 +445,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         const SizedBox(height: 7),
-        const Text(
-          'يوم جديد، فرصة جديدة لتصبح أفضل نسخة منك.',
-          textAlign: TextAlign.right,
+        Text(
+          FlumeaLocalizations.of(context).text('daily_motto'),
+          textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
           style: TextStyle(
             fontSize: 14,
             height: 1.3,
@@ -478,9 +482,9 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'تقدمك اليوم',
-            textAlign: TextAlign.right,
+          Text(
+            FlumeaLocalizations.of(context).text('today_progress'),
+            textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
             style: TextStyle(
               color: Colors.white,
               fontSize: 20,
@@ -489,7 +493,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 12),
           Row(
-            textDirection: TextDirection.rtl,
+            textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
             children: [
               _DailyProgressRing(progress: _dailyProgress, percent: percent),
               const SizedBox(width: 12),
@@ -500,21 +504,21 @@ class _HomeScreenState extends State<HomeScreen> {
                 _ProgressStat(
                   icon: Icons.favorite_border_rounded,
                   value: _formatCalories(_foodSelectedCalories),
-                  label: 'سعرة حرارية',
+                  label: FlumeaLocalizations.of(context).text('calorie_unit'),
                   iconColor: const Color(0xFF8C78FF),
                 ),
                 const _VerticalDivider(),
                 _ProgressStat(
                   icon: Icons.local_fire_department_rounded,
                   value: '$_completedHabits/${_habits.length}',
-                  label: 'العادات',
+                  label: FlumeaLocalizations.of(context).text('habits_label'),
                   iconColor: const Color(0xFF49D59B),
                 ),
                 const _VerticalDivider(),
                 _ProgressStat(
                   icon: Icons.track_changes_rounded,
                   value: '$_completedTasks/${_tasks.length}',
-                  label: 'المهام',
+                  label: FlumeaLocalizations.of(context).text('tasks_label'),
                   iconColor: const Color(0xFF4B9FFF),
                 ),
                   ],
@@ -531,24 +535,24 @@ class _HomeScreenState extends State<HomeScreen> {
     return _LargeCard(
       child: Column(
         children: [
-          const _CardTitle(
-            title: 'خطة اليوم',
+          _CardTitle(
+            title: FlumeaLocalizations.of(context).text('today_plan'),
             icon: Icons.calendar_month_rounded,
           ),
           const SizedBox(height: 10),
           if (_tasks.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 22),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 22),
               child: Text(
-                'لا توجد مهام لهذا اليوم',
-                style: TextStyle(color: grayText, fontSize: 13),
+                FlumeaLocalizations.of(context).text('no_tasks'),
+                style: const TextStyle(color: grayText, fontSize: 13),
               ),
             )
           else
             ..._tasks.map((task) {
               final title = task['title']?.toString() ?? '';
               final time = task['time']?.toString() ?? '';
-              final tag = task['tag']?.toString() ?? 'عام';
+              final tag = task['tag']?.toString() ?? FlumeaLocalizations.of(context).text('general');
               final color = _parseColor(task['color']?.toString());
 
               return _HomeTask(
@@ -577,7 +581,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  '$_completedTasks من ${_tasks.length} مكتملة',
+                  '$_completedTasks ${FlumeaLocalizations.of(context).text('from')} ${_tasks.length} ${FlumeaLocalizations.of(context).text('completed_count')}',
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurface,
                     fontSize: 11,
@@ -603,16 +607,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
     Widget habitsCard() {
       return _SmallCard(
-        title: 'عاداتك',
+        title: FlumeaLocalizations.of(context).text('your_habits'),
         icon: Icons.history_rounded,
         child: Column(
           children: [
             if (habitsToShow.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(10),
+              Padding(
+                padding: const EdgeInsets.all(10),
                 child: Text(
-                  'لا توجد عادات',
-                  style: TextStyle(color: grayText, fontSize: 11),
+                  FlumeaLocalizations.of(context).text('no_habits'),
+                  style: const TextStyle(color: grayText, fontSize: 11),
                 ),
               )
             else
@@ -634,7 +638,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     Widget foodCard() {
       return _SmallCard(
-        title: 'طعامك اليوم 🍴',
+        title: FlumeaLocalizations.of(context).text('your_food_today'),
         icon: Icons.restaurant_menu_rounded,
         child: Column(
           children: [
@@ -650,28 +654,28 @@ class _HomeScreenState extends State<HomeScreen> {
                             .toDouble(),
                     value: _formatCalories(_foodSelectedCalories),
                     subtitle:
-                        'من ${_formatCalories(_foodTotalCalories)}\nسعرة حرارية',
+                        '${FlumeaLocalizations.of(context).text('from')} ${_formatCalories(_foodTotalCalories)}\n${FlumeaLocalizations.of(context).text('calorie_unit')}',
                   ),
                 ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Column(
-                    textDirection: TextDirection.rtl,
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                    textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
+                    crossAxisAlignment: FlumeaLanguageController.isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                     children: [
                       _MealLine(
-                        name: 'الفطور',
-                        calories: '${_mealCalories['الفطور'] ?? 0} سعرة',
+                        name: FlumeaLocalizations.of(context).text('breakfast_ar'),
+                        calories: '${_mealCalories['الفطور'] ?? 0} ${FlumeaLocalizations.of(context).text('calorie_unit')}',
                         icon: '☀️',
                       ),
                       _MealLine(
-                        name: 'الغداء',
-                        calories: '${_mealCalories['الغداء'] ?? 0} سعرة',
+                        name: FlumeaLocalizations.of(context).text('lunch_ar'),
+                        calories: '${_mealCalories['الغداء'] ?? 0} ${FlumeaLocalizations.of(context).text('calorie_unit')}',
                         icon: '☀️',
                       ),
                       _MealLine(
-                        name: 'العشاء',
-                        calories: '${_mealCalories['العشاء'] ?? 0} سعرة',
+                        name: FlumeaLocalizations.of(context).text('dinner_ar'),
+                        calories: '${_mealCalories['العشاء'] ?? 0} ${FlumeaLocalizations.of(context).text('calorie_unit')}',
                         icon: '🌙',
                       ),
                     ],
@@ -693,7 +697,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   if (mounted) await _loadHomeData();
                 },
                 icon: const Icon(Icons.add, size: 19),
-                label: const Text('تسجيل وجبة'),
+                label: Text(FlumeaLocalizations.of(context).text('record_meal')),
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
                   backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
@@ -763,11 +767,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 alignment: Alignment.centerRight,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: FlumeaLanguageController.isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'اقتراح ذكي ✨',
-                      textAlign: TextAlign.right,
+                      FlumeaLocalizations.of(context).text('smart_suggestion'),
+                      textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onSecondaryContainer,
                         fontSize: 14,
@@ -776,8 +780,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'أكمل مهامك المتبقية لتحافظ على تقدمك اليوم.',
-                      textAlign: TextAlign.right,
+                      FlumeaLocalizations.of(context).text('finish_tasks_tip'),
+                      textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onSecondaryContainer.withValues(alpha: 0.78),
                         fontSize: 10.5,
@@ -906,8 +910,8 @@ class _DailyProgressRing extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 1),
-              const Text(
-                'اليوم',
+              Text(
+                FlumeaLocalizations.of(context).text('today'),
                 style: TextStyle(
                   color: Color(0xFF42C4DD),
                   fontSize: 11,
@@ -964,7 +968,7 @@ class _CardTitle extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            textAlign: TextAlign.right,
+            textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
             style: TextStyle(
               fontSize: 19,
               fontWeight: FontWeight.w800,
@@ -1039,7 +1043,7 @@ class _HomeTask extends StatelessWidget {
                   Expanded(
                     child: Text(
                       title,
-                      textAlign: TextAlign.right,
+                      textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 14,
@@ -1131,7 +1135,7 @@ class _SmallCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  textAlign: TextAlign.right,
+                  textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
@@ -1176,7 +1180,7 @@ class _HomeHabit extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                textAlign: TextAlign.right,
+                textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -1282,7 +1286,7 @@ class _MealLine extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 7),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
         child: Row(
           children: [
             Expanded(
@@ -1290,11 +1294,11 @@ class _MealLine extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: FlumeaLanguageController.isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                   children: [
                     Text(
                       name,
-                      textAlign: TextAlign.right,
+                      textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onSurface,
                         fontSize: 10,
@@ -1303,7 +1307,7 @@ class _MealLine extends StatelessWidget {
                     ),
                     Text(
                       calories,
-                      textAlign: TextAlign.right,
+                      textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                         fontSize: 8,
