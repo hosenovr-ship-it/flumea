@@ -1,4 +1,26 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../language_controller.dart';
+
+
+String _taskServiceMessage(String key) {
+  final language = FlumeaLanguageController.languageCode;
+  const messages = <String, Map<String, String>>{
+    'ar': {'login_required': 'يجب تسجيل الدخول أولاً'},
+    'en': {'login_required': 'Please log in first'},
+    'es': {'login_required': 'Inicia sesión primero'},
+    'fr': {'login_required': 'Veuillez d’abord vous connecter'},
+    'de': {'login_required': 'Bitte melde dich zuerst an'},
+    'tr': {'login_required': 'Lütfen önce giriş yapın'},
+    'pt': {'login_required': 'Faça login primeiro'},
+    'zh': {'login_required': '请先登录'},
+    'hi': {'login_required': 'कृपया पहले लॉग इन करें'},
+    'ja': {'login_required': '先にログインしてください'},
+    'ru': {'login_required': 'Сначала войдите в систему'},
+  };
+  return messages[language]?[key] ??
+      messages['en']![key] ??
+      key;
+}
 
 class TaskService {
   final SupabaseClient _client = Supabase.instance.client;
@@ -9,7 +31,7 @@ class TaskService {
     final userId = _userId;
 
     if (userId == null) {
-      throw Exception('يجب تسجيل الدخول أولاً');
+      throw Exception(_taskServiceMessage('login_required'));
     }
 
     final response = await _client
@@ -35,7 +57,7 @@ class TaskService {
     final userId = _userId;
 
     if (userId == null) {
-      throw Exception('يجب تسجيل الدخول أولاً');
+      throw Exception(_taskServiceMessage('login_required'));
     }
 
     final data = <String, dynamic>{
@@ -77,7 +99,7 @@ class TaskService {
     final userId = _userId;
 
     if (userId == null) {
-      throw Exception('يجب تسجيل الدخول أولاً');
+      throw Exception(_taskServiceMessage('login_required'));
     }
 
     final data = <String, dynamic>{};
@@ -125,7 +147,7 @@ class TaskService {
     final userId = _userId;
 
     if (userId == null) {
-      throw Exception('يجب تسجيل الدخول أولاً');
+      throw Exception(_taskServiceMessage('login_required'));
     }
 
     await _client
