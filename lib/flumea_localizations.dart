@@ -79,10 +79,68 @@ class FlumeaLocalizations {
     'المهام': ['Tasks', 'Tareas', 'Tâches', 'Aufgaben', 'Görevler', 'Tarefas', '任务', 'कार्य', 'タスク', 'Задачи'],
     'تسجيل وجبة': ['Log a meal', 'Registrar una comida', 'Enregistrer un repas', 'Mahlzeit erfassen', 'Öğün kaydet', 'Registrar uma refeição', '记录餐食', 'भोजन दर्ज करें', '食事を記録', 'Записать приём пищи'],
   };
+  // English identifiers used by screens are mapped to the Arabic source
+  // phrases already present in the translation table. Unknown identifiers
+  // remain readable instead of being silently replaced with an empty value.
+  static const Map<String, String> _keyAliases = {
+    'home': 'الرئيسية',
+    'plan': 'الخطة',
+    'progress': 'التقدم',
+    'account': 'الحساب',
+    'settings': 'الإعدادات',
+    'language': 'اللغة',
+    'appearance': 'المظهر',
+    'light': 'فاتح',
+    'dark': 'داكن',
+    'cancel': 'إلغاء',
+    'save': 'حفظ',
+    'back': 'رجوع',
+    'today': 'اليوم',
+    'tasks': 'مهام',
+    'habits': 'العادات',
+    'notifications': 'الإشعارات',
+    'drink_water': 'شرب الماء',
+    'privacy': 'الخصوصية',
+    'account_security': 'أمان الحساب',
+    'account_data': 'بيانات الحساب',
+    'delete_account': 'حذف الحساب',
+    'today_plan': 'خطة اليوم',
+    'start_tracking_achievements': 'ابدأ تسجيل إنجازاتك',
+    'add': 'إضافة',
+    'retry': 'إعادة المحاولة',
+    'edit_meal': 'تعديل الوجبة',
+    'delete_meal': 'حذف الوجبة',
+    'food_name': 'اسم الطعام',
+    'serving_size': 'حجم الحصة',
+    'calories': 'السعرات الحرارية',
+    'task_name': 'اسم المهمة *',
+    'time': 'الوقت *',
+    'category': 'التصنيف *',
+    'emoji': 'الإيموجي',
+    'view_task': 'عرض المهمة',
+    'reset_task': 'إعادة المهمة',
+    'delete_task': 'حذف المهمة',
+    'view_goal': 'عرض الهدف',
+    'reset_goal': 'إعادة الهدف',
+    'delete_goal': 'حذف الهدف',
+    'view_habit': 'عرض العادة',
+    'reset_habit': 'إعادة العادة',
+    'delete_habit': 'حذف العادة',
+    'habit_name': 'اسم العادة',
+    'new_password': 'كلمة المرور الجديدة',
+    'confirm_password': 'تأكيد كلمة المرور',
+  };
+
   String text(String source) {
     final code = locale.languageCode;
-    if (code == 'ar') return source;
-    final values = _translations[source];
+    // Some existing widgets accidentally localize an already localized
+    // result twice. Recognize known translated values and leave them intact.
+    for (final entry in _translations.entries) {
+      if (entry.value.contains(source)) return source;
+    }
+    final phrase = _keyAliases[source] ?? source;
+    if (code == 'ar') return phrase;
+    final values = _translations[phrase];
     if (values == null) return source;
     final index = FlumeaLanguageController.languages.indexWhere((item) => item.code == code);
     return index <= 0 || index > values.length ? source : values[index - 1];
