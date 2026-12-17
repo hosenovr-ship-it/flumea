@@ -16,6 +16,70 @@ import 'language_screen.dart';
 import 'language_controller.dart';
 import 'flumea_localizations.dart';
 
+String _accountLocalizedText(BuildContext context, String key) {
+  const aliases = <String, String>{
+    'account': 'الحساب', 'appearance': 'المظهر', 'back': 'رجوع',
+    'cancel': 'إلغاء', 'dark': 'داكن', 'language': 'اللغة',
+    'light': 'فاتح', 'logout': 'تسجيل الخروج', 'name': 'الاسم',
+    'notifications': 'الإشعارات',
+    'notifications_subtitle': 'اختر التنبيهات التي تساعدك دون إزعاج.',
+    'privacy': 'الخصوصية', 'privacy_subtitle': 'تحكم في بياناتك وخصوصيتك',
+    'settings': 'الإعدادات',
+  };
+  final source = aliases[key] ?? key;
+  const extra = <String, List<String>>{
+    'الاسم': ['Name','Nombre','Nom','Name','Ad','Nome','姓名','नाम','名前','Имя'],
+    'اختر التنبيهات التي تساعدك دون إزعاج.': [
+      'Choose the notifications that help you without disturbing you.',
+      'Elige las notificaciones que te ayudan sin molestarte.',
+      'Choisissez les notifications utiles sans vous déranger.',
+      'Wähle hilfreiche Benachrichtigungen ohne dich zu stören.',
+      'Seni rahatsız etmeden yardımcı olan bildirimleri seç.',
+      'Escolha notificações úteis sem incomodar você.',
+      '选择有帮助且不会打扰你的通知。',
+      'ऐसी सूचनाएँ चुनें जो बिना परेशान किए मदद करें।',
+      '邪魔にならず役立つ通知を選択してください。',
+      'Выберите полезные уведомления, которые не будут мешать.',
+    ],
+    'تحكم في بياناتك وخصوصيتك': [
+      'Manage your data and privacy','Controla tus datos y privacidad',
+      'Gérez vos données et votre confidentialité',
+      'Verwalte deine Daten und Privatsphäre',
+      'Verilerini ve gizliliğini yönet',
+      'Gerencie seus dados e sua privacidade','管理你的数据和隐私',
+      'अपने डेटा और गोपनीयता को प्रबंधित करें','データとプライバシーを管理',
+      'Управляйте своими данными и конфиденциальностью',
+    ],
+    'اختر الشكل الذي يناسب تجربتك في FLUMEA': [
+      'Choose the look that suits your FLUMEA experience.',
+      'Elige el estilo que mejor se adapte a tu experiencia con FLUMEA.',
+      'Choisissez l’apparence qui convient à votre expérience FLUMEA.',
+      'Wähle das Design, das zu deiner FLUMEA-Erfahrung passt.',
+      'FLUMEA deneyimine uygun görünümü seç.',
+      'Escolha a aparência ideal para sua experiência no FLUMEA.',
+      '选择适合你 FLUMEA 体验的外观。',
+      'अपने FLUMEA अनुभव के अनुकूल रूप चुनें।',
+      'FLUMEA の利用体験に合った外観を選択してください。',
+      'Выберите оформление, подходящее для работы с FLUMEA.',
+    ],
+    'ألوان واضحة ومشرقة': ['Clear and bright colors','Colores claros y brillantes','Des couleurs claires et lumineuses','Klare und helle Farben','Açık ve canlı renkler','Cores claras e vibrantes','清晰明亮的颜色','स्पष्ट और चमकीले रंग','明るく鮮やかな色','Ясные и яркие цвета'],
+    'مظهر هادئ ومريح للعين': ['A calm, eye-friendly look','Un aspecto tranquilo y agradable a la vista','Une apparence calme et reposante pour les yeux','Ein ruhiges, augenschonendes Design','Sakin ve gözleri yormayan görünüm','Uma aparência tranquila e confortável para os olhos','舒适护眼的外观','शांत और आँखों को आराम देने वाला रूप','目に優しい落ち着いた外観','Спокойный и приятный для глаз вид'],
+    'الدعم والمساعدة': ['Support & Help','Soporte y ayuda','Assistance et aide','Support und Hilfe','Destek ve yardım','Suporte e ajuda','支持与帮助','सहायता और समर्थन','サポートとヘルプ','Поддержка и помощь'],
+    'مركز المساعدة': ['Help Center','Centro de ayuda','Centre d’aide','Hilfezentrum','Yardım Merkezi','Central de ajuda','帮助中心','सहायता केंद्र','ヘルプセンター','Центр помощи'],
+    'الأسئلة الشائعة': ['Frequently asked questions','Preguntas frecuentes','Questions fréquentes','Häufig gestellte Fragen','Sık sorulan sorular','Perguntas frequentes','常见问题','अक्सर पूछे जाने वाले प्रश्न','よくある質問','Часто задаваемые вопросы'],
+    'تواصل معنا': ['Contact us','Contáctanos','Contactez-nous','Kontaktiere uns','Bize ulaşın','Fale conosco','联系我们','हमसे संपर्क करें','お問い合わせ','Свяжитесь с нами'],
+    'نحن هنا لمساعدتك': ['We are here to help you','Estamos aquí para ayudarte','Nous sommes là pour vous aider','Wir sind hier, um dir zu helfen','Sana yardımcı olmak için buradayız','Estamos aqui para ajudar você','我们随时为你提供帮助','हम आपकी सहायता के लिए यहाँ हैं','私たちがお手伝いします','Мы готовы вам помочь'],
+  };
+  final locale = FlumeaLocalizations.of(context).locale;
+  if (locale.languageCode == 'ar') return source;
+  final values = extra[source];
+  if (values != null) {
+    final index = FlumeaLanguageController.languages.indexWhere((item) => item.code == locale.languageCode);
+    if (index >= 0 && index < values.length) return values[index];
+  }
+  return FlumeaLocalizations.of(context).text(source);
+}
+
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
 
@@ -24,7 +88,7 @@ class AccountScreen extends StatefulWidget {
 }
 
 class _AccountScreenState extends State<AccountScreen> {
-  String _t(String key) => FlumeaLocalizations.of(context).text(key);
+  String _t(String key) => _accountLocalizedText(context, key);
 
   static const Color navy = Color(0xFF102A4C);
   static const Color blue = Color(0xFF1976D2);
@@ -627,7 +691,7 @@ class _AccountScreenState extends State<AccountScreen> {
                             ),
                           ),
                           Text(
-                            'اختر الشكل الذي يناسب تجربتك في FLUMEA',
+                            _t('اختر الشكل الذي يناسب تجربتك في FLUMEA'),
                             textAlign: TextAlign.right,
                             style: TextStyle(
                               color: secondary,
@@ -644,14 +708,14 @@ class _AccountScreenState extends State<AccountScreen> {
                   mode: ThemeMode.light,
                   icon: Icons.light_mode_rounded,
                   title: _t('light'),
-                  subtitle: 'ألوان واضحة ومشرقة',
+                  subtitle: _t('ألوان واضحة ومشرقة'),
                 ),
                 const SizedBox(height: 10),
                 option(
                   mode: ThemeMode.dark,
                   icon: Icons.dark_mode_rounded,
                   title: _t('dark'),
-                  subtitle: 'مظهر هادئ ومريح للعين',
+                  subtitle: _t('مظهر هادئ ومريح للعين'),
                 ),
               ],
             ),
@@ -1093,13 +1157,13 @@ class _AccountScreenState extends State<AccountScreen> {
                 const SizedBox(height: 20),
 
                 _sectionCard(
-                  title: 'الدعم والمساعدة',
+                  title: _t('الدعم والمساعدة'),
                   icon: Icons.help_outline,
                   children: [
                     _settingRow(
                       icon: Icons.headset_mic,
-                      title: 'مركز المساعدة',
-                      subtitle: 'الأسئلة الشائعة',
+                      title: _t('مركز المساعدة'),
+                      subtitle: _t('الأسئلة الشائعة'),
                       color: blue,
                       onTap: () {
                         Navigator.of(context).push(
@@ -1111,8 +1175,8 @@ class _AccountScreenState extends State<AccountScreen> {
                     ),
                     _settingRow(
                       icon: Icons.mail_outline,
-                      title: 'تواصل معنا',
-                      subtitle: 'نحن هنا لمساعدتك',
+                      title: _t('تواصل معنا'),
+                      subtitle: _t('نحن هنا لمساعدتك'),
                       color: navy,
                       last: true,
                       onTap: () {
@@ -1378,7 +1442,7 @@ class FlumeaEditProfileScreen extends StatefulWidget {
 }
 
 class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
-  String _t(String key) => FlumeaLocalizations.of(context).text(key);
+  String _t(String key) => _accountLocalizedText(context, key);
 
   static const Color navy = Color(0xFF102A4C);
   static const Color blue = Color(0xFF1976D2);
@@ -1923,7 +1987,7 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                           SizedBox(
                             width: double.infinity,
                             child: Text(
-                              'مركز المساعدة',
+                              _t('مركز المساعدة'),
                               textAlign: TextAlign.right,
                               style: TextStyle(
                                 color: primary,
@@ -2092,7 +2156,7 @@ class FlumeaContactScreen extends StatefulWidget {
 }
 
 class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
-  String _t(String key) => FlumeaLocalizations.of(context).text(key);
+  String _t(String key) => _accountLocalizedText(context, key);
 
   static const Color blue = Color(0xFF1976D2);
 
@@ -2274,7 +2338,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                           SizedBox(
                             width: double.infinity,
                             child: Text(
-                              'تواصل معنا',
+                              _t('تواصل معنا'),
                               textAlign: TextAlign.right,
                               style: TextStyle(
                                 color: primary,
@@ -2457,7 +2521,7 @@ class NotificationsScreen extends StatefulWidget {
 }
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
-  String _t(String key) => FlumeaLocalizations.of(context).text(key);
+  String _t(String key) => _accountLocalizedText(context, key);
 
   static const Color _blue = Color(0xFF1976D2);
   static const Color _mint = Color(0xFF20C997);
