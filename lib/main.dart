@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'login_screen.dart';
+
 import 'home_screen.dart';
+import 'login_screen.dart';
 import 'theme_controller.dart';
 import 'language_controller.dart';
+import 'flumea_localizations.dart';
 import 'services/flumea_notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await FlumeaNotificationService.instance.initialize();
 
   await Supabase.initialize(
@@ -21,7 +24,6 @@ Future<void> main() async {
 
   runApp(const FlumeaApp());
 }
-
 
 class _AuthGate extends StatelessWidget {
   const _AuthGate();
@@ -37,8 +39,7 @@ class _AuthGate extends StatelessWidget {
         auth.currentSession,
       ),
       builder: (context, snapshot) {
-        // Supabase may briefly emit an auth event without a session payload
-        // while restoring a persisted session. Prefer the live client session.
+        // Keep the persisted session while Supabase restores its auth stream.
         final session = snapshot.data?.session ?? auth.currentSession;
 
         if (session != null) {
@@ -61,38 +62,40 @@ class FlumeaApp extends StatelessWidget {
       builder: (context, themeMode, _) {
         return ValueListenableBuilder<Locale>(
           valueListenable: FlumeaLanguageController.locale,
-          builder: (context, locale, _) => MaterialApp(
-          locale: locale,
-          supportedLocales: FlumeaLanguageController.languages
-              .map((language) => language.locale).toList(),
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          debugShowCheckedModeBanner: false,
-          title: 'FLUMEA',
-          themeMode: themeMode,
-          theme: ThemeData(
-            brightness: Brightness.light,
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: const Color(0xFF1976D2),
-              brightness: Brightness.light,
-            ),
-            scaffoldBackgroundColor: const Color(0xFFF7FAFC),
-            useMaterial3: true,
-          ),
-          darkTheme: ThemeData(
-            brightness: Brightness.dark,
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: const Color(0xFF1976D2),
-              brightness: Brightness.dark,
-            ),
-            scaffoldBackgroundColor: const Color(0xFF0F1720),
-            useMaterial3: true,
-          ),
-          home: const _AuthGate(),
-        ),
+          builder: (context, locale, _) {
+            return MaterialApp(
+              debugShowCheckedModeBanner: false,
+              title: 'FLUMEA',
+              locale: locale,
+              supportedLocales: FlumeaLocalizations.supportedLocales,
+              localizationsDelegates: const [
+                FlumeaLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              themeMode: themeMode,
+              theme: ThemeData(
+                brightness: Brightness.light,
+                colorScheme: ColorScheme.fromSeed(
+                  seedColor: const Color(0xFF1976D2),
+                  brightness: Brightness.light,
+                ),
+                scaffoldBackgroundColor: const Color(0xFFF7FAFC),
+                useMaterial3: true,
+              ),
+              darkTheme: ThemeData(
+                brightness: Brightness.dark,
+                colorScheme: ColorScheme.fromSeed(
+                  seedColor: const Color(0xFF1976D2),
+                  brightness: Brightness.dark,
+                ),
+                scaffoldBackgroundColor: const Color(0xFF0F1720),
+                useMaterial3: true,
+              ),
+              home: const _AuthGate(),
+            );
+          },
         );
       },
     );
