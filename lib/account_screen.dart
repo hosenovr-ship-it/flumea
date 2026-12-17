@@ -14,6 +14,7 @@ import 'privacy_screen.dart';
 import 'login_screen.dart';
 import 'language_screen.dart';
 import 'language_controller.dart';
+import 'flumea_localizations.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -23,6 +24,8 @@ class AccountScreen extends StatefulWidget {
 }
 
 class _AccountScreenState extends State<AccountScreen> {
+  String _t(String key) => FlumeaLocalizations.of(context).text(key);
+
   static const Color navy = Color(0xFF102A4C);
   static const Color blue = Color(0xFF1976D2);
   static const Color lightBlue = Color(0xFFEAF3FF);
@@ -615,7 +618,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            'المظهر',
+                            _t('appearance'),
                             textAlign: TextAlign.right,
                             style: TextStyle(
                               color: primary,
@@ -640,14 +643,14 @@ class _AccountScreenState extends State<AccountScreen> {
                 option(
                   mode: ThemeMode.light,
                   icon: Icons.light_mode_rounded,
-                  title: 'فاتح',
+                  title: _t('light'),
                   subtitle: 'ألوان واضحة ومشرقة',
                 ),
                 const SizedBox(height: 10),
                 option(
                   mode: ThemeMode.dark,
                   icon: Icons.dark_mode_rounded,
-                  title: 'داكن',
+                  title: _t('dark'),
                   subtitle: 'مظهر هادئ ومريح للعين',
                 ),
               ],
@@ -700,7 +703,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'تسجيل الخروج',
+                  _t('logout'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: primary,
@@ -756,8 +759,8 @@ class _AccountScreenState extends State<AccountScreen> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      child: const Text(
-                        'تسجيل الخروج',
+                      child: Text(
+                        _t('logout'),
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
@@ -834,7 +837,7 @@ class _AccountScreenState extends State<AccountScreen> {
                             SizedBox(
                               width: double.infinity,
                               child: Text(
-                                'الحساب',
+                                _t('account'),
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
                                   fontSize: 27,
@@ -1029,7 +1032,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 const SizedBox(height: 22),
 
                 _sectionCard(
-                  title: 'الإعدادات',
+                  title: _t('settings'),
                   icon: Icons.settings,
                   children: [
                     ValueListenableBuilder<Locale>(
@@ -1038,7 +1041,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         final language = FlumeaLanguageController.selected;
                         return _settingRow(
                           icon: Icons.language,
-                          title: FlumeaLanguageController.isRtl ? 'اللغة' : 'Language',
+                          title: _t('language'),
                           subtitle: '${language.flag} ${language.nativeName}',
                           color: blue,
                           onTap: () {
@@ -1056,8 +1059,8 @@ class _AccountScreenState extends State<AccountScreen> {
                       builder: (context, mode, _) {
                         return _settingRow(
                           icon: Icons.dark_mode,
-                          title: 'المظهر',
-                          subtitle: mode == ThemeMode.dark ? 'داكن' : 'فاتح',
+                          title: _t('appearance'),
+                          subtitle: mode == ThemeMode.dark ? _t('dark') : _t('light'),
                           color: blue,
                           onTap: _showAppearance,
                         );
@@ -1065,15 +1068,15 @@ class _AccountScreenState extends State<AccountScreen> {
                     ),
                     _settingRow(
                       icon: Icons.notifications_none_rounded,
-                      title: 'الإشعارات',
-                      subtitle: 'تنبيهات المهام والعادات',
+                      title: _t('notifications'),
+                      subtitle: _t('notifications_subtitle'),
                       color: blue,
                       onTap: _showNotifications,
                     ),
                     _settingRow(
                       icon: Icons.lock,
-                      title: 'الخصوصية',
-                      subtitle: 'إدارة بياناتك',
+                      title: _t('privacy'),
+                      subtitle: _t('privacy_subtitle'),
                       color: navy,
                       last: true,
                       onTap: () {
@@ -1140,8 +1143,8 @@ class _AccountScreenState extends State<AccountScreen> {
                       Icons.logout,
                       color: Color(0xFFD93B3B),
                     ),
-                    label: const Text(
-                      'تسجيل الخروج',
+                    label: Text(
+                      _t('logout'),
                       style: TextStyle(
                         color: Color(0xFFD93B3B),
                         fontSize: 20,
@@ -1375,6 +1378,8 @@ class FlumeaEditProfileScreen extends StatefulWidget {
 }
 
 class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
+  String _t(String key) => FlumeaLocalizations.of(context).text(key);
+
   static const Color navy = Color(0xFF102A4C);
   static const Color blue = Color(0xFF1976D2);
 
@@ -1624,7 +1629,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.arrow_forward_rounded),
                 color: primary,
-                tooltip: 'رجوع',
+                tooltip: _t('back'),
               ),
             ),
           ),
@@ -1779,7 +1784,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                       textAlign: TextAlign.right,
                       textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
-                        labelText: 'الاسم',
+                        labelText: _t('name'),
                         hintText: 'اكتب اسمك',
                         prefixIcon: const Icon(
                           Icons.person_outline_rounded,
@@ -1901,7 +1906,7 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.arrow_forward_rounded),
                         color: primary,
-                        tooltip: 'رجوع',
+                        tooltip: FlumeaLocalizations.of(context).text('back'),
                       ),
                     ),
                   ],
@@ -2087,6 +2092,8 @@ class FlumeaContactScreen extends StatefulWidget {
 }
 
 class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
+  String _t(String key) => FlumeaLocalizations.of(context).text(key);
+
   static const Color blue = Color(0xFF1976D2);
 
   final TextEditingController _messageController = TextEditingController();
@@ -2250,7 +2257,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.arrow_forward_rounded),
                         color: primary,
-                        tooltip: 'رجوع',
+                        tooltip: _t('back'),
                       ),
                     ),
                   ],
@@ -2450,6 +2457,8 @@ class NotificationsScreen extends StatefulWidget {
 }
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
+  String _t(String key) => FlumeaLocalizations.of(context).text(key);
+
   static const Color _blue = Color(0xFF1976D2);
   static const Color _mint = Color(0xFF20C997);
 
@@ -2614,7 +2623,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       context: context,
       initialTime: current ?? const TimeOfDay(hour: 8, minute: 0),
       helpText: 'حدد وقت تذكير الوجبة',
-      cancelText: 'إلغاء',
+      cancelText: _t('cancel'),
       confirmText: 'حفظ الوقت',
     );
     if (selected == null || !mounted) return;
@@ -2645,7 +2654,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       context: context,
       initialTime: const TimeOfDay(hour: 16, minute: 0),
       helpText: 'أضف وقت الوجبة الخفيفة',
-      cancelText: 'إلغاء',
+      cancelText: _t('cancel'),
       confirmText: 'إضافة الوقت',
     );
     if (selected == null || !mounted) return;
@@ -2702,7 +2711,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       context: context,
       initialTime: initial,
       helpText: index == null ? 'أضف وقت تذكير شرب الماء' : 'عدّل وقت التذكير',
-      cancelText: 'إلغاء',
+      cancelText: _t('cancel'),
       confirmText: 'حفظ الوقت',
     );
     if (selected == null || !mounted) return;
@@ -2799,7 +2808,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               const Spacer(),
                               IconButton(
                                 onPressed: () => Navigator.of(context).pop(),
-                                tooltip: 'رجوع',
+                                tooltip: _t('back'),
                                 icon: Icon(Icons.arrow_forward_rounded, color: primary),
                               ),
                             ],
@@ -2824,7 +2833,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                   children: [
                                     SizedBox(
                                       width: double.infinity,
-                                      child: Text('الإشعارات', textAlign: TextAlign.right, style: TextStyle(color: primary, fontSize: 25, fontWeight: FontWeight.w800))),
+                                      child: Text(_t('notifications'), textAlign: TextAlign.right, style: TextStyle(color: primary, fontSize: 25, fontWeight: FontWeight.w800))),
                                     const SizedBox(height: 4),
                                     SizedBox(width: double.infinity, child: Text('اختر التنبيهات التي تساعدك دون إزعاج.', textAlign: TextAlign.right, style: TextStyle(color: secondary, fontSize: 13, height: 1.4))),
                                   ],
