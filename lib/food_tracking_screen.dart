@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'services/flumea_notification_service.dart';
+import 'flumea_localizations.dart';
+import 'language_controller.dart';
 
 class FoodTrackingScreen extends StatefulWidget {
   const FoodTrackingScreen({super.key});
@@ -340,7 +342,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
@@ -351,7 +353,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
-            'تسجيل الطعام',
+            FlumeaLocalizations.of(context).text('food_logging'),
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurface,
               fontSize: 24,
@@ -389,7 +391,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                               onPressed: _saving ? null : _showMealPicker,
                               icon: const Icon(Icons.add, size: 27),
                               label: const Text(
-                                'إضافة وجبة / طعام',
+                                FlumeaLocalizations.of(context).text('add_meal_food'),
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -554,7 +556,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    'ملخص اليوم',
+                    FlumeaLocalizations.of(context).text('daily_summary'),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18,
@@ -577,21 +579,21 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
             children: [
               Expanded(
                 child: _macroItem(
-                  'البروتين',
+                  FlumeaLocalizations.of(context).text('protein'),
                   '${_formatNumber(totalProtein)} جم',
                   const Color(0xFF65D8B0),
                 ),
               ),
               Expanded(
                 child: _macroItem(
-                  'الكربوهيدرات',
+                  FlumeaLocalizations.of(context).text('carbs'),
                   '${_formatNumber(totalCarbs)} جم',
                   const Color(0xFF55B7F5),
                 ),
               ),
               Expanded(
                 child: _macroItem(
-                  'الدهون',
+                  FlumeaLocalizations.of(context).text('fat'),
                   '${_formatNumber(totalFat)} جم',
                   const Color(0xFFA779F7),
                 ),
@@ -631,7 +633,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                           ),
                         ),
                         const Text(
-                          'سعرة',
+                          FlumeaLocalizations.of(context).text('kcal'),
                           style: TextStyle(color: Colors.white70, fontSize: 12),
                         ),
                       ],
@@ -645,7 +647,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     const Text(
-                      'السعرات الحرارية',
+                      FlumeaLocalizations.of(context).text('calories'),
                       style: TextStyle(color: Colors.white70, fontSize: 13),
                     ),
                     const SizedBox(height: 8),
@@ -809,7 +811,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
               onPressed: _saving ? null : () => openAddFood(meal),
               icon: const Icon(Icons.add, color: Color(0xFF18A980)),
               label: const Text(
-                'إضافة طعام',
+                FlumeaLocalizations.of(context).text('add_food'),
                 style: TextStyle(
                   color: Color(0xFF18A980),
                   fontSize: 16,
@@ -827,7 +829,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
-        textDirection: TextDirection.rtl,
+        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
         children: [
           Expanded(
             child: Column(
@@ -887,7 +889,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
           SizedBox(
             width: 42,
             child: PopupMenuButton<String>(
-              tooltip: 'خيارات الطعام',
+              tooltip: FlumeaLocalizations.of(context).text('food_options'),
               padding: EdgeInsets.zero,
               icon: Icon(Icons.more_vert, color: Theme.of(context).colorScheme.onSurfaceVariant),
               onSelected: (value) async {
@@ -904,7 +906,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                     children: [
                       Icon(Icons.edit_outlined, color: Color(0xFF18A980)),
                       SizedBox(width: 10),
-                      Text('تعديل الوجبة'),
+                      Text(FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('edit_meal'))),
                     ],
                   ),
                 ),
@@ -914,7 +916,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                     children: [
                       Icon(Icons.delete_outline, color: Colors.redAccent),
                       SizedBox(width: 10),
-                      Text('حذف الوجبة'),
+                      Text(FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('delete_meal'))),
                     ],
                   ),
                 ),
@@ -957,7 +959,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       ),
       builder: (context) {
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(22),
@@ -967,7 +969,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                   Align(
                     alignment: Alignment.centerRight,
                     child: Text(
-                      'اختر الوجبة',
+                      FlumeaLocalizations.of(context).text('choose_meal'),
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         fontSize: 20,
@@ -1063,7 +1065,7 @@ class _AddCustomFoodScreenState extends State<AddCustomFoodScreen> {
     if (name.isEmpty || calories == null || amount.isEmpty) {
       FlumeaNotificationService.showTopMessage(
         context,
-        'أكمل معلومات الطعام أولاً',
+        FlumeaLocalizations.of(context).text('complete_food_info'),
         success: false,
       );
       return;
@@ -1093,7 +1095,7 @@ class _AddCustomFoodScreenState extends State<AddCustomFoodScreen> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
@@ -1104,7 +1106,7 @@ class _AddCustomFoodScreenState extends State<AddCustomFoodScreen> {
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
-            widget.initialItem == null ? 'إضافة طعام مخصص' : 'تعديل الطعام',
+            widget.initialItem == null ? FlumeaLocalizations.of(context).text('add_custom_food') : FlumeaLocalizations.of(context).text('edit_food'),
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurface,
               fontSize: 21,
@@ -1118,31 +1120,31 @@ class _AddCustomFoodScreenState extends State<AddCustomFoodScreen> {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                _sectionTitle('معلومات الطعام'),
+                _sectionTitle(FlumeaLocalizations.of(context).text('food_information')),
                 const SizedBox(height: 10),
                 _field(
                   controller: nameController,
-                  label: 'اسم الطعام',
+                  label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('food_name')),
                   hint: 'مثال: ${_exampleFoodForMeal(widget.mealTitle)}',
                   icon: Icons.restaurant_outlined,
                 ),
                 const SizedBox(height: 14),
                 _field(
                   controller: amountController,
-                  label: 'حجم الحصة',
+                  label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('serving_size')),
                   hint: 'مثال: 150 جرام',
                   icon: Icons.scale_outlined,
                 ),
                 const SizedBox(height: 14),
                 _field(
                   controller: caloriesController,
-                  label: 'السعرات الحرارية',
+                  label: FlumeaLocalizations.of(context).text(FlumeaLocalizations.of(context).text('calories')),
                   hint: 'مثال: 350',
                   icon: Icons.local_fire_department_outlined,
                   keyboardType: TextInputType.number,
                 ),
                 const SizedBox(height: 28),
-                _sectionTitle('اختر الوجبة'),
+                _sectionTitle(FlumeaLocalizations.of(context).text('choose_meal')),
                 const SizedBox(height: 10),
                 Container(
                   width: double.infinity,
@@ -1184,7 +1186,7 @@ class _AddCustomFoodScreenState extends State<AddCustomFoodScreen> {
                       ),
                     ),
                     child: Text(
-                      widget.initialItem == null ? 'حفظ الطعام' : 'حفظ التعديل',
+                      widget.initialItem == null ? FlumeaLocalizations.of(context).text('save_food') : FlumeaLocalizations.of(context).text('save_changes'),
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -1225,7 +1227,7 @@ class _AddCustomFoodScreenState extends State<AddCustomFoodScreen> {
     return TextField(
       controller: controller,
       keyboardType: keyboardType,
-      textDirection: TextDirection.rtl,
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       textAlign: TextAlign.right,
       decoration: InputDecoration(
         labelText: label,
