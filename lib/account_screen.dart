@@ -69,6 +69,99 @@ String _accountLocalizedText(BuildContext context, String key) {
     'الأسئلة الشائعة': ['Frequently asked questions','Preguntas frecuentes','Questions fréquentes','Häufig gestellte Fragen','Sık sorulan sorular','Perguntas frequentes','常见问题','अक्सर पूछे जाने वाले प्रश्न','よくある質問','Часто задаваемые вопросы'],
     'تواصل معنا': ['Contact us','Contáctanos','Contactez-nous','Kontaktiere uns','Bize ulaşın','Fale conosco','联系我们','हमसे संपर्क करें','お問い合わせ','Свяжитесь с нами'],
     'نحن هنا لمساعدتك': ['We are here to help you','Estamos aquí para ayudarte','Nous sommes là pour vous aider','Wir sind hier, um dir zu helfen','Sana yardımcı olmak için buradayız','Estamos aqui para ajudar você','我们随时为你提供帮助','हम आपकी सहायता के लिए यहाँ हैं','私たちがお手伝いします','Мы готовы вам помочь'],
+    'اختيار من المعرض': ['Choose from gallery', 'Elegir de la galería', 'Choisir dans la galerie', 'Aus Galerie wählen', 'Galeriden seç', 'Escolher da galeria', '从相册选择', 'गैलरी से चुनें', 'ギャラリーから選択', 'Выбрать из галереи'],
+    'التقاط صورة بالكاميرا': ['Take a photo', 'Tomar una foto', 'Prendre une photo', 'Foto aufnehmen', 'Fotoğraf çek', 'Tirar uma foto', '拍照', 'फ़ोटो लें', '写真を撮る', 'Сделать фото'],
+    'تعذر اختيار الصورة': ['Could not select image', 'No se pudo seleccionar la imagen', 'Impossible de sélectionner l’image', 'Bild konnte nicht ausgewählt werden', 'Görsel seçilemedi', 'Não foi possível selecionar a imagem', '无法选择图片', 'छवि नहीं चुनी जा सकी', '画像を選択できませんでした', 'Не удалось выбрать изображение'],
+    'حدث خطأ أثناء اختيار الصورة.': ['An error occurred while selecting the image.', 'Ocurrió un error al seleccionar la imagen.', 'Une erreur est survenue lors de la sélection de l’image.', 'Beim Auswählen des Bildes ist ein Fehler aufgetreten.', 'Görsel seçilirken bir hata oluştu.', 'Ocorreu um erro ao selecionar a imagem.', '选择图片时发生错误。', 'छवि चुनते समय त्रुटि हुई।', '画像の選択中にエラーが発生しました。', 'Произошла ошибка при выборе изображения.'],
+    'تعذر رفع الصورة': ['Could not upload image', 'No se pudo subir la imagen', 'Impossible de téléverser l’image', 'Bild konnte nicht hochgeladen werden', 'Görsel yüklenemedi', 'Não foi possível enviar a imagem', '无法上传图片', 'छवि अपलोड नहीं हो सकी', '画像をアップロードできませんでした', 'Не удалось загрузить изображение'],
+    'تعذر حفظ صورة الحساب': ['Could not save profile picture', 'No se pudo guardar la foto de perfil', 'Impossible d’enregistrer la photo de profil', 'Profilbild konnte nicht gespeichert werden', 'Profil fotoğrafı kaydedilemedi', 'Não foi possível salvar a foto do perfil', '无法保存头像', 'प्रोफ़ाइल फ़ोटो सहेजी नहीं जा सकी', 'プロフィール画像を保存できませんでした', 'Не удалось сохранить фото профиля'],
+    'حاول مرة أخرى.': ['Please try again.', 'Inténtalo de nuevo.', 'Veuillez réessayer.', 'Bitte versuche es erneut.', 'Lütfen tekrar dene.', 'Tente novamente.', '请重试。', 'कृपया पुनः प्रयास करें।', 'もう一度お試しください。', 'Попробуйте ещё раз.'],
+    'هل أنت متأكد أنك تريد تسجيل الخروج؟
+يمكنك تسجيل الدخول مرة أخرى في أي وقت.': ['Are you sure you want to log out?
+You can log in again at any time.', '¿Seguro que quieres cerrar sesión?
+Puedes volver a iniciar sesión cuando quieras.', 'Voulez-vous vraiment vous déconnecter ?
+Vous pourrez vous reconnecter à tout moment.', 'Möchtest du dich wirklich abmelden?
+Du kannst dich jederzeit wieder anmelden.', 'Çıkış yapmak istediğinden emin misin?
+İstediğin zaman tekrar giriş yapabilirsin.', 'Tem certeza de que deseja sair?
+Você pode entrar novamente a qualquer momento.', '确定要退出登录吗？
+你可以随时重新登录。', 'क्या आप लॉग आउट करना चाहते हैं?
+आप कभी भी फिर से लॉग इन कर सकते हैं।', 'ログアウトしてもよろしいですか？
+いつでも再ログインできます。', 'Вы действительно хотите выйти?
+Вы сможете войти снова в любое время.'],
+    _t('البقاء'): ['Stay', 'Permanecer', 'Rester', 'Bleiben', 'Kal', 'Permanecer', '留下', 'रहें', ' დარჩる', 'Остаться'],
+    'تعذر تسجيل الخروج': ['Could not log out', 'No se pudo cerrar sesión', 'Impossible de se déconnecter', 'Abmeldung nicht möglich', 'Çıkış yapılamadı', 'Não foi possível sair', '无法退出登录', 'लॉग आउट नहीं हो सका', 'ログアウトできませんでした', 'Не удалось выйти'],
+    _t('إدارة حسابك وتخصيص تجربتك'): ['Manage your account and personalize your experience', 'Administra tu cuenta y personaliza tu experiencia', 'Gérez votre compte et personnalisez votre expérience', 'Verwalte dein Konto und passe dein Erlebnis an', 'Hesabını yönet ve deneyimini kişiselleştir', 'Gerencie sua conta e personalize sua experiência', '管理账户并个性化你的体验', 'अपना खाता प्रबंधित करें और अनुभव को अनुकूलित करें', 'アカウントを管理して体験をカスタマイズ', 'Управляйте аккаунтом и настройте свой интерфейс'],
+    _t('✨  نسخة أفضل من نفسي كل يوم'): ['✨ A better version of myself every day', '✨ Una mejor versión de mí cada día', '✨ Une meilleure version de moi chaque jour', '✨ Jeden Tag eine bessere Version von mir', '✨ Her gün kendimin daha iyi bir versiyonu', '✨ Uma versão melhor de mim a cada dia', '✨ 每天成为更好的自己', '✨ हर दिन खुद का बेहतर रूप', '✨ 毎日、より良い自分へ', '✨ С каждым днём я становлюсь лучше'],
+    _t('تعديل الملف الشخصي'): ['Edit profile', 'Editar perfil', 'Modifier le profil', 'Profil bearbeiten', 'Profili düzenle', 'Editar perfil', '编辑个人资料', 'प्रोफ़ाइल संपादित करें', 'プロフィールを編集', 'Редактировать профиль'],
+    _t('تغيير صورة الحساب'): ['Change profile picture', 'Cambiar foto de perfil', 'Changer la photo de profil', 'Profilbild ändern', 'Profil fotoğrafını değiştir', 'Alterar foto do perfil', '更换头像', 'प्रोफ़ाइल फ़ोटो बदलें', 'プロフィール画像を変更', 'Изменить фото профиля'],
+    _t('معلوماتك الشخصية'): ['Your personal information', 'Tu información personal', 'Vos informations personnelles', 'Deine persönlichen Informationen', 'Kişisel bilgilerin', 'Suas informações pessoais', '个人信息', 'आपकी व्यक्तिगत जानकारी', '個人情報', 'Личная информация'],
+    'اكتب اسمك': ['Enter your name', 'Escribe tu nombre', 'Saisissez votre nom', 'Gib deinen Namen ein', 'Adını yaz', 'Digite seu nome', '输入你的姓名', 'अपना नाम लिखें', '名前を入力', 'Введите имя'],
+    'جارٍ الحفظ...': ['Saving...', 'Guardando...', 'Enregistrement...', 'Wird gespeichert...', 'Kaydediliyor...', 'Salvando...', '正在保存…', 'सहेजा जा रहा है…', '保存中…', 'Сохранение…'],
+    'حفظ التغييرات': ['Save changes', 'Guardar cambios', 'Enregistrer les modifications', 'Änderungen speichern', 'Değişiklikleri kaydet', 'Salvar alterações', '保存更改', 'बदलाव सहेजें', '変更を保存', 'Сохранить изменения'],
+    _t('إجابات سريعة لأهم الأسئلة حول FLUMEA.'): ['Quick answers to common questions about FLUMEA.', 'Respuestas rápidas a preguntas frecuentes sobre FLUMEA.', 'Réponses rapides aux questions fréquentes sur FLUMEA.', 'Kurze Antworten auf häufige Fragen zu FLUMEA.', 'FLUMEA hakkında sık sorulan sorulara hızlı yanıtlar.', 'Respostas rápidas às perguntas frequentes sobre FLUMEA.', '关于 FLUMEA 常见问题的快速解答。', 'FLUMEA के बारे में सामान्य प्रश्नों के त्वरित उत्तर।', 'FLUMEA に関するよくある質問への簡単な回答。', 'Краткие ответы на частые вопросы о FLUMEA.'],
+    'كيف أعدل بيانات حسابي؟': ['How do I edit my account details?', '¿Cómo edito los datos de mi cuenta?', 'Comment modifier les informations de mon compte ?', 'Wie bearbeite ich meine Kontodaten?', 'Hesap bilgilerimi nasıl düzenlerim?', 'Como edito os dados da minha conta?', '如何修改账户信息？', 'मैं अपने खाते का विवरण कैसे बदलूँ?', 'アカウント情報を編集するには？', 'Как изменить данные аккаунта?'],
+    _t('من صفحة الحساب اضغط على «تعديل الملف الشخصي» لتغيير اسمك أو صورة الحساب.'): ['On the Account page, tap “Edit profile” to change your name or profile picture.', 'En la página Cuenta, pulsa «Editar perfil» para cambiar tu nombre o foto.', 'Dans la page Compte, appuyez sur « Modifier le profil » pour changer votre nom ou votre photo.', 'Tippe auf der Kontoseite auf „Profil bearbeiten“, um deinen Namen oder dein Profilbild zu ändern.', 'Hesap sayfasında adını veya profil fotoğrafını değiştirmek için “Profili düzenle” seçeneğine dokun.', 'Na página Conta, toque em “Editar perfil” para alterar seu nome ou foto.', '在账户页面点击“编辑个人资料”即可更改姓名或头像。', 'अपना नाम या प्रोफ़ाइल फ़ोटो बदलने के लिए खाता पृष्ठ पर “प्रोफ़ाइल संपादित करें” दबाएँ।', 'アカウント画面で「プロフィールを編集」をタップすると、名前や画像を変更できます。', 'На странице аккаунта нажмите «Редактировать профиль», чтобы изменить имя или фото.'],
+    'كيف أتابع المهام والعادات؟': ['How do I track tasks and habits?', '¿Cómo hago seguimiento de tareas y hábitos?', 'Comment suivre mes tâches et mes habitudes ?', 'Wie verfolge ich Aufgaben und Gewohnheiten?', 'Görevlerimi ve alışkanlıklarımı nasıl takip ederim?', 'Como acompanho tarefas e hábitos?', '如何跟踪任务和习惯？', 'मैं कार्यों और आदतों को कैसे ट्रैक करूँ?', 'タスクや習慣を記録するには？', 'Как отслеживать задачи и привычки?'],
+    _t('استخدم صفحة الخطة لإضافة مهامك وعاداتك اليومية، ثم تابع تقدمك من صفحة التقدم.'): ['Use the Plan page to add daily tasks and habits, then track your progress on the Progress page.', 'Usa la página Plan para añadir tareas y hábitos diarios y sigue tu progreso en Progreso.', 'Utilisez la page Plan pour ajouter vos tâches et habitudes quotidiennes, puis suivez vos progrès dans Progression.', 'Füge auf der Plan-Seite tägliche Aufgaben und Gewohnheiten hinzu und verfolge deinen Fortschritt auf der Fortschrittsseite.', 'Günlük görev ve alışkanlıklarını Plan sayfasından ekle, ardından İlerleme sayfasından takip et.', 'Use a página Plano para adicionar tarefas e hábitos diários e acompanhe seu progresso na página Progresso.', '在计划页面添加每日任务和习惯，然后在进度页面查看进展。', 'योजना पृष्ठ पर दैनिक कार्य और आदतें जोड़ें, फिर प्रगति पृष्ठ पर देखें।', 'プラン画面で毎日のタスクや習慣を追加し、進捗画面で確認できます。', 'Добавляйте ежедневные задачи и привычки на странице плана, а затем отслеживайте прогресс.'],
+    'كيف أسجل الطعام والسعرات؟': ['How do I log food and calories?', '¿Cómo registro alimentos y calorías?', 'Comment enregistrer les repas et les calories ?', 'Wie erfasse ich Essen und Kalorien?', 'Yiyecekleri ve kalorileri nasıl kaydederim?', 'Como registro alimentos e calorias?', '如何记录食物和卡路里？', 'मैं भोजन और कैलोरी कैसे दर्ज करूँ?', '食事とカロリーを記録するには？', 'Как записывать еду и калории?'],
+    _t('يمكنك إضافة وجباتك من قسم الطعام وتسجيل السعرات ومتابعة ما تم اختياره ضمن هدفك اليومي.'): ['Add meals in the Food section, record calories, and track them against your daily goal.', 'Añade comidas en la sección de Alimentos, registra calorías y compáralas con tu objetivo diario.', 'Ajoutez vos repas dans la section Alimentation, notez les calories et suivez votre objectif quotidien.', 'Füge Mahlzeiten im Bereich Ernährung hinzu, erfasse Kalorien und vergleiche sie mit deinem Tagesziel.', 'Yemek bölümünden öğün ekle, kalorileri kaydet ve günlük hedefini takip et.', 'Adicione refeições na seção Alimentação, registre calorias e acompanhe sua meta diária.', '在饮食部分添加餐食、记录卡路里，并对照每日目标查看。', 'भोजन अनुभाग में भोजन जोड़ें, कैलोरी दर्ज करें और दैनिक लक्ष्य से तुलना करें।', '食事セクションで食事を追加し、カロリーを記録して毎日の目標を確認できます。', 'Добавляйте приёмы пищи в разделе питания, записывайте калории и следите за дневной целью.'],
+    'كيف أتحكم بالإشعارات؟': ['How do I manage notifications?', '¿Cómo administro las notificaciones?', 'Comment gérer les notifications ?', 'Wie verwalte ich Benachrichtigungen?', 'Bildirimleri nasıl yönetirim?', 'Como gerencio as notificações?', '如何管理通知？', 'मैं सूचनाएँ कैसे प्रबंधित करूँ?', '通知を管理するには？', 'Как управлять уведомлениями?'],
+    _t('من صفحة الحساب ثم «الإشعارات» يمكنك تشغيل أو إيقاف أنواع التنبيهات التي تريدها.'): ['Go to Account, then Notifications, to turn the alert types you want on or off.', 'Ve a Cuenta y luego a Notificaciones para activar o desactivar los avisos que quieras.', 'Dans Compte, ouvrez Notifications pour activer ou désactiver les alertes souhaitées.', 'Öffne unter Konto die Benachrichtigungen, um gewünschte Hinweise ein- oder auszuschalten.', 'Hesap > Bildirimler bölümünden istediğin uyarıları açıp kapatabilirsin.', 'Acesse Conta e depois Notificações para ativar ou desativar os alertas desejados.', '进入账户中的通知设置，即可开启或关闭所需提醒。', 'खाता > सूचनाएँ में जाकर अपनी पसंद के अलर्ट चालू या बंद करें।', 'アカウントの「通知」から、必要な通知をオン／オフにできます。', 'Откройте Аккаунт → Уведомления, чтобы включить или отключить нужные оповещения.'],
+    'أين أجد إعدادات الخصوصية؟': ['Where can I find privacy settings?', '¿Dónde encuentro la configuración de privacidad?', 'Où trouver les paramètres de confidentialité ?', 'Wo finde ich die Datenschutzeinstellungen?', 'Gizlilik ayarlarını nerede bulabilirim?', 'Onde encontro as configurações de privacidade?', '在哪里可以找到隐私设置？', 'मुझे गोपनीयता सेटिंग कहाँ मिलेगी?', 'プライバシー設定はどこにありますか？', 'Где находятся настройки конфиденциальности?'],
+    _t('من صفحة الحساب افتح «الخصوصية» للوصول إلى بيانات الحساب وحذف الحساب وسياسة الخصوصية.'): ['Open Privacy on the Account page to access account data, account deletion, and the privacy policy.', 'Abre Privacidad en Cuenta para acceder a los datos, eliminar la cuenta y consultar la política.', 'Ouvrez Confidentialité dans Compte pour accéder aux données, supprimer le compte et consulter la politique.', 'Öffne Datenschutz unter Konto, um Kontodaten, Kontolöschung und Datenschutzhinweise aufzurufen.', 'Hesap sayfasındaki Gizlilik bölümünden hesap verilerine, hesap silmeye ve gizlilik politikasına ulaşabilirsin.', 'Abra Privacidade em Conta para acessar os dados, excluir a conta e consultar a política.', '在账户页面打开隐私设置，可查看账户数据、删除账户和隐私政策。', 'खाता पृष्ठ पर गोपनीयता खोलकर खाता डेटा, खाता हटाने और नीति तक पहुँचें।', 'アカウント画面の「プライバシー」から、データやアカウント削除、ポリシーを確認できます。', 'Откройте «Конфиденциальность» в аккаунте, чтобы просмотреть данные, удалить аккаунт и прочитать политику.'],
+    _t('اكتب رسالتك أولاً.'): ['Write your message first.', 'Escribe tu mensaje primero.', 'Rédigez d’abord votre message.', 'Schreibe zuerst deine Nachricht.', 'Önce mesajını yaz.', 'Escreva sua mensagem primeiro.', '请先输入消息。', 'पहले अपना संदेश लिखें।', '先にメッセージを入力してください。', 'Сначала напишите сообщение.'],
+    _t('تم إرسال رسالتك بنجاح! شكرًا لتواصلك معنا. ❤️'): ['Your message was sent successfully! Thank you for contacting us. ❤️', '¡Tu mensaje se envió correctamente! Gracias por contactarnos. ❤️', 'Votre message a été envoyé ! Merci de nous avoir contactés. ❤️', 'Deine Nachricht wurde gesendet! Danke für deine Nachricht. ❤️', 'Mesajın başarıyla gönderildi! Bizimle iletişime geçtiğin için teşekkürler. ❤️', 'Sua mensagem foi enviada! Obrigado por entrar em contato. ❤️', '消息发送成功！感谢你的联系。❤️', 'आपका संदेश सफलतापूर्वक भेजा गया! संपर्क करने के लिए धन्यवाद। ❤️', 'メッセージを送信しました。お問い合わせありがとうございます。❤️', 'Сообщение успешно отправлено! Спасибо за обращение. ❤️'],
+    _t('نحن هنا لمساعدتك والإجابة عن استفساراتك.'): ['We are here to help and answer your questions.', 'Estamos aquí para ayudarte y responder tus preguntas.', 'Nous sommes là pour vous aider et répondre à vos questions.', 'Wir helfen dir gerne und beantworten deine Fragen.', 'Yardım etmek ve sorularını yanıtlamak için buradayız.', 'Estamos aqui para ajudar e responder às suas dúvidas.', '我们随时为你提供帮助并解答疑问。', 'हम आपकी मदद करने और सवालों के जवाब देने के लिए यहाँ हैं।', 'ご質問への回答やサポートをいたします。', 'Мы готовы помочь и ответить на ваши вопросы.'],
+    _t('أرسل لنا رسالتك'): ['Send us your message', 'Envíanos tu mensaje', 'Envoyez-nous votre message', 'Sende uns deine Nachricht', 'Bize mesaj gönder', 'Envie sua mensagem', '给我们发送消息', 'हमें अपना संदेश भेजें', 'メッセージを送信', 'Отправьте нам сообщение'],
+    'الموضوع': ['Subject', 'Asunto', 'Sujet', 'Betreff', 'Konu', 'Assunto', '主题', 'विषय', '件名', 'Тема'],
+    'اكتب موضوع الرسالة': ['Enter the message subject', 'Escribe el asunto del mensaje', 'Saisissez le sujet du message', 'Gib den Betreff ein', 'Mesaj konusunu yaz', 'Digite o assunto da mensagem', '输入消息主题', 'संदेश का विषय लिखें', 'メッセージの件名を入力', 'Введите тему сообщения'],
+    'الرسالة': ['Message', 'Mensaje', 'Message', 'Nachricht', 'Mesaj', 'Mensagem', '消息', 'संदेश', 'メッセージ', 'Сообщение'],
+    'اكتب رسالتك هنا...': ['Write your message here...', 'Escribe tu mensaje aquí...', 'Écrivez votre message ici...', 'Schreibe deine Nachricht hier...', 'Mesajını buraya yaz...', 'Escreva sua mensagem aqui...', '在此输入消息…', 'अपना संदेश यहाँ लिखें...', 'ここにメッセージを入力...', 'Напишите сообщение здесь...'],
+    _t('إرسال الرسالة'): ['Send message', 'Enviar mensaje', 'Envoyer le message', 'Nachricht senden', 'Mesajı gönder', 'Enviar mensagem', '发送消息', 'संदेश भेजें', 'メッセージを送信', 'Отправить сообщение'],
+    _t('خصوصيتك مهمة بالنسبة لنا، لذلك لا تكتب كلمات المرور أو أي بيانات حساسة داخل الرسالة.'): ['Your privacy matters. Do not include passwords or sensitive information in your message.', 'Tu privacidad importa. No incluyas contraseñas ni datos sensibles en el mensaje.', 'Votre confidentialité est importante. N’incluez pas de mots de passe ni de données sensibles.', 'Deine Privatsphäre ist wichtig. Gib keine Passwörter oder sensiblen Daten in der Nachricht an.', 'Gizliliğin önemli. Mesajına parola veya hassas bilgi yazma.', 'Sua privacidade é importante. Não inclua senhas ou dados sensíveis na mensagem.', '你的隐私很重要，请勿在消息中填写密码或敏感信息。', 'आपकी गोपनीयता महत्वपूर्ण है。 संदेश में पासवर्ड या संवेदनशील जानकारी न लिखें。', 'プライバシー保護のため、パスワードや機密情報は記載しないでください。', 'Ваша конфиденциальность важна. Не указывайте пароли и конфиденциальные данные.'],
+    _t('تم إيقاف جميع الإشعارات'): ['All notifications have been turned off', 'Se han desactivado todas las notificaciones', 'Toutes les notifications ont été désactivées', 'Alle Benachrichtigungen wurden ausgeschaltet', 'Tüm bildirimler kapatıldı', 'Todas as notificações foram desativadas', '所有通知均已关闭', 'सभी सूचनाएँ बंद कर दी गई हैं', 'すべての通知をオフにしました', 'Все уведомления отключены'],
+    'حدد وقت تذكير الوجبة': ['Set meal reminder time', 'Establece la hora del recordatorio de comida', 'Définir l’heure du rappel de repas', 'Zeit für die Mahlzeit-Erinnerung festlegen', 'Öğün hatırlatma saatini ayarla', 'Definir horário do lembrete de refeição', '设置用餐提醒时间', 'भोजन अनुस्मारक का समय निर्धारित करें', '食事リマインダーの時刻を設定', 'Установите время напоминания о еде'],
+    'حفظ الوقت': ['Save time', 'Guardar hora', 'Enregistrer l’heure', 'Zeit speichern', 'Saati kaydet', 'Salvar horário', '保存时间', 'समय सहेजें', '時刻を保存', 'Сохранить время'],
+    'يمكنك إضافة 10 أوقات للوجبة الخفيفة كحد أقصى': ['You can add up to 10 snack reminder times', 'Puedes añadir hasta 10 recordatorios para snacks', 'Vous pouvez ajouter jusqu’à 10 rappels de collation', 'Du kannst bis zu 10 Snack-Erinnerungen hinzufügen', 'En fazla 10 atıştırmalık hatırlatması ekleyebilirsin', 'Você pode adicionar até 10 horários para lanches', '最多可添加 10 个零食提醒时间', 'आप अधिकतम 10 स्नैक रिमाइंडर समय जोड़ सकते हैं', '間食のリマインダー時刻は最大10件まで追加できます', 'Можно добавить не более 10 напоминаний о перекусе'],
+    'أضف وقت الوجبة الخفيفة': ['Add snack time', 'Añadir hora del snack', 'Ajouter l’heure de la collation', 'Snack-Zeit hinzufügen', 'Atıştırmalık saati ekle', 'Adicionar horário do lanche', '添加零食时间', 'स्नैक का समय जोड़ें', '間食の時刻を追加', 'Добавить время перекуса'],
+    'إضافة الوقت': ['Add time', 'Añadir hora', 'Ajouter l’heure', 'Zeit hinzufügen', 'Saat ekle', 'Adicionar horário', '添加时间', 'समय जोड़ें', '時刻を追加', 'Добавить время'],
+    'هذا الوقت مضاف بالفعل': ['This time has already been added', 'Esta hora ya está añadida', 'Cette heure a déjà été ajoutée', 'Diese Zeit wurde bereits hinzugefügt', 'Bu saat zaten eklendi', 'Este horário já foi adicionado', '此时间已添加', 'यह समय पहले ही जोड़ा जा चुका है', 'この時刻はすでに追加されています', 'Это время уже добавлено'],
+    'تحديد الوقت': ['Set time', 'Establecer hora', 'Définir l’heure', 'Zeit festlegen', 'Saat belirle', 'Definir horário', '设置时间', 'समय निर्धारित करें', '時刻を設定', 'Установить время'],
+    'تعديل الوقت': ['Edit time', 'Editar hora', 'Modifier l’heure', 'Zeit bearbeiten', 'Saati düzenle', 'Editar horário', '编辑时间', 'समय संपादित करें', '時刻を編集', 'Изменить время'],
+    'لم يحدد': ['Not set', 'Sin definir', 'Non défini', 'Nicht festgelegt', 'Belirlenmedi', 'Não definido', '未设置', 'सेट नहीं है', '未設定', 'Не задано'],
+    'اختر التنبيهات التي تساعدك دون إزعاج.': ['Choose helpful notifications without being disturbed.', 'Elige notificaciones útiles sin molestias.', 'Choisissez des notifications utiles sans être dérangé.', 'Wähle hilfreiche Benachrichtigungen ohne Störung.', 'Seni rahatsız etmeyen yararlı bildirimleri seç.', 'Escolha notificações úteis sem incômodo.', '选择有帮助且不会打扰你的通知。', 'बिना परेशान हुए उपयोगी सूचनाएँ चुनें।', '邪魔にならず役立つ通知を選んでください。', 'Выберите полезные уведомления без лишних помех.'],
+    'العادات': ['Habits', 'Hábitos', 'Habitudes', 'Gewohnheiten', 'Alışkanlıklar', 'Hábitos', '习惯', 'आदतें', '習慣', 'Привычки'],
+    'تابع عاداتك اليومية وحافظ على تقدمك.': ['Track your daily habits and keep making progress.', 'Sigue tus hábitos diarios y mantén tu progreso.', 'Suivez vos habitudes quotidiennes et continuez à progresser.', 'Verfolge deine täglichen Gewohnheiten und bleib dran.', 'Günlük alışkanlıklarını takip et ve ilerlemeyi sürdür.', 'Acompanhe seus hábitos diários e continue avançando.', '跟踪每日习惯，持续进步。', 'अपनी दैनिक आदतों पर नज़र रखें और आगे बढ़ते रहें।', '毎日の習慣を記録して、成長を続けましょう。', 'Следите за ежедневными привычками и продолжайте двигаться вперёд.'],
+    'المهام': ['Tasks', 'Tareas', 'Tâches', 'Aufgaben', 'Görevler', 'Tarefas', '任务', 'कार्य', 'タスク', 'Задачи'],
+    'تذكيرات تساعدك على إكمال خطتك.': ['Reminders that help you complete your plan.', 'Recordatorios que te ayudan a completar tu plan.', 'Des rappels pour vous aider à terminer votre plan.', 'Erinnerungen, die dir helfen, deinen Plan abzuschließen.', 'Planını tamamlamana yardımcı olan hatırlatmalar.', 'Lembretes que ajudam você a concluir seu plano.', '帮助你完成计划的提醒。', 'योजना पूरी करने में मदद करने वाले रिमाइंडर।', '計画の達成を助けるリマインダー。', 'Напоминания, помогающие выполнить план.'],
+    'إنجاز جديد': ['New achievement', 'Nuevo logro', 'Nouvelle réussite', 'Neuer Erfolg', 'Yeni başarı', 'Nova conquista', '新成就', 'नई उपलब्धि', '新しい達成', 'Новое достижение'],
+    'احتفل بتقدمك عندما تحقق إنجازًا.': ['Celebrate your progress when you achieve a goal.', 'Celebra tu progreso cuando logres algo.', 'Célébrez vos progrès lorsque vous atteignez un objectif.', 'Feiere deinen Fortschritt, wenn du etwas erreichst.', 'Bir hedefe ulaştığında ilerlemeni kutla.', 'Comemore seu progresso ao alcançar uma conquista.', '达成成就时，庆祝自己的进步。', 'उपलब्धि हासिल करने पर अपनी प्रगति का जश्न मनाएँ।', '目標を達成したら、自分の成長を祝いましょう。', 'Отмечайте свой прогресс при достижении целей.'],
+    'تذكيرات الطعام': ['Meal reminders', 'Recordatorios de comidas', 'Rappels de repas', 'Mahlzeiten-Erinnerungen', 'Öğün hatırlatmaları', 'Lembretes de refeições', '用餐提醒', 'भोजन रिमाइंडर', '食事リマインダー', 'Напоминания о еде'],
+    'حدد أوقات وجباتك لتتكرر يومياً تلقائياً.': ['Set meal times to repeat automatically every day.', 'Configura las horas de comida para que se repitan cada día.', 'Définissez les heures des repas pour les répéter automatiquement chaque jour.', 'Lege Essenszeiten fest, die sich täglich automatisch wiederholen.', 'Öğün saatlerini her gün otomatik tekrarlanacak şekilde ayarla.', 'Defina horários de refeições para repetir automaticamente todos os dias.', '设置每天自动重复的用餐时间。', 'भोजन का समय निर्धारित करें ताकि वे हर दिन अपने आप दोहराएँ।', '毎日自動で繰り返す食事時刻を設定します。', 'Установите время приёмов пищи для ежедневного повтора.'],
+    'الوجبة الخفيفة': ['Snack', 'Merienda', 'Collation', 'Snack', 'Atıştırmalık', 'Lanche', '零食', 'स्नैक', '間食', 'Перекус'],
+    'تذكير': ['Reminder', 'Recordatorio', 'Rappel', 'Erinnerung', 'Hatırlatma', 'Lembrete', '提醒', 'रिमाइंडर', 'リマインダー', 'Напоминание'],
+    'حذف الوقت': ['Delete time', 'Eliminar hora', 'Supprimer l’heure', 'Zeit löschen', 'Saati sil', 'Excluir horário', '删除时间', 'समय हटाएँ', '時刻を削除', 'Удалить время'],
+    'إضافة وقت للوجبة الخفيفة': ['Add snack time', 'Añadir hora del snack', 'Ajouter l’heure de la collation', 'Snack-Zeit hinzufügen', 'Atıştırmalık saati ekle', 'Adicionar horário do lanche', '添加零食时间', 'स्नैक का समय जोड़ें', '間食の時刻を追加', 'Добавить время перекуса'],
+    _t('حان وقت شرب الماء'): ['Time to drink water', 'Hora de beber agua', 'C’est l’heure de boire de l’eau', 'Zeit, Wasser zu trinken', 'Su içme zamanı', 'Hora de beber água', '该喝水了', 'पानी पीने का समय', '水を飲む時間です', 'Пора выпить воды'],
+    _t('أضف أوقاتاً متعددة للتذكير يومياً.'): ['Add multiple reminder times each day.', 'Añade varios horarios de recordatorio al día.', 'Ajoutez plusieurs heures de rappel chaque jour.', 'Füge mehrere Erinnerungszeiten pro Tag hinzu.', 'Her gün için birden fazla hatırlatma saati ekle.', 'Adicione vários horários de lembrete por dia.', '每天可添加多个提醒时间。', 'हर दिन कई रिमाइंडर समय जोड़ें।', '毎日複数のリマインダー時刻を追加できます。', 'Добавьте несколько напоминаний на каждый день.'],
+    'وقت التذكير': ['Reminder time', 'Hora del recordatorio', 'Heure du rappel', 'Erinnerungszeit', 'Hatırlatma saati', 'Horário do lembrete', '提醒时间', 'रिमाइंडर समय', 'リマインダー時刻', 'Время напоминания'],
+    'إضافة وقت تذكير': ['Add reminder time', 'Añadir hora de recordatorio', 'Ajouter une heure de rappel', 'Erinnerungszeit hinzufügen', 'Hatırlatma saati ekle', 'Adicionar horário de lembrete', '添加提醒时间', 'रिमाइंडर समय जोड़ें', 'リマインダー時刻を追加', 'Добавить время напоминания'],
+    'إلغاء الكل': ['Cancel all', 'Cancelar todo', 'Tout annuler', 'Alle abbrechen', 'Tümünü iptal et', 'Cancelar tudo', '全部取消', 'सभी रद्द करें', 'すべてキャンセル', 'Отменить всё'],
+    'تم': ['Done', 'Hecho', 'Terminé', 'Fertig', 'Tamam', 'Concluído', '完成', 'हो गया', '完了', 'Готово'],
+    'الإفطار': ['Breakfast', 'Desayuno', 'Petit-déjeuner', 'Frühstück', 'Kahvaltı', 'Café da manhã', '早餐', 'नाश्ता', '朝食', 'Завтрак'],
+    'الغداء': ['Lunch', 'Almuerzo', 'Déjeuner', 'Mittagessen', 'Öğle yemeği', 'Almoço', '午餐', 'दोपहर का भोजन', '昼食', 'Обед'],
+    'العشاء': ['Dinner', 'Cena', 'Dîner', 'Abendessen', 'Akşam yemeği', 'Jantar', '晚餐', 'रात का खाना', '夕食', 'Ужин'],
+    'حفظ': ['Save', 'Guardar', 'Enregistrer', 'Speichern', 'Kaydet', 'Salvar', '保存', 'सहेजें', '保存', 'Сохранить'],
+    'أضف وقت تذكير شرب الماء': ['Add a water reminder time', 'Añadir hora para recordar beber agua', 'Ajouter une heure de rappel pour boire de l’eau', 'Erinnerungszeit zum Wassertrinken hinzufügen', 'Su içme hatırlatma saati ekle', 'Adicionar horário para lembrar de beber água', '添加喝水提醒时间', 'पानी पीने का रिमाइंडर समय जोड़ें', '水分補給のリマインダー時刻を追加', 'Добавить время напоминания о воде'],
+    'عدّل وقت التذكير': ['Edit reminder time', 'Editar hora del recordatorio', 'Modifier l’heure du rappel', 'Erinnerungszeit bearbeiten', 'Hatırlatma saatini düzenle', 'Editar horário do lembrete', '编辑提醒时间', 'रिमाइंडर समय बदलें', 'リマインダー時刻を編集', 'Изменить время напоминания'],
+    'يمكنك إضافة 20 وقت تذكير كحد أقصى': ['You can add up to 20 reminder times', 'Puedes añadir hasta 20 recordatorios', 'Vous pouvez ajouter jusqu’à 20 heures de rappel', 'Du kannst bis zu 20 Erinnerungszeiten hinzufügen', 'En fazla 20 hatırlatma saati ekleyebilirsin', 'Você pode adicionar até 20 horários de lembrete', '最多可添加 20 个提醒时间', 'आप अधिकतम 20 रिमाइंडर समय जोड़ सकते हैं', 'リマインダー時刻は最大20件まで追加できます', 'Можно добавить не более 20 напоминаний'],
+    'احتفظ بوقت واحد على الأقل للتذكير': ['Keep at least one reminder time', 'Conserva al menos una hora de recordatorio', 'Conservez au moins une heure de rappel', 'Lass mindestens eine Erinnerungszeit bestehen', 'En az bir hatırlatma saati bırak', 'Mantenha pelo menos um horário de lembrete', '至少保留一个提醒时间', 'कम से कम एक रिमाइंडर समय रखें', '少なくとも1つのリマインダー時刻を残してください', 'Оставьте хотя бы одно время напоминания'],
+    'تعذر اختيار الصورة.': ['Could not select image.', 'No se pudo seleccionar la imagen.', 'Impossible de sélectionner l’image.', 'Bild konnte nicht ausgewählt werden.', 'Görsel seçilemedi.', 'Não foi possível selecionar a imagem.', '无法选择图片。', 'छवि नहीं चुनी जा सकी।', '画像を選択できませんでした。', 'Не удалось выбрать изображение.'],
+    'تعذر حفظ الصورة، حاول مرة أخرى.': ['Could not save image. Please try again.', 'No se pudo guardar la imagen. Inténtalo de nuevo.', 'Impossible d’enregistrer l’image. Réessayez.', 'Bild konnte nicht gespeichert werden. Bitte erneut versuchen.', 'Görsel kaydedilemedi. Lütfen tekrar dene.', 'Não foi possível salvar a imagem. Tente novamente.', '无法保存图片，请重试。', 'छवि सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।', '画像を保存できませんでした。もう一度お試しください。', 'Не удалось сохранить изображение. Попробуйте ещё раз.'],
+    'اكتب اسمك أولاً.': ['Enter your name first.', 'Escribe tu nombre primero.', 'Saisissez d’abord votre nom.', 'Gib zuerst deinen Namen ein.', 'Önce adını yaz.', 'Digite seu nome primeiro.', '请先输入姓名。', 'पहले अपना नाम लिखें।', '先に名前を入力してください。', 'Сначала введите имя.'],
+    'تعذر حفظ الملف الشخصي، حاول مرة أخرى.': ['Could not save profile. Please try again.', 'No se pudo guardar el perfil. Inténtalo de nuevo.', 'Impossible d’enregistrer le profil. Réessayez.', 'Profil konnte nicht gespeichert werden. Bitte erneut versuchen.', 'Profil kaydedilemedi. Lütfen tekrar dene.', 'Não foi possível salvar o perfil. Tente novamente.', '无法保存个人资料，请重试。', 'प्रोफ़ाइल सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।', 'プロフィールを保存できませんでした。もう一度お試しください。', 'Не удалось сохранить профиль. Попробуйте ещё раз.'],
+    'صورتك، هويتك في FLUMEA': ['Your photo, your identity in FLUMEA', 'Tu foto, tu identidad en FLUMEA', 'Votre photo, votre identité dans FLUMEA', 'Dein Foto, deine Identität in FLUMEA', 'Fotoğrafın, FLUMEA kimliğin', 'Sua foto, sua identidade no FLUMEA', '你的照片，你在 FLUMEA 的身份', 'आपकी फ़ोटो, FLUMEA में आपकी पहचान', 'あなたの写真、FLUMEAでのあなたらしさ', 'Ваше фото — ваша личность в FLUMEA'],
+    'اضغط على الصورة لتغييرها': ['Tap the photo to change it', 'Pulsa la foto para cambiarla', 'Appuyez sur la photo pour la modifier', 'Tippe auf das Foto, um es zu ändern', 'Değiştirmek için fotoğrafa dokun', 'Toque na foto para alterá-la', '点击照片即可更换', 'बदलने के लिए फ़ोटो पर टैप करें', '写真をタップして変更', 'Нажмите на фото, чтобы изменить его'],
   };
   final locale = FlumeaLocalizations.of(context).locale;
   if (locale.languageCode == 'ar') return source;
@@ -224,7 +317,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     backgroundColor: lightBlue,
                     child: Icon(Icons.photo_library, color: blue),
                   ),
-                  title: const Text('اختيار من المعرض'),
+                  title: Text(_t('اختيار من المعرض')),
                   onTap: () => Navigator.pop(context, ImageSource.gallery),
                 ),
                 ListTile(
@@ -232,7 +325,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     backgroundColor: lightBlue,
                     child: Icon(Icons.camera_alt, color: navy),
                   ),
-                  title: const Text('التقاط صورة بالكاميرا'),
+                  title: Text(_t('التقاط صورة بالكاميرا')),
                   onTap: () => Navigator.pop(context, ImageSource.camera),
                 ),
               ],
@@ -258,8 +351,8 @@ class _AccountScreenState extends State<AccountScreen> {
     } catch (e) {
       if (!mounted) return;
       _showFlumeaNotification(
-        title: 'تعذر اختيار الصورة',
-        message: 'حدث خطأ أثناء اختيار الصورة.',
+        title: _t('تعذر اختيار الصورة'),
+        message: _t('حدث خطأ أثناء اختيار الصورة.'),
         icon: Icons.error_outline_rounded,
         accent: const Color(0xFFE53935),
       );
@@ -314,7 +407,7 @@ class _AccountScreenState extends State<AccountScreen> {
       if (!mounted) return;
       setState(() => _uploadingAvatar = false);
       _showFlumeaNotification(
-        title: 'تعذر رفع الصورة',
+        title: _t('تعذر رفع الصورة'),
         message: e.message,
         icon: Icons.error_outline_rounded,
         accent: const Color(0xFFE53935),
@@ -323,8 +416,8 @@ class _AccountScreenState extends State<AccountScreen> {
       if (!mounted) return;
       setState(() => _uploadingAvatar = false);
       _showFlumeaNotification(
-        title: 'تعذر حفظ صورة الحساب',
-        message: 'حاول مرة أخرى.',
+        title: _t('تعذر حفظ صورة الحساب'),
+        message: _t('حاول مرة أخرى.'),
         icon: Icons.error_outline_rounded,
         accent: const Color(0xFFE53935),
       );
@@ -778,7 +871,7 @@ class _AccountScreenState extends State<AccountScreen> {
               ],
             ),
             content: Text(
-              'هل أنت متأكد أنك تريد تسجيل الخروج؟\nيمكنك تسجيل الدخول مرة أخرى في أي وقت.',
+              _t('هل أنت متأكد أنك تريد تسجيل الخروج؟\nيمكنك تسجيل الدخول مرة أخرى في أي وقت.'),
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: secondary,
@@ -806,7 +899,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         ),
                       ),
                       child: const Text(
-                        'البقاء',
+                        _t('البقاء'),
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
@@ -850,8 +943,8 @@ class _AccountScreenState extends State<AccountScreen> {
     } catch (_) {
       if (!mounted) return;
       _showFlumeaNotification(
-        title: 'تعذر تسجيل الخروج',
-        message: 'حاول مرة أخرى.',
+        title: _t('تعذر تسجيل الخروج'),
+        message: _t('حاول مرة أخرى.'),
         icon: Icons.error_outline_rounded,
         accent: const Color(0xFFE53935),
       );
@@ -917,7 +1010,7 @@ class _AccountScreenState extends State<AccountScreen> {
                             SizedBox(
                               width: double.infinity,
                               child: Text(
-                                'إدارة حسابك وتخصيص تجربتك',
+                                _t('إدارة حسابك وتخصيص تجربتك'),
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
                                   fontSize: 14.4,
@@ -1045,7 +1138,7 @@ class _AccountScreenState extends State<AccountScreen> {
                             const SizedBox(
                               width: double.infinity,
                               child: Text(
-                                '✨  نسخة أفضل من نفسي كل يوم',
+                                _t('✨  نسخة أفضل من نفسي كل يوم'),
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
                                   fontSize: 12.6,
@@ -1064,7 +1157,7 @@ class _AccountScreenState extends State<AccountScreen> {
                                   color: blue,
                                 ),
                                 label: const Text(
-                                  'تعديل الملف الشخصي',
+                                  _t('تعديل الملف الشخصي'),
                                   textAlign: TextAlign.right,
                                   style: TextStyle(
                                     color: blue,
@@ -1497,7 +1590,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    'تغيير صورة الحساب',
+                    _t('تغيير صورة الحساب'),
                     style: TextStyle(
                       color: primary,
                       fontSize: 18,
@@ -1513,7 +1606,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                       backgroundColor: Color(0xFFEAF3FF),
                       child: Icon(Icons.photo_library_rounded, color: blue),
                     ),
-                    title: const Text('اختيار من المعرض'),
+                    title: Text(_t('اختيار من المعرض')),
                     onTap: () =>
                         Navigator.pop(sheetContext, ImageSource.gallery),
                   ),
@@ -1525,7 +1618,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                       backgroundColor: Color(0xFFEAF3FF),
                       child: Icon(Icons.camera_alt_rounded, color: navy),
                     ),
-                    title: const Text('التقاط صورة بالكاميرا'),
+                    title: Text(_t('التقاط صورة بالكاميرا')),
                     onTap: () =>
                         Navigator.pop(sheetContext, ImageSource.camera),
                   ),
@@ -1550,7 +1643,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
       await _uploadAvatar(picked);
     } catch (_) {
       if (!mounted) return;
-      _showMessage('تعذر اختيار الصورة.');
+      _showMessage(_t('تعذر اختيار الصورة.'));
     }
   }
 
@@ -1592,7 +1685,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _uploadingAvatar = false);
-      _showMessage('تعذر حفظ الصورة، حاول مرة أخرى.');
+      _showMessage(_t('تعذر حفظ الصورة، حاول مرة أخرى.'));
     }
   }
 
@@ -1621,7 +1714,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
   Future<void> _save() async {
     final name = _nameController.text.trim();
     if (name.isEmpty) {
-      _showMessage('اكتب اسمك أولاً.');
+      _showMessage(_t('اكتب اسمك أولاً.'));
       return;
     }
 
@@ -1643,7 +1736,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      _showMessage('تعذر حفظ الملف الشخصي، حاول مرة أخرى.');
+      _showMessage(_t('تعذر حفظ الملف الشخصي، حاول مرة أخرى.'));
     }
   }
 
@@ -1698,7 +1791,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
             ),
           ),
           title: Text(
-            'تعديل الملف الشخصي',
+            _t('تعديل الملف الشخصي'),
             style: TextStyle(
               color: primary,
               fontSize: 18,
@@ -1803,7 +1896,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'صورتك، هويتك في FLUMEA',
+                      _t('صورتك، هويتك في FLUMEA'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: primary,
@@ -1813,7 +1906,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      'اضغط على الصورة لتغييرها',
+                      _t('اضغط على الصورة لتغييرها'),
                       textAlign: TextAlign.center,
                       style: TextStyle(color: secondary, fontSize: 12.2),
                     ),
@@ -1833,7 +1926,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'معلوماتك الشخصية',
+                      _t('معلوماتك الشخصية'),
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         color: primary,
@@ -1849,7 +1942,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                       textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
                         labelText: _t('name'),
-                        hintText: 'اكتب اسمك',
+                        hintText: _t('اكتب اسمك'),
                         prefixIcon: const Icon(
                           Icons.person_outline_rounded,
                           color: blue,
@@ -1892,7 +1985,7 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
                         )
                       : const Icon(Icons.check_rounded),
                   label: Text(
-                    _saving ? 'جارٍ الحفظ...' : 'حفظ التغييرات',
+                    _saving ? _t('جارٍ الحفظ...') : _t('حفظ التغييرات'),
                     style: const TextStyle(
                       fontSize: 14.4,
                       fontWeight: FontWeight.bold,
@@ -2001,7 +2094,7 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                           SizedBox(
                             width: double.infinity,
                             child: Text(
-                              'إجابات سريعة لأهم الأسئلة حول FLUMEA.',
+                              _t('إجابات سريعة لأهم الأسئلة حول FLUMEA.'),
                               textAlign: TextAlign.right,
                               style: TextStyle(
                                 color: secondary,
@@ -2033,9 +2126,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.person_outline_rounded,
                   color: const Color(0xFF1976D2),
-                  question: 'كيف أعدل بيانات حسابي؟',
+                  question: _t('كيف أعدل بيانات حسابي؟'),
                   answer:
-                      'من صفحة الحساب اضغط على «تعديل الملف الشخصي» لتغيير اسمك أو صورة الحساب.',
+                      _t('من صفحة الحساب اضغط على «تعديل الملف الشخصي» لتغيير اسمك أو صورة الحساب.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2043,9 +2136,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.check_circle_outline_rounded,
                   color: const Color(0xFF20C997),
-                  question: 'كيف أتابع المهام والعادات؟',
+                  question: _t('كيف أتابع المهام والعادات؟'),
                   answer:
-                      'استخدم صفحة الخطة لإضافة مهامك وعاداتك اليومية، ثم تابع تقدمك من صفحة التقدم.',
+                      _t('استخدم صفحة الخطة لإضافة مهامك وعاداتك اليومية، ثم تابع تقدمك من صفحة التقدم.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2053,9 +2146,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.restaurant_outlined,
                   color: const Color(0xFFE6A62C),
-                  question: 'كيف أسجل الطعام والسعرات؟',
+                  question: _t('كيف أسجل الطعام والسعرات؟'),
                   answer:
-                      'يمكنك إضافة وجباتك من قسم الطعام وتسجيل السعرات ومتابعة ما تم اختياره ضمن هدفك اليومي.',
+                      _t('يمكنك إضافة وجباتك من قسم الطعام وتسجيل السعرات ومتابعة ما تم اختياره ضمن هدفك اليومي.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2063,9 +2156,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.notifications_none_rounded,
                   color: const Color(0xFF42A5F5),
-                  question: 'كيف أتحكم بالإشعارات؟',
+                  question: _t('كيف أتحكم بالإشعارات؟'),
                   answer:
-                      'من صفحة الحساب ثم «الإشعارات» يمكنك تشغيل أو إيقاف أنواع التنبيهات التي تريدها.',
+                      _t('من صفحة الحساب ثم «الإشعارات» يمكنك تشغيل أو إيقاف أنواع التنبيهات التي تريدها.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2073,9 +2166,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.lock_outline_rounded,
                   color: navy,
-                  question: 'أين أجد إعدادات الخصوصية؟',
+                  question: _t('أين أجد إعدادات الخصوصية؟'),
                   answer:
-                      'من صفحة الحساب افتح «الخصوصية» للوصول إلى بيانات الحساب وحذف الحساب وسياسة الخصوصية.',
+                      _t('من صفحة الحساب افتح «الخصوصية» للوصول إلى بيانات الحساب وحذف الحساب وسياسة الخصوصية.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2174,7 +2267,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
     final message = _messageController.text.trim();
     if (message.isEmpty) {
       _showContactSnackBar(
-        'اكتب رسالتك أولاً.',
+        _t('اكتب رسالتك أولاً.'),
         icon: Icons.edit_note_rounded,
       );
       return;
@@ -2185,7 +2278,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
     _subjectController.clear();
 
     _showContactSnackBar(
-      'تم إرسال رسالتك بنجاح! شكرًا لتواصلك معنا. ❤️',
+      _t('تم إرسال رسالتك بنجاح! شكرًا لتواصلك معنا. ❤️'),
       icon: Icons.check_circle_rounded,
     );
   }
@@ -2352,7 +2445,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                           SizedBox(
                             width: double.infinity,
                             child: Text(
-                              'نحن هنا لمساعدتك والإجابة عن استفساراتك.',
+                              _t('نحن هنا لمساعدتك والإجابة عن استفساراتك.'),
                               textAlign: TextAlign.right,
                               style: TextStyle(
                                 color: secondary,
@@ -2391,7 +2484,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'أرسل لنا رسالتك',
+                        _t('أرسل لنا رسالتك'),
                         textAlign: TextAlign.right,
                         style: TextStyle(
                           color: primary,
@@ -2405,8 +2498,8 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                         textAlign: TextAlign.right,
                         textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                         decoration: InputDecoration(
-                          labelText: 'الموضوع',
-                          hintText: 'اكتب موضوع الرسالة',
+                          labelText: _t('الموضوع'),
+                          hintText: _t('اكتب موضوع الرسالة'),
                           filled: true,
                           fillColor: fieldFill,
                           border: OutlineInputBorder(
@@ -2427,8 +2520,8 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                         textAlign: TextAlign.right,
                         textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                         decoration: InputDecoration(
-                          labelText: 'الرسالة',
-                          hintText: 'اكتب رسالتك هنا...',
+                          labelText: _t('الرسالة'),
+                          hintText: _t('اكتب رسالتك هنا...'),
                           alignLabelWithHint: true,
                           filled: true,
                           fillColor: fieldFill,
@@ -2449,7 +2542,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                           onPressed: _sendMessage,
                           icon: const Icon(Icons.send_rounded),
                           label: const Text(
-                            'إرسال الرسالة',
+                            _t('إرسال الرسالة'),
                             style: TextStyle(
                               fontSize: 14.4,
                               fontWeight: FontWeight.bold,
@@ -2491,7 +2584,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          'خصوصيتك مهمة بالنسبة لنا، لذلك لا تكتب كلمات المرور أو أي بيانات حساسة داخل الرسالة.',
+                          _t('خصوصيتك مهمة بالنسبة لنا، لذلك لا تكتب كلمات المرور أو أي بيانات حساسة داخل الرسالة.'),
                           textAlign: TextAlign.right,
                           style: TextStyle(
                             color: primary,
@@ -2642,7 +2735,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     });
     FlumeaNotificationService.showTopMessage(
       context,
-      'تم إيقاف جميع الإشعارات',
+      _t('تم إيقاف جميع الإشعارات'),
       success: true,
     );
   }
@@ -2686,9 +2779,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final selected = await showTimePicker(
       context: context,
       initialTime: current ?? const TimeOfDay(hour: 8, minute: 0),
-      helpText: 'حدد وقت تذكير الوجبة',
+      helpText: _t('حدد وقت تذكير الوجبة'),
       cancelText: _t('cancel'),
-      confirmText: 'حفظ الوقت',
+      confirmText: _t('حفظ الوقت'),
     );
     if (selected == null || !mounted) return;
 
@@ -2711,19 +2804,19 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Future<void> _addSnackTime() async {
     if (_snackTimes.length >= 10) {
       FlumeaNotificationService.showTopMessage(
-        context, 'يمكنك إضافة 10 أوقات للوجبة الخفيفة كحد أقصى');
+        context, _t('يمكنك إضافة 10 أوقات للوجبة الخفيفة كحد أقصى'));
       return;
     }
     final selected = await showTimePicker(
       context: context,
       initialTime: const TimeOfDay(hour: 16, minute: 0),
-      helpText: 'أضف وقت الوجبة الخفيفة',
+      helpText: _t('أضف وقت الوجبة الخفيفة'),
       cancelText: _t('cancel'),
-      confirmText: 'إضافة الوقت',
+      confirmText: _t('إضافة الوقت'),
     );
     if (selected == null || !mounted) return;
     if (_snackTimes.any((t) => t.hour == selected.hour && t.minute == selected.minute)) {
-      FlumeaNotificationService.showTopMessage(context, 'هذا الوقت مضاف بالفعل');
+      FlumeaNotificationService.showTopMessage(context, _t('هذا الوقت مضاف بالفعل'));
       return;
     }
     setState(() => _snackTimes.add(selected));
@@ -2752,14 +2845,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
         children: [
           IconButton(
-            tooltip: time == null ? 'تحديد الوقت' : 'تعديل الوقت',
+            tooltip: time == null ? _t('تحديد الوقت') : _t('تعديل الوقت'),
             onPressed: () => _chooseFoodTime(key),
             icon: Icon(time == null ? Icons.add_alarm_rounded : Icons.edit_outlined, color: _blue, size: 20),
           ),
           const Spacer(),
           Text(title, style: TextStyle(color: primary, fontSize: 12.5, fontWeight: FontWeight.w700)),
           const SizedBox(width: 10),
-          Text(time?.format(context) ?? 'لم يحدد', style: TextStyle(color: time == null ? secondary : _blue, fontSize: 13, fontWeight: FontWeight.w800)),
+          Text(time?.format(context) ?? _t('لم يحدد'), style: TextStyle(color: time == null ? secondary : _blue, fontSize: 13, fontWeight: FontWeight.w800)),
           const SizedBox(width: 4),
           const Icon(Icons.schedule_rounded, color: _blue, size: 19),
         ],
@@ -2774,20 +2867,20 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final selected = await showTimePicker(
       context: context,
       initialTime: initial,
-      helpText: index == null ? 'أضف وقت تذكير شرب الماء' : 'عدّل وقت التذكير',
+      helpText: index == null ? _t('أضف وقت تذكير شرب الماء') : _t('عدّل وقت التذكير'),
       cancelText: _t('cancel'),
-      confirmText: 'حفظ الوقت',
+      confirmText: _t('حفظ الوقت'),
     );
     if (selected == null || !mounted) return;
 
     final updated = List<TimeOfDay>.from(_waterTimes);
     if (index == null) {
       if (updated.any((t) => t.hour == selected.hour && t.minute == selected.minute)) {
-        FlumeaNotificationService.showTopMessage(context, 'هذا الوقت مضاف بالفعل');
+        FlumeaNotificationService.showTopMessage(context, _t('هذا الوقت مضاف بالفعل'));
         return;
       }
       if (updated.length >= 20) {
-        FlumeaNotificationService.showTopMessage(context, 'يمكنك إضافة 20 وقت تذكير كحد أقصى');
+        FlumeaNotificationService.showTopMessage(context, _t('يمكنك إضافة 20 وقت تذكير كحد أقصى'));
         return;
       }
       updated.add(selected);
@@ -2815,7 +2908,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   Future<void> _removeWaterTime(int index) async {
     if (_waterTimes.length <= 1) {
-      FlumeaNotificationService.showTopMessage(context, 'احتفظ بوقت واحد على الأقل للتذكير');
+      FlumeaNotificationService.showTopMessage(context, _t('احتفظ بوقت واحد على الأقل للتذكير'));
       return;
     }
     final updated = List<TimeOfDay>.from(_waterTimes)..removeAt(index);
@@ -2899,7 +2992,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                       width: double.infinity,
                                       child: Text(_t('notifications'), textAlign: TextAlign.right, style: TextStyle(color: primary, fontSize: 25, fontWeight: FontWeight.w800))),
                                     const SizedBox(height: 4),
-                                    SizedBox(width: double.infinity, child: Text('اختر التنبيهات التي تساعدك دون إزعاج.', textAlign: TextAlign.right, style: TextStyle(color: secondary, fontSize: 13, height: 1.4))),
+                                    SizedBox(width: double.infinity, child: Text(_t('اختر التنبيهات التي تساعدك دون إزعاج.'), textAlign: TextAlign.right, style: TextStyle(color: secondary, fontSize: 13, height: 1.4))),
                                   ],
                                 ),
                               ),
@@ -2909,8 +3002,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           _notificationCard(
                             icon: Icons.check_circle_outline_rounded,
                             color: _mint,
-                            title: 'العادات',
-                            subtitle: 'تابع عاداتك اليومية وحافظ على تقدمك.',
+                            title: _t('العادات'),
+                            subtitle: _t('تابع عاداتك اليومية وحافظ على تقدمك.'),
                             value: _habits,
                             onChanged: (v) async { setState(() => _habits = v); await _setOption('flumea_notify_habits', v); },
                             card: card, border: border, primary: primary, secondary: secondary,
@@ -2919,8 +3012,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           _notificationCard(
                             icon: Icons.flag_outlined,
                             color: _blue,
-                            title: 'المهام',
-                            subtitle: 'تذكيرات تساعدك على إكمال خطتك.',
+                            title: _t('المهام'),
+                            subtitle: _t('تذكيرات تساعدك على إكمال خطتك.'),
                             value: _tasks,
                             onChanged: (v) async { setState(() => _tasks = v); await _setOption('flumea_notify_tasks', v); },
                             card: card, border: border, primary: primary, secondary: secondary,
@@ -2929,8 +3022,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           _notificationCard(
                             icon: Icons.emoji_events_outlined,
                             color: const Color(0xFFFFA726),
-                            title: 'إنجاز جديد',
-                            subtitle: 'احتفل بتقدمك عندما تحقق إنجازًا.',
+                            title: _t('إنجاز جديد'),
+                            subtitle: _t('احتفل بتقدمك عندما تحقق إنجازًا.'),
                             value: _achievements,
                             onChanged: (v) async { setState(() => _achievements = v); await _setOption('flumea_notify_achievements', v); },
                             card: card, border: border, primary: primary, secondary: secondary,
@@ -2947,22 +3040,22 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                     Container(width: 42, height: 42, decoration: BoxDecoration(color: const Color(0xFFE6A62C).withValues(alpha: 0.14), shape: BoxShape.circle), child: const Icon(Icons.restaurant_menu_rounded, color: Color(0xFFE6A62C))),
                                     const SizedBox(width: 10),
                                     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                      Text('تذكيرات الطعام', textAlign: TextAlign.right, style: TextStyle(color: primary, fontSize: 14, fontWeight: FontWeight.w800)),
+                                      Text(_t('تذكيرات الطعام'), textAlign: TextAlign.right, style: TextStyle(color: primary, fontSize: 14, fontWeight: FontWeight.w800)),
                                       const SizedBox(height: 3),
-                                      Text('حدد أوقات وجباتك لتتكرر يومياً تلقائياً.', textAlign: TextAlign.right, style: TextStyle(color: secondary, fontSize: 11.5)),
+                                      Text(_t('حدد أوقات وجباتك لتتكرر يومياً تلقائياً.'), textAlign: TextAlign.right, style: TextStyle(color: secondary, fontSize: 11.5)),
                                     ])),
                                     Switch.adaptive(value: _food, activeTrackColor: _mint, onChanged: (v) async { setState(() => _food = v); await _setOption('flumea_notify_food', v); }),
                                   ],
                                 ),
                                 const SizedBox(height: 8),
-                                _foodMealTimeRow('الإفطار', 'breakfast', _breakfastTime, primary, secondary, isDark),
-                                _foodMealTimeRow('الغداء', 'lunch', _lunchTime, primary, secondary, isDark),
-                                _foodMealTimeRow('العشاء', 'dinner', _dinnerTime, primary, secondary, isDark),
+                                _foodMealTimeRow(_t('الإفطار'), 'breakfast', _breakfastTime, primary, secondary, isDark),
+                                _foodMealTimeRow(_t('الغداء'), 'lunch', _lunchTime, primary, secondary, isDark),
+                                _foodMealTimeRow(_t('العشاء'), 'dinner', _dinnerTime, primary, secondary, isDark),
                                 const SizedBox(height: 12),
                                 Row(children: [
                                   const Icon(Icons.restaurant_rounded, color: Color(0xFFE6A62C), size: 21),
                                   const SizedBox(width: 7),
-                                  Expanded(child: Text('الوجبة الخفيفة', textAlign: TextAlign.right, style: TextStyle(color: primary, fontSize: 13, fontWeight: FontWeight.w800))),
+                                  Expanded(child: Text(_t('الوجبة الخفيفة'), textAlign: TextAlign.right, style: TextStyle(color: primary, fontSize: 13, fontWeight: FontWeight.w800))),
                                   Text('${_snackTimes.length}/10', style: TextStyle(color: secondary, fontSize: 11)),
                                 ]),
                                 ..._snackTimes.asMap().entries.map((entry) {
@@ -2973,10 +3066,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                     decoration: BoxDecoration(color: isDark ? const Color(0xFF202A35) : const Color(0xFFF3F7FC), borderRadius: BorderRadius.circular(13)),
                                     child: Row(children: [
-                                      IconButton(tooltip: 'حذف الوقت', onPressed: () => _removeSnackTime(index), icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFFE45B5B), size: 20)),
-                                      IconButton(tooltip: 'تعديل الوقت', onPressed: () => _chooseFoodTime('snack', snackIndex: index), icon: const Icon(Icons.edit_outlined, color: _blue, size: 19)),
+                                      IconButton(tooltip: _t('حذف الوقت'), onPressed: () => _removeSnackTime(index), icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFFE45B5B), size: 20)),
+                                      IconButton(tooltip: _t('تعديل الوقت'), onPressed: () => _chooseFoodTime('snack', snackIndex: index), icon: const Icon(Icons.edit_outlined, color: _blue, size: 19)),
                                       const Spacer(),
-                                      Text('تذكير ${index + 1}', style: TextStyle(color: primary, fontSize: 12, fontWeight: FontWeight.w700)),
+                                      Text('${_t('تذكير')} ${index + 1}', style: TextStyle(color: primary, fontSize: 12, fontWeight: FontWeight.w700)),
                                       const SizedBox(width: 10),
                                       Text(time.format(context), style: const TextStyle(color: _blue, fontSize: 13, fontWeight: FontWeight.w800)),
                                       const SizedBox(width: 4),
@@ -2988,7 +3081,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 SizedBox(width: double.infinity, child: OutlinedButton.icon(
                                   onPressed: _addSnackTime,
                                   icon: const Icon(Icons.add_rounded),
-                                  label: const Text('إضافة وقت للوجبة الخفيفة'),
+                                  label: Text(_t('إضافة وقت للوجبة الخفيفة')),
                                   style: OutlinedButton.styleFrom(foregroundColor: _blue, side: BorderSide(color: _blue.withValues(alpha: 0.35)), padding: const EdgeInsets.symmetric(vertical: 10), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                                 )),
                               ],
@@ -3011,7 +3104,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              'حان وقت شرب الماء',
+                                              _t('حان وقت شرب الماء'),
                                               textAlign: TextAlign.right,
                                               style: TextStyle(
                                                 color: primary,
@@ -3021,7 +3114,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                             ),
                                             const SizedBox(height: 3),
                                             Text(
-                                              'أضف أوقاتاً متعددة للتذكير يومياً.',
+                                              _t('أضف أوقاتاً متعددة للتذكير يومياً.'),
                                               textAlign: TextAlign.right,
                                               style: TextStyle(
                                                 color: secondary,
@@ -3046,10 +3139,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                       decoration: BoxDecoration(color: isDark ? const Color(0xFF202A35) : const Color(0xFFEAF3FF), borderRadius: BorderRadius.circular(14)),
                                       child: Row(children: [
-                                        IconButton(tooltip: 'حذف الوقت', onPressed: () => _removeWaterTime(index), icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFFE45B5B), size: 20)),
-                                        IconButton(tooltip: 'تعديل الوقت', onPressed: () => _chooseWaterTime(index: index), icon: const Icon(Icons.edit_outlined, color: _blue, size: 19)),
+                                        IconButton(tooltip: _t('حذف الوقت'), onPressed: () => _removeWaterTime(index), icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFFE45B5B), size: 20)),
+                                        IconButton(tooltip: _t('تعديل الوقت'), onPressed: () => _chooseWaterTime(index: index), icon: const Icon(Icons.edit_outlined, color: _blue, size: 19)),
                                         const Spacer(),
-                                        Text('وقت التذكير ${index + 1}', style: TextStyle(color: primary, fontSize: 12, fontWeight: FontWeight.w700)),
+                                        Text('${_t('وقت التذكير')} ${index + 1}', style: TextStyle(color: primary, fontSize: 12, fontWeight: FontWeight.w700)),
                                         const SizedBox(width: 10),
                                         Text(time.format(context), style: const TextStyle(color: _blue, fontSize: 14, fontWeight: FontWeight.w800)),
                                         const SizedBox(width: 4),
@@ -3063,7 +3156,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                   child: OutlinedButton.icon(
                                     onPressed: () => _chooseWaterTime(),
                                     icon: const Icon(Icons.add_rounded),
-                                    label: const Text('إضافة وقت تذكير'),
+                                    label: Text(_t('إضافة وقت تذكير')),
                                     style: OutlinedButton.styleFrom(foregroundColor: _blue, side: BorderSide(color: _blue.withValues(alpha: 0.35)), padding: const EdgeInsets.symmetric(vertical: 11), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                                   ),
                                 ),
@@ -3076,7 +3169,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             child: OutlinedButton.icon(
                               onPressed: _cancelAll,
                               icon: const Icon(Icons.notifications_off_outlined),
-                              label: const Text('إلغاء الكل'),
+                              label: Text(_t('إلغاء الكل')),
                               style: OutlinedButton.styleFrom(foregroundColor: const Color(0xFFE45B5B), side: const BorderSide(color: Color(0xFFE8B9B9)), padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
                             ),
                           ),
@@ -3086,7 +3179,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             child: FilledButton(
                               onPressed: () => Navigator.of(context).pop(),
                               style: FilledButton.styleFrom(backgroundColor: isDark ? const Color(0xFF223247) : const Color(0xFFEAF3FF), foregroundColor: _blue, elevation: 0, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
-                              child: const Text('تم', style: TextStyle(fontWeight: FontWeight.w800)),
+                              child: Text(_t('تم'), style: TextStyle(fontWeight: FontWeight.w800)),
                             ),
                           ),
                         ]),
