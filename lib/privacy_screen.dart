@@ -259,8 +259,8 @@ String _privacyPolicyText(BuildContext context, int index) {
       '2. 我们如何使用你的数据',
       '我们使用这些数据来运行 FLUMEA 功能、显示账户信息，并保存你的计划、任务、习惯和目标。',
       '我们可能会使用你的数据来提供你请求的功能并改善应用体验。',
+      '3. 数据保护',
       '我们使用 Supabase 服务进行身份验证、数据库和存储，并遵循项目中适用的安全设置。',
-      '我们使用 Supabase 服务进行身份验证、数据库和存储，并遵循项目中 लागू 的安全设置。',
       '请勿与他人分享账户密码，并妥善保管登录信息。',
       '4. 数据共享',
       '我们不会出售你的个人数据。运行应用功能所必需的服务可能会根据其设置处理数据。',
@@ -325,7 +325,8 @@ String _privacyPolicyText(BuildContext context, int index) {
       'Мы можем обновлять эту политику при добавлении функций или изменений в FLUMEA. Обновлённая версия будет доступна в приложении.',
     ],
   };
-  final texts = policy[language] ?? policy['en']!;
+  final normalizedLanguage = language == 'zh_CN' ? 'zh' : language;
+  final texts = policy[normalizedLanguage] ?? policy['en']!;
   return index >= 0 && index < texts.length ? texts[index] : '';
 }
 
@@ -2351,4 +2352,167 @@ class PrivacyPolicyDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.br
+
+    final primary = theme.colorScheme.onSurface;
+    final secondary = isDark
+        ? const Color(0xFFB8C2CC)
+        : const Color(0xFF8290A2);
+    final background = theme.scaffoldBackgroundColor;
+    final card = isDark ? const Color(0xFF121820) : Colors.white;
+    final border = isDark ? const Color(0xFF2A3540) : const Color(0xFFE4EBF2);
+    final rtl = FlumeaLanguageController.isRtl;
+    const headingIndexes = <int>{0, 3, 6, 9, 11, 14};
+
+    return Scaffold(
+      backgroundColor: background,
+      body: SafeArea(
+        child: Directionality(
+          textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(24, 18, 24, 32),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([
+                    Row(
+                      textDirection: TextDirection.ltr,
+                      children: [
+                        Text(
+                          'FLUMEA',
+                          style: TextStyle(
+                            color: isDark
+                                ? const Color(0xFF6EA7E6)
+                                : PrivacyScreen.navy,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 4,
+                          ),
+                        ),
+                        const Spacer(),
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          tooltip: _privacyText(context, 'back'),
+                          icon: Icon(
+                            Icons.arrow_forward,
+                            color: primary,
+                            size: 28,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    Row(
+                      children: [
+                        Container(
+                          width: 58,
+                          height: 58,
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? const Color(0xFF2D2746)
+                                : const Color(0xFFF0ECFF),
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: const Icon(
+                            Icons.policy_outlined,
+                            color: Color(0xFF8067D8),
+                            size: 30,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Text(
+                            _privacyText(context, 'policy'),
+                            textAlign: rtl ? TextAlign.right : TextAlign.left,
+                            style: TextStyle(
+                              color: primary,
+                              fontSize: 24,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      _privacyText(context, 'policy_intro'),
+                      textAlign: rtl ? TextAlign.right : TextAlign.left,
+                      style: TextStyle(
+                        color: secondary,
+                        fontSize: 13,
+                        height: 1.6,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    Container(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+                      decoration: BoxDecoration(
+                        color: card,
+                        borderRadius: BorderRadius.circular(26),
+                        border: Border.all(color: border),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: List<Widget>.generate(16, (index) {
+                          final isHeading = headingIndexes.contains(index);
+                          final text = _privacyPolicyText(context, index);
+                          return Padding(
+                            padding: EdgeInsets.only(
+                              top: isHeading ? 16 : 8,
+                              bottom: isHeading ? 5 : 8,
+                            ),
+                            child: Text(
+                              text,
+                              textDirection:
+                                  rtl ? TextDirection.rtl : TextDirection.ltr,
+                              textAlign:
+                                  rtl ? TextAlign.right : TextAlign.left,
+                              style: TextStyle(
+                                color: isHeading ? primary : secondary,
+                                fontSize: isHeading ? 16 : 13.5,
+                                height: 1.65,
+                                fontWeight: isHeading
+                                    ? FontWeight.w800
+                                    : FontWeight.w400,
+                              ),
+                            ),
+                          );
+                        }),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Container(
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? const Color(0xFF102C29)
+                            : const Color(0xFFEAFBF7),
+                        borderRadius: BorderRadius.circular(22),
+                        border: Border.all(
+                          color: isDark
+                              ? const Color(0xFF22534C)
+                              : const Color(0xFFD1F2EA),
+                        ),
+                      ),
+                      child: Text(
+                        _privacyText(context, 'policy_footer'),
+                        textDirection:
+                            rtl ? TextDirection.rtl : TextDirection.ltr,
+                        textAlign: rtl ? TextAlign.right : TextAlign.left,
+                        style: TextStyle(
+                          color: primary,
+                          fontSize: 13,
+                          height: 1.6,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ]),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
