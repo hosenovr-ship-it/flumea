@@ -9,6 +9,19 @@ class FlumeaLocalizations {
   static FlumeaLocalizations of(BuildContext context) =>
       Localizations.of<FlumeaLocalizations>(context, FlumeaLocalizations)!;
   static const LocalizationsDelegate<FlumeaLocalizations> delegate = _FlumeaLocalizationsDelegate();
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('de'),
+    Locale('tr'),
+    Locale('pt'),
+    Locale.fromSubtags(languageCode: 'zh', countryCode: 'CN'),
+    Locale('hi'),
+    Locale('ja'),
+    Locale('ru'),
+  ];
   static const Map<String, List<String>> _translations = {
     'الرئيسية': ['Home', 'Inicio', 'Accueil', 'Startseite', 'Ana Sayfa', 'Início', '主页', 'मुखपृष्ठ', 'ホーム', 'Главная'],
     'الخطة': ['Plan', 'Plan', 'Plan', 'Plan', 'Plan', 'Plano', '计划', 'योजना', '計画', 'План'],
