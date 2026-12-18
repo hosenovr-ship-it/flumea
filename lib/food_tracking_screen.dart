@@ -390,7 +390,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                             child: ElevatedButton.icon(
                               onPressed: _saving ? null : _showMealPicker,
                               icon: const Icon(Icons.add, size: 27),
-                              label: const Text(
+                              label: Text(
                                 FlumeaLocalizations.of(context).text('add_meal_food'),
                                 style: TextStyle(
                                   fontSize: 18,
@@ -552,7 +552,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
             children: [
               const Icon(Icons.chevron_right, color: Colors.white70),
               const Spacer(),
-              const Column(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
@@ -632,7 +632,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const Text(
+                        Text(
                           FlumeaLocalizations.of(context).text('kcal'),
                           style: TextStyle(color: Colors.white70, fontSize: 12),
                         ),
@@ -646,7 +646,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    const Text(
+                    Text(
                       FlumeaLocalizations.of(context).text('calories'),
                       style: TextStyle(color: Colors.white70, fontSize: 13),
                     ),
@@ -810,7 +810,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
             child: TextButton.icon(
               onPressed: _saving ? null : () => openAddFood(meal),
               icon: const Icon(Icons.add, color: Color(0xFF18A980)),
-              label: const Text(
+              label: Text(
                 FlumeaLocalizations.of(context).text('add_food'),
                 style: TextStyle(
                   color: Color(0xFF18A980),
@@ -899,7 +899,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                   await _deleteFood(meal, item);
                 }
               },
-              itemBuilder: (context) => const [
+              itemBuilder: (context) => [
                 PopupMenuItem<String>(
                   value: 'edit',
                   child: Row(
