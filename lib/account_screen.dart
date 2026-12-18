@@ -129,7 +129,6 @@ String _accountLocalizedText(BuildContext context, String key) {
     'تحديد الوقت': ['Set time', 'Establecer hora', 'Définir l’heure', 'Zeit festlegen', 'Saat belirle', 'Definir horário', '设置时间', 'समय निर्धारित करें', '時刻を設定', 'Установить время'],
     'تعديل الوقت': ['Edit time', 'Editar hora', 'Modifier l’heure', 'Zeit bearbeiten', 'Saati düzenle', 'Editar horário', '编辑时间', 'समय संपादित करें', '時刻を編集', 'Изменить время'],
     'لم يحدد': ['Not set', 'Sin definir', 'Non défini', 'Nicht festgelegt', 'Belirlenmedi', 'Não definido', '未设置', 'सेट नहीं है', '未設定', 'Не задано'],
-    'اختر التنبيهات التي تساعدك دون إزعاج.': ['Choose helpful notifications without being disturbed.', 'Elige notificaciones útiles sin molestias.', 'Choisissez des notifications utiles sans être dérangé.', 'Wähle hilfreiche Benachrichtigungen ohne Störung.', 'Seni rahatsız etmeyen yararlı bildirimleri seç.', 'Escolha notificações úteis sem incômodo.', '选择有帮助且不会打扰你的通知。', 'बिना परेशान हुए उपयोगी सूचनाएँ चुनें।', '邪魔にならず役立つ通知を選んでください。', 'Выберите полезные уведомления без лишних помех.'],
     'العادات': ['Habits', 'Hábitos', 'Habitudes', 'Gewohnheiten', 'Alışkanlıklar', 'Hábitos', '习惯', 'आदतें', '習慣', 'Привычки'],
     'تابع عاداتك اليومية وحافظ على تقدمك.': ['Track your daily habits and keep making progress.', 'Sigue tus hábitos diarios y mantén tu progreso.', 'Suivez vos habitudes quotidiennes et continuez à progresser.', 'Verfolge deine täglichen Gewohnheiten und bleib dran.', 'Günlük alışkanlıklarını takip et ve ilerlemeyi sürdür.', 'Acompanhe seus hábitos diários e continue avançando.', '跟踪每日习惯，持续进步。', 'अपनी दैनिक आदतों पर नज़र रखें और आगे बढ़ते रहें।', '毎日の習慣を記録して、成長を続けましょう。', 'Следите за ежедневными привычками и продолжайте двигаться вперёд.'],
     'المهام': ['Tasks', 'Tareas', 'Tâches', 'Aufgaben', 'Görevler', 'Tarefas', '任务', 'कार्य', 'タスク', 'Задачи'],
@@ -898,7 +897,7 @@ class _AccountScreenState extends State<AccountScreen> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      child: const Text(
+                      child: Text(
                         _t('البقاء'),
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
@@ -1135,7 +1134,7 @@ class _AccountScreenState extends State<AccountScreen> {
                               ),
                             ),
                             const SizedBox(height: 7),
-                            const SizedBox(
+                            SizedBox(
                               width: double.infinity,
                               child: Text(
                                 _t('✨  نسخة أفضل من نفسي كل يوم'),
@@ -1156,7 +1155,7 @@ class _AccountScreenState extends State<AccountScreen> {
                                   size: MediaQuery.sizeOf(context).width < 600 ? 19 * 0.90 : 19,
                                   color: blue,
                                 ),
-                                label: const Text(
+                                label: Text(
                                   _t('تعديل الملف الشخصي'),
                                   textAlign: TextAlign.right,
                                   style: TextStyle(
@@ -2013,6 +2012,9 @@ class _FlumeaEditProfileScreenState extends State<FlumeaEditProfileScreen> {
 class FlumeaHelpCenterScreen extends StatelessWidget {
   const FlumeaHelpCenterScreen({super.key});
 
+  String _t(BuildContext context, String key) =>
+      _accountLocalizedText(context, key);
+
   static const Color navy = Color(0xFF102A4C);
   static const Color blue = Color(0xFF1976D2);
 
@@ -2080,7 +2082,7 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                           SizedBox(
                             width: double.infinity,
                             child: Text(
-                              _t('مركز المساعدة'),
+                              _t(context, 'مركز المساعدة'),
                               textAlign: TextAlign.right,
                               style: TextStyle(
                                 color: primary,
@@ -2094,7 +2096,7 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                           SizedBox(
                             width: double.infinity,
                             child: Text(
-                              _t('إجابات سريعة لأهم الأسئلة حول FLUMEA.'),
+                              _t(context, 'إجابات سريعة لأهم الأسئلة حول FLUMEA.'),
                               textAlign: TextAlign.right,
                               style: TextStyle(
                                 color: secondary,
@@ -2126,9 +2128,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.person_outline_rounded,
                   color: const Color(0xFF1976D2),
-                  question: _t('كيف أعدل بيانات حسابي؟'),
+                  question: _t(context, 'كيف أعدل بيانات حسابي؟'),
                   answer:
-                      _t('من صفحة الحساب اضغط على «تعديل الملف الشخصي» لتغيير اسمك أو صورة الحساب.'),
+                      _t(context, 'من صفحة الحساب اضغط على «تعديل الملف الشخصي» لتغيير اسمك أو صورة الحساب.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2136,9 +2138,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.check_circle_outline_rounded,
                   color: const Color(0xFF20C997),
-                  question: _t('كيف أتابع المهام والعادات؟'),
+                  question: _t(context, 'كيف أتابع المهام والعادات؟'),
                   answer:
-                      _t('استخدم صفحة الخطة لإضافة مهامك وعاداتك اليومية، ثم تابع تقدمك من صفحة التقدم.'),
+                      _t(context, 'استخدم صفحة الخطة لإضافة مهامك وعاداتك اليومية، ثم تابع تقدمك من صفحة التقدم.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2146,9 +2148,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.restaurant_outlined,
                   color: const Color(0xFFE6A62C),
-                  question: _t('كيف أسجل الطعام والسعرات؟'),
+                  question: _t(context, 'كيف أسجل الطعام والسعرات؟'),
                   answer:
-                      _t('يمكنك إضافة وجباتك من قسم الطعام وتسجيل السعرات ومتابعة ما تم اختياره ضمن هدفك اليومي.'),
+                      _t(context, 'يمكنك إضافة وجباتك من قسم الطعام وتسجيل السعرات ومتابعة ما تم اختياره ضمن هدفك اليومي.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2156,9 +2158,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.notifications_none_rounded,
                   color: const Color(0xFF42A5F5),
-                  question: _t('كيف أتحكم بالإشعارات؟'),
+                  question: _t(context, 'كيف أتحكم بالإشعارات؟'),
                   answer:
-                      _t('من صفحة الحساب ثم «الإشعارات» يمكنك تشغيل أو إيقاف أنواع التنبيهات التي تريدها.'),
+                      _t(context, 'من صفحة الحساب ثم «الإشعارات» يمكنك تشغيل أو إيقاف أنواع التنبيهات التي تريدها.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2166,9 +2168,9 @@ class FlumeaHelpCenterScreen extends StatelessWidget {
                   context,
                   icon: Icons.lock_outline_rounded,
                   color: navy,
-                  question: _t('أين أجد إعدادات الخصوصية؟'),
+                  question: _t(context, 'أين أجد إعدادات الخصوصية؟'),
                   answer:
-                      _t('من صفحة الحساب افتح «الخصوصية» للوصول إلى بيانات الحساب وحذف الحساب وسياسة الخصوصية.'),
+                      _t(context, 'من صفحة الحساب افتح «الخصوصية» للوصول إلى بيانات الحساب وحذف الحساب وسياسة الخصوصية.'),
                   primary: primary,
                   secondary: secondary,
                 ),
@@ -2541,7 +2543,7 @@ class _FlumeaContactScreenState extends State<FlumeaContactScreen> {
                         child: FilledButton.icon(
                           onPressed: _sendMessage,
                           icon: const Icon(Icons.send_rounded),
-                          label: const Text(
+                          label: Text(
                             _t('إرسال الرسالة'),
                             style: TextStyle(
                               fontSize: 14.4,
