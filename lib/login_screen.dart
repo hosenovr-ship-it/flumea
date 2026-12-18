@@ -316,7 +316,7 @@ class LoginScreen extends StatelessWidget {
                       children: [
                 const SizedBox(height: 24),
 
-                const Text(
+                Text(
                   _loginText(context, 'welcome'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -328,7 +328,7 @@ class LoginScreen extends StatelessWidget {
 
                 const SizedBox(height: 10),
 
-                const Text(
+                Text(
                   _loginText(context, 'choose_method'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -800,7 +800,7 @@ class _EmailAuthScreenState extends State<EmailAuthScreen> {
 
                 const SizedBox(height: 20),
 
-                const Text(
+                Text(
                   _loginText(context, 'password_rule'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
