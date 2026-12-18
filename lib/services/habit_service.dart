@@ -1,5 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:flumea/language_controller.dart';
+import 'language_controller.dart';
 
 
 String _habitServiceMessage(String key) {
@@ -36,9 +36,7 @@ class HabitService {
     final userId = _userId;
 
     if (userId == null) {
-      throw Exception(
-        'يجب تسجيل الدخول أولاً',
-      );
+      throw Exception(_habitServiceMessage('login_required'));
     }
 
     final response = await _client
@@ -67,9 +65,7 @@ class HabitService {
     final userId = _userId;
 
     if (userId == null) {
-      throw Exception(
-        'يجب تسجيل الدخول أولاً',
-      );
+      throw Exception(_habitServiceMessage('login_required'));
     }
 
     final data =
@@ -104,9 +100,7 @@ class HabitService {
     final userId = _userId;
 
     if (userId == null) {
-      throw Exception(
-        'يجب تسجيل الدخول أولاً',
-      );
+      throw Exception(_habitServiceMessage('login_required'));
     }
 
     final data =
@@ -150,9 +144,7 @@ class HabitService {
     final userId = _userId;
 
     if (userId == null) {
-      throw Exception(
-        'يجب تسجيل الدخول أولاً',
-      );
+      throw Exception(_habitServiceMessage('login_required'));
     }
 
     await _client
@@ -175,9 +167,7 @@ class HabitService {
     final userId = _userId;
 
     if (userId == null) {
-      throw Exception(
-        'يجب تسجيل الدخول أولاً',
-      );
+      throw Exception(_habitServiceMessage('login_required'));
     }
 
     await _client
