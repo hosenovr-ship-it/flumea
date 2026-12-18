@@ -2352,6 +2352,7 @@ class PrivacyPolicyDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     final primary = theme.colorScheme.onSurface;
     final secondary = isDark
