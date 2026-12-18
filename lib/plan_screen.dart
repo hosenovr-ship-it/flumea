@@ -969,7 +969,7 @@ class _PlanScreenState extends State<PlanScreen> {
   // ============================================================
 
   Widget _buildDays() {
-    const dayNames = [
+    final dayNames = [
       FlumeaLocalizations.of(context).text('sunday'),
       FlumeaLocalizations.of(context).text('monday'),
       FlumeaLocalizations.of(context).text('tuesday'),
