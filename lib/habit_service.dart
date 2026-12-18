@@ -1,5 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../language_controller.dart';
+import 'package:flumea/language_controller.dart';
 
 
 String _habitServiceMessage(String key) {
