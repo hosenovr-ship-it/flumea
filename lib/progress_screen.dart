@@ -1667,10 +1667,6 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
   Future<void> _openTrendHistory({required bool isMonth}) async {
     final now = DateTime.now();
-    const months = [
-      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
-    ];
     final habitValues = isMonth ? _monthTrendValues : _weekTrendValues;
     final habitLabels = isMonth ? _monthTrendLabels : _weekTrendLabels;
     final taskValues = isMonth ? _monthTaskValues : _weekTaskValues;
