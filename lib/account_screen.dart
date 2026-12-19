@@ -28,6 +28,13 @@ String _accountLocalizedText(BuildContext context, String key) {
   };
   final source = aliases[key] ?? key;
   const extra = <String, List<String>>{
+    'اختيار صورة الحساب': ['Choose profile picture', 'Elegir foto de perfil', 'Choisir une photo de profil', 'Profilbild auswählen', 'Profil fotoğrafı seç', 'Escolher foto do perfil', '选择头像', 'प्रोफ़ाइल फ़ोटो चुनें', 'プロフィール写真を選択', 'Выбрать фото профиля'],
+    'أمان الحساب': ['Account security', 'Seguridad de la cuenta', 'Sécurité du compte', 'Kontosicherheit', 'Hesap güvenliği', 'Segurança da conta', '账户安全', 'खाता सुरक्षा', 'アカウントの安全', 'Безопасность аккаунта'],
+    'إدارة كلمة المرور وحماية حسابك': ['Manage your password and protect your account', 'Administra tu contraseña y protege tu cuenta', 'Gérez votre mot de passe et protégez votre compte', 'Verwalte dein Passwort und schütze dein Konto', 'Şifreni yönet ve hesabını koru', 'Gerencie sua senha e proteja sua conta', '管理密码并保护账户', 'अपना पासवर्ड प्रबंधित करें और खाते को सुरक्षित रखें', 'パスワードを管理してアカウントを保護', 'Управляйте паролем и защитите аккаунт'],
+    'تغيير كلمة المرور': ['Change password', 'Cambiar contraseña', 'Changer le mot de passe', 'Passwort ändern', 'Şifreyi değiştir', 'Alterar senha', '更改密码', 'पासवर्ड बदलें', 'パスワードを変更', 'Изменить пароль'],
+    'اختر كلمة مرور جديدة لحماية حسابك.': ['Choose a new password to protect your account.', 'Elige una nueva contraseña para proteger tu cuenta.', 'Choisissez un nouveau mot de passe pour protéger votre compte.', 'Wähle ein neues Passwort, um dein Konto zu schützen.', 'Hesabını korumak için yeni bir şifre seç.', 'Escolha uma nova senha para proteger sua conta.', '选择新密码以保护账户。', 'अपने खाते की सुरक्षा के लिए नया पासवर्ड चुनें।', 'アカウントを保護する新しいパスワードを設定してください。', 'Выберите новый пароль для защиты аккаунта.'],
+    'حفظ كلمة المرور': ['Save password', 'Guardar contraseña', 'Enregistrer le mot de passe', 'Passwort speichern', 'Şifreyi kaydet', 'Salvar senha', '保存密码', 'पासवर्ड सहेजें', 'パスワードを保存', 'Сохранить пароль'],
+    'كلمة المرور يجب أن تحتوي على 6 أحرف على الأقل.': ['Password must contain at least 6 characters.', 'La contraseña debe contener al menos 6 caracteres.', 'Le mot de passe doit contenir au moins 6 caractères.', 'Das Passwort muss mindestens 6 Zeichen enthalten.', 'Şifre en az 6 karakter içermelidir.', 'A senha deve conter pelo menos 6 caracteres.', '密码至少需要包含 6 个字符。', 'पासवर्ड में कम से कम 6 अक्षर होने चाहिए।', 'パスワードは6文字以上である必要があります。', 'Пароль должен содержать не менее 6 символов.'],
     'الاسم': ['Name','Nombre','Nom','Name','Ad','Nome','姓名','नाम','名前','Имя'],
     'اختر التنبيهات التي تساعدك دون إزعاج.': [
       'Choose the notifications that help you without disturbing you.',
@@ -302,8 +309,8 @@ class _AccountScreenState extends State<AccountScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                const Text(
-                  'اختيار صورة الحساب',
+                Text(
+                  _accountLocalizedText(context, 'اختيار صورة الحساب'),
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
