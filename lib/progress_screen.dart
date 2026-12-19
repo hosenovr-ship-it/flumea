@@ -1440,58 +1440,24 @@ class _ProgressScreenState extends State<ProgressScreen> {
   String _progressPeriodDateLabel() {
     final today = _dateOnly(DateTime.now());
     final range = _periodRange(_selectedPeriod);
-
+    final l10n = FlumeaLocalizations.of(context);
     if (_selectedPeriod == 0) {
-      return 'اليوم · ${_todayArabicDate()}';
+      return '${l10n.text('today')} · ${_localizedDate(today)}';
     }
-
     if (_selectedPeriod == 1) {
-      return 'آخر 7 أيام · ${_shortArabicDate(range.start)} - ${_shortArabicDate(range.end)}';
+      return '${l10n.text('last_7_days')} · ${_localizedDate(range.start)} - ${_localizedDate(range.end)}';
     }
-
-    const months = [
-      'يناير',
-      'فبراير',
-      'مارس',
-      'أبريل',
-      'مايو',
-      'يونيو',
-      'يوليو',
-      'أغسطس',
-      'سبتمبر',
-      'أكتوبر',
-      'نوفمبر',
-      'ديسمبر',
-    ];
-    return 'هذا الشهر · ${months[today.month - 1]} ${today.year}';
+    return '${l10n.text('this_month')} · ${_localizedMonth(today.month)} ${today.year}';
   }
 
-  String _todayArabicDate() {
-    final now = DateTime.now();
-    const weekdays = [
-      'الاثنين',
-      'الثلاثاء',
-      'الأربعاء',
-      'الخميس',
-      'الجمعة',
-      'السبت',
-      'الأحد',
-    ];
-    const months = [
-      'يناير',
-      'فبراير',
-      'مارس',
-      'أبريل',
-      'مايو',
-      'يونيو',
-      'يوليو',
-      'أغسطس',
-      'سبتمبر',
-      'أكتوبر',
-      'نوفمبر',
-      'ديسمبر',
-    ];
-    return '${weekdays[now.weekday - 1]} ${now.day} ${months[now.month - 1]}';
+  String _localizedDate(DateTime date) {
+    const weekdays = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+    return '${FlumeaLocalizations.of(context).text(weekdays[date.weekday - 1])} ${date.day} ${_localizedMonth(date.month)}';
+  }
+
+  String _localizedMonth(int month) {
+    const months = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+    return FlumeaLocalizations.of(context).text(months[month - 1]);
   }
 
   Widget _timeCard() {
@@ -1676,7 +1642,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'افتح التقارير لمراجعة إنجازات عاداتك ومهامك',
+                    FlumeaLocalizations.of(context).text('review_habits_tasks_reports'),
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -1713,9 +1679,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => _TrendHistoryScreen(
-          title: isMonth ? 'تقدم الشهر' : 'تقدم آخر 7 أيام',
-          monthTitle: '${months[now.month - 1]} ${now.year}',
-          periodLabel: isMonth ? 'الشهر كاملًا' : FlumeaLocalizations.of(context).text('last_7_days'),
+          title: isMonth ? FlumeaLocalizations.of(context).text('month_progress') : FlumeaLocalizations.of(context).text('last_7_days_progress'),
+          monthTitle: '${_localizedMonth(now.month)} ${now.year}',
+          periodLabel: isMonth ? FlumeaLocalizations.of(context).text('full_month') : FlumeaLocalizations.of(context).text('last_7_days'),
           habitValues: habitValues,
           habitLabels: habitLabels,
           taskValues: taskValues,
