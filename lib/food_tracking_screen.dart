@@ -504,34 +504,19 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
   }
 
   String _shortWeekday(DateTime date) {
-    const days = [
-      'الإثنين',
-      'الثلاثاء',
-      'الأربعاء',
-      'الخميس',
-      'الجمعة',
-      'السبت',
-      'الأحد',
+    const keys = [
+      'monday', 'tuesday', 'wednesday', 'thursday',
+      'friday', 'saturday', 'sunday',
     ];
-    return days[date.weekday - 1];
+    return FlumeaLocalizations.of(context).text(keys[date.weekday - 1]);
   }
 
   String _shortMonth(DateTime date) {
-    const months = [
-      'يناير',
-      'فبراير',
-      'مارس',
-      'أبريل',
-      'مايو',
-      'يونيو',
-      'يوليو',
-      'أغسطس',
-      'سبتمبر',
-      'أكتوبر',
-      'نوفمبر',
-      'ديسمبر',
+    const keys = [
+      'january', 'february', 'march', 'april', 'may', 'june',
+      'july', 'august', 'september', 'october', 'november', 'december',
     ];
-    return months[date.month - 1];
+    return FlumeaLocalizations.of(context).text(keys[date.month - 1]);
   }
 
   Widget _buildDailySummary() {
