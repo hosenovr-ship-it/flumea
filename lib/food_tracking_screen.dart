@@ -4,6 +4,36 @@ import 'services/flumea_notification_service.dart';
 import 'flumea_localizations.dart';
 import 'language_controller.dart';
 
+// Presentation-only translations for the food tracker. Meal identifiers
+// remain Arabic internally because they are the existing Supabase values.
+String _foodText(BuildContext context, String key) {
+  final language = Localizations.localeOf(context).languageCode;
+  const values = <String, List<String>>{
+    'example': ['مثال', 'Example', 'Ejemplo', 'Exemple', 'Beispiel', 'Örnek', 'Exemplo', '示例', 'उदाहरण', '例', 'Пример'],
+    'gram': ['جم', 'g', 'g', 'g', 'g', 'g', 'g', '克', 'ग्राम', 'g', 'г'],
+    'of': ['من', 'of', 'de', 'sur', 'von', ' / ', 'de', ' / ', 'में से', ' / ', 'из'],
+    'load_error': ['تعذر تحميل الطعام', 'Could not load food', 'No se pudo cargar la comida', 'Impossible de charger les aliments', 'Essen konnte nicht geladen werden', 'Yiyecekler yüklenemedi', 'Não foi possível carregar os alimentos', '无法加载食物', 'भोजन लोड नहीं हो सका', '食事を読み込めませんでした', 'Не удалось загрузить еду'],
+    'login_required': ['يجب تسجيل الدخول أولاً لحفظ الطعام.', 'Please sign in first to save food.', 'Inicia sesión para guardar la comida.', 'Connectez-vous pour enregistrer les aliments.', 'Bitte melde dich an, um Essen zu speichern.', 'Yiyecekleri kaydetmek için önce giriş yapın.', 'Inicie sessão para guardar alimentos.', '请先登录以保存食物。', 'भोजन सहेजने के लिए पहले साइन इन करें।', '食事を保存するには先にログインしてください。', 'Войдите, чтобы сохранить еду.'],
+    'saved': ['تم حفظ الطعام بنجاح ❤️‍🔥', 'Food saved successfully ❤️‍🔥', 'Comida guardada correctamente ❤️‍🔥', 'Aliments enregistrés ❤️‍🔥', 'Essen erfolgreich gespeichert ❤️‍🔥', 'Yiyecek başarıyla kaydedildi ❤️‍🔥', 'Alimento salvo com sucesso ❤️‍🔥', '食物已成功保存 ❤️‍🔥', 'भोजन सफलतापूर्वक सहेजा गया ❤️‍🔥', '食事を保存しました ❤️‍🔥', 'Еда успешно сохранена ❤️‍🔥'],
+    'save_error': ['تعذر حفظ الطعام', 'Could not save food', 'No se pudo guardar la comida', 'Impossible d’enregistrer les aliments', 'Essen konnte nicht gespeichert werden', 'Yiyecek kaydedilemedi', 'Não foi possível salvar o alimento', '无法保存食物', 'भोजन सहेजा नहीं जा सका', '食事を保存できませんでした', 'Не удалось сохранить еду'],
+    'deleted': ['تم حذف الوجبة 🗑️', 'Meal deleted 🗑️', 'Comida eliminada 🗑️', 'Repas supprimé 🗑️', 'Mahlzeit gelöscht 🗑️', 'Öğün silindi 🗑️', 'Refeição excluída 🗑️', '餐食已删除 🗑️', 'भोजन हटाया गया 🗑️', '食事を削除しました 🗑️', 'Приём пищи удалён 🗑️'],
+    'delete_error': ['تعذر حذف الوجبة', 'Could not delete meal', 'No se pudo eliminar la comida', 'Impossible de supprimer le repas', 'Mahlzeit konnte nicht gelöscht werden', 'Öğün silinemedi', 'Não foi possível excluir a refeição', '无法删除餐食', 'भोजन हटाया नहीं जा सका', '食事を削除できませんでした', 'Не удалось удалить приём пищи'],
+    'updated': ['تم تعديل الوجبة بنجاح ❤️‍🔥', 'Meal updated successfully ❤️‍🔥', 'Comida actualizada correctamente ❤️‍🔥', 'Repas modifié avec succès ❤️‍🔥', 'Mahlzeit erfolgreich aktualisiert ❤️‍🔥', 'Öğün başarıyla güncellendi ❤️‍🔥', 'Refeição atualizada com sucesso ❤️‍🔥', '餐食更新成功 ❤️‍🔥', 'भोजन सफलतापूर्वक अपडेट किया गया ❤️‍🔥', '食事を更新しました ❤️‍🔥', 'Приём пищи успешно обновлён ❤️‍🔥'],
+    'update_error': ['تعذر تعديل الوجبة', 'Could not update meal', 'No se pudo actualizar la comida', 'Impossible de modifier le repas', 'Mahlzeit konnte nicht aktualisiert werden', 'Öğün güncellenemedi', 'Não foi possível atualizar a refeição', '无法更新餐食', 'भोजन अपडेट नहीं हो सका', '食事を更新できませんでした', 'Не удалось обновить приём пищи'],
+    'state_error': ['تعذر حفظ حالة الطعام', 'Could not save food status', 'No se pudo guardar el estado de la comida', 'Impossible d’enregistrer l’état des aliments', 'Essensstatus konnte nicht gespeichert werden', 'Yiyecek durumu kaydedilemedi', 'Não foi possível salvar o estado do alimento', '无法保存食物状态', 'भोजन की स्थिति सहेजी नहीं जा सकी', '食事の状態を保存できませんでした', 'Не удалось сохранить состояние еды'],
+    'بيض': ['بيض', 'Eggs', 'Huevos', 'Œufs', 'Eier', 'Yumurta', 'Ovos', '鸡蛋', 'अंडे', '卵', 'Яйца'],
+    'دجاج مشوي': ['دجاج مشوي', 'Grilled chicken', 'Pollo a la parrilla', 'Poulet grillé', 'Gegrilltes Hähnchen', 'Izgara tavuk', 'Frango grelhado', '烤鸡肉', 'ग्रिल्ड चिकन', 'グリルチキン', 'Курица-гриль'],
+    'تفاحة': ['تفاحة', 'Apple', 'Manzana', 'Pomme', 'Apfel', 'Elma', 'Maçã', '苹果', 'सेब', 'りんご', 'Яблоко'],
+    'سمك': ['سمك', 'Fish', 'Pescado', 'Poisson', 'Fisch', 'Balık', 'Peixe', '鱼', 'मछली', '魚', 'Рыба'],
+    'طعام': ['طعام', 'Food', 'Comida', 'Aliment', 'Essen', 'Yiyecek', 'Alimento', '食物', 'भोजन', '食べ物', 'Еда'],
+  };
+  final row = values[key];
+  if (row == null) return key;
+  const codes = ['ar', 'en', 'es', 'fr', 'de', 'tr', 'pt', 'zh', 'hi', 'ja', 'ru'];
+  final index = codes.indexOf(language);
+  return row[index < 0 ? 0 : index];
+}
+
 class FoodTrackingScreen extends StatefulWidget {
   const FoodTrackingScreen({super.key});
 
@@ -120,7 +150,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       setState(() => _loading = false);
       FlumeaNotificationService.showTopMessage(
         context,
-        'تعذر تحميل الطعام: $error',
+        '${_foodText(context, 'load_error')}: $error',
         success: false,
       );
     }
@@ -162,34 +192,39 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       _selectedFoods.fold<double>(0, (sum, item) => sum + item.fat);
 
   String get formattedDate {
-    const months = [
-      'يناير',
-      'فبراير',
-      'مارس',
-      'أبريل',
-      'مايو',
-      'يونيو',
-      'يوليو',
-      'أغسطس',
-      'سبتمبر',
-      'أكتوبر',
-      'نوفمبر',
-      'ديسمبر',
-    ];
-    return '${selectedDate.day} ${months[selectedDate.month - 1]}';
+    final language = Localizations.localeOf(context).languageCode;
+    const months = {
+      'en': ['January','February','March','April','May','June','July','August','September','October','November','December'],
+      'es': ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+      'fr': ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+      'de': ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+      'tr': ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
+      'pt': ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],
+      'zh': ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'],
+      'hi': ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],
+      'ja': ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+      'ru': ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+    };
+    const ar = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    return '${selectedDate.day} ${((months[language] ?? ar)[selectedDate.month - 1])}';
   }
 
   String get weekdayName {
-    const days = [
-      'الاثنين',
-      'الثلاثاء',
-      'الأربعاء',
-      'الخميس',
-      'الجمعة',
-      'السبت',
-      'الأحد',
-    ];
-    return days[selectedDate.weekday - 1];
+    final language = Localizations.localeOf(context).languageCode;
+    const days = {
+      'en': ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+      'es': ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'],
+      'fr': ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'],
+      'de': ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],
+      'tr': ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],
+      'pt': ['segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado','domingo'],
+      'zh': ['星期一','星期二','星期三','星期四','星期五','星期六','星期日'],
+      'hi': ['सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार','रविवार'],
+      'ja': ['月曜日','火曜日','水曜日','木曜日','金曜日','土曜日','日曜日'],
+      'ru': ['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'],
+    };
+    const ar = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];
+    return (days[language] ?? ar)[selectedDate.weekday - 1];
   }
 
   void selectDate(DateTime date) {
@@ -215,7 +250,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       if (!mounted) return;
       FlumeaNotificationService.showTopMessage(
         context,
-        'يجب تسجيل الدخول أولاً لحفظ الطعام.',
+        _foodText(context, 'login_required'),
         success: false,
       );
       return;
@@ -252,14 +287,14 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
 
       FlumeaNotificationService.showTopMessage(
         context,
-        'تم حفظ الطعام بنجاح ❤️‍🔥',
+        _foodText(context, 'saved'),
       );
     } catch (error) {
       if (!mounted) return;
       setState(() => _saving = false);
       FlumeaNotificationService.showTopMessage(
         context,
-        'تعذر حفظ الطعام: $error',
+        '${_foodText(context, 'save_error')}: $error',
         success: false,
       );
     }
@@ -277,13 +312,13 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       setState(() => meal.items.removeWhere((food) => food.id == item.id));
       FlumeaNotificationService.showTopMessage(
         context,
-        'تم حذف الوجبة 🗑️',
+        _foodText(context, 'deleted'),
       );
     } catch (error) {
       if (!mounted) return;
       FlumeaNotificationService.showTopMessage(
         context,
-        'تعذر حذف الوجبة: $error',
+        '${_foodText(context, 'delete_error')}: $error',
         success: false,
       );
     }
@@ -327,13 +362,13 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
 
       FlumeaNotificationService.showTopMessage(
         context,
-        'تم تعديل الوجبة بنجاح ❤️‍🔥',
+        _foodText(context, 'updated'),
       );
     } catch (error) {
       if (!mounted) return;
       FlumeaNotificationService.showTopMessage(
         context,
-        'تعذر تعديل الوجبة: $error',
+        '${_foodText(context, 'update_error')}: $error',
         success: false,
       );
     }
@@ -504,19 +539,39 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
   }
 
   String _shortWeekday(DateTime date) {
-    const keys = [
-      'monday', 'tuesday', 'wednesday', 'thursday',
-      'friday', 'saturday', 'sunday',
-    ];
-    return FlumeaLocalizations.of(context).text(keys[date.weekday - 1]);
+    final language = Localizations.localeOf(context).languageCode;
+    const days = {
+      'en': ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      'es': ['lun','mar','mié','jue','vie','sáb','dom'],
+      'fr': ['lun','mar','mer','jeu','ven','sam','dim'],
+      'de': ['Mo','Di','Mi','Do','Fr','Sa','So'],
+      'tr': ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],
+      'pt': ['seg','ter','qua','qui','sex','sáb','dom'],
+      'zh': ['周一','周二','周三','周四','周五','周六','周日'],
+      'hi': ['सोम','मंगल','बुध','गुरु','शुक्र','शनि','रवि'],
+      'ja': ['月','火','水','木','金','土','日'],
+      'ru': ['пн','вт','ср','чт','пт','сб','вс'],
+    };
+    const ar = ['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];
+    return (days[language] ?? ar)[date.weekday - 1];
   }
 
   String _shortMonth(DateTime date) {
-    const keys = [
-      'january', 'february', 'march', 'april', 'may', 'june',
-      'july', 'august', 'september', 'october', 'november', 'december',
-    ];
-    return FlumeaLocalizations.of(context).text(keys[date.month - 1]);
+    final language = Localizations.localeOf(context).languageCode;
+    const months = {
+      'en': ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      'es': ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
+      'fr': ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
+      'de': ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],
+      'tr': ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
+      'pt': ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],
+      'zh': ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+      'hi': ['जन','फ़र','मार्च','अप्रै','मई','जून','जुल','अग','सित','अक्टू','नव','दिस'],
+      'ja': ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+      'ru': ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],
+    };
+    const ar = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    return (months[language] ?? ar)[date.month - 1];
   }
 
   Widget _buildDailySummary() {
@@ -565,21 +620,21 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
               Expanded(
                 child: _macroItem(
                   FlumeaLocalizations.of(context).text('protein'),
-                  '${_formatNumber(totalProtein)} جم',
+                  '${_formatNumber(totalProtein)} ${_foodText(context, 'gram')}',
                   const Color(0xFF65D8B0),
                 ),
               ),
               Expanded(
                 child: _macroItem(
                   FlumeaLocalizations.of(context).text('carbs'),
-                  '${_formatNumber(totalCarbs)} جم',
+                  '${_formatNumber(totalCarbs)} ${_foodText(context, 'gram')}',
                   const Color(0xFF55B7F5),
                 ),
               ),
               Expanded(
                 child: _macroItem(
                   FlumeaLocalizations.of(context).text('fat'),
-                  '${_formatNumber(totalFat)} جم',
+                  '${_formatNumber(totalFat)} ${_foodText(context, 'gram')}',
                   const Color(0xFFA779F7),
                 ),
               ),
@@ -637,7 +692,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '$completedCalories من $totalFoodCalories',
+                      '$completedCalories ${_foodText(context, 'of')} $totalFoodCalories',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 17,
@@ -747,7 +802,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  meal.title,
+                  FlumeaLocalizations.of(context).text(meal.title),
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurface,
@@ -760,7 +815,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
               SizedBox(
                 width: 78,
                 child: Text(
-                  '$calories سعرة',
+                  '$calories ${FlumeaLocalizations.of(context).text('kcal')}',
                   textAlign: TextAlign.left,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -778,7 +833,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  'مثال: ${_exampleFoodFor(meal.title)}',
+                  '${_foodText(context, 'example')}: ${_foodText(context, _exampleFoodFor(meal.title))}',
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -838,7 +893,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                 Align(
                   alignment: Alignment.centerRight,
                   child: Text(
-                    '${item.amount} • ${item.calories} سعرة',
+                    '${item.amount} • ${item.calories} ${FlumeaLocalizations.of(context).text('kcal')}',
                     textAlign: TextAlign.right,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -929,7 +984,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       setState(() => item.selected = !nextValue);
       FlumeaNotificationService.showTopMessage(
         context,
-        'تعذر حفظ حالة الطعام: $error',
+        '${_foodText(context, 'state_error')}: $error',
         success: false,
       );
     }
@@ -969,7 +1024,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                       contentPadding: EdgeInsets.zero,
                       leading: Icon(meal.icon, color: meal.iconColor),
                       title: Text(
-                        meal.title,
+                        FlumeaLocalizations.of(context).text(meal.title),
                         textAlign: TextAlign.right,
                       ),
                       trailing: const Icon(Icons.chevron_left),
@@ -1110,21 +1165,21 @@ class _AddCustomFoodScreenState extends State<AddCustomFoodScreen> {
                 _field(
                   controller: nameController,
                   label: FlumeaLocalizations.of(context).text('food_name'),
-                  hint: 'مثال: ${_exampleFoodForMeal(widget.mealTitle)}',
+                  hint: '${_foodText(context, 'example')}: ${_foodText(context, _exampleFoodForMeal(widget.mealTitle))}',
                   icon: Icons.restaurant_outlined,
                 ),
                 const SizedBox(height: 14),
                 _field(
                   controller: amountController,
                   label: FlumeaLocalizations.of(context).text('serving_size'),
-                  hint: 'مثال: 150 جرام',
+                  hint: '${_foodText(context, 'example')}: 150 ${_foodText(context, 'gram')}',
                   icon: Icons.scale_outlined,
                 ),
                 const SizedBox(height: 14),
                 _field(
                   controller: caloriesController,
                   label: FlumeaLocalizations.of(context).text('calories'),
-                  hint: 'مثال: 350',
+                  hint: '${_foodText(context, 'example')}: 350',
                   icon: Icons.local_fire_department_outlined,
                   keyboardType: TextInputType.number,
                 ),
@@ -1144,7 +1199,7 @@ class _AddCustomFoodScreenState extends State<AddCustomFoodScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          widget.mealTitle,
+                          FlumeaLocalizations.of(context).text(widget.mealTitle),
                           textAlign: TextAlign.right,
                           style: TextStyle(
                             color: Theme.of(context).colorScheme.onSecondaryContainer,
