@@ -1131,7 +1131,7 @@ class _PlanScreenState extends State<PlanScreen> {
                       height: 7,
                     ),
                     Text(
-                      'خطوات صغيرة تصنع فرقاً كبيراً',
+                      FlumeaLocalizations.of(context).text('خطوات صغيرة تصنع فرقاً كبيراً'),
                       textAlign:
                           TextAlign.right,
                       style: TextStyle(
@@ -1417,7 +1417,7 @@ class _PlanScreenState extends State<PlanScreen> {
                     SizedBox(width: 5),
                     Text(
                       _isSavingTask
-                          ? 'جاري الحفظ...'
+                          ? FlumeaLocalizations.of(context).text('جاري الحفظ...')
                           : FlumeaLocalizations.of(context).text('add_new_task'),
                       style: TextStyle(
                         color: blue,
@@ -2149,7 +2149,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                       ),
                                       SizedBox(height: 7),
                                       Text(
-                                        'ابدأ بخطوة صغيرة نحو هدفك الكبير',
+                                        FlumeaLocalizations.of(context).text('ابدأ بخطوة صغيرة نحو هدفك الكبير'),
                                         textAlign: TextAlign.right,
                                         style: TextStyle(
                                           color: _subtle,
@@ -2332,7 +2332,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                                   horizontal: 4,
                                                 ),
                                                 title: Text(
-                                                  category,
+                                                  FlumeaLocalizations.of(context).text(category),
                                                   textAlign: TextAlign.right,
                                                   style: TextStyle(
                                                     color: navy,
@@ -2363,7 +2363,7 @@ class _PlanScreenState extends State<PlanScreen> {
 
                               setDialogState(() {
                                 selectedCategory = selected;
-                                categoryController.text = selected;
+                                categoryController.text = FlumeaLocalizations.of(context).text(selected);
                               });
                             },
                             child: AbsorbPointer(
@@ -2762,7 +2762,7 @@ class _PlanScreenState extends State<PlanScreen> {
               size: MediaQuery.sizeOf(context).width < 600 ? 20 * 0.90 : 20,
             ),
             label: Text(
-              _weeklyGoals.length >= 3 ? 'الحد الأقصى 3 أهداف' : FlumeaLocalizations.of(context).text('add_goal'),
+              _weeklyGoals.length >= 3 ? FlumeaLocalizations.of(context).text('الحد الأقصى 3 أهداف') : FlumeaLocalizations.of(context).text('add_goal'),
               style: const TextStyle(
                 fontSize: 12.6,
                 fontWeight: FontWeight.w800,
@@ -3035,7 +3035,7 @@ class _PlanScreenState extends State<PlanScreen> {
               borderRadius: BorderRadius.circular(26),
             ),
             title: Text(
-              'إضافة هدف أسبوعي',
+              FlumeaLocalizations.of(context).text('إضافة هدف أسبوعي'),
               textAlign: TextAlign.right,
               style: TextStyle(
                 color: navy,
@@ -3048,8 +3048,8 @@ class _PlanScreenState extends State<PlanScreen> {
               contextMenuBuilder: _arabicContextMenuBuilder,
               style: TextStyle(color: navy),
               decoration: InputDecoration(
-                labelText: 'اسم الهدف',
-                hintText: 'اسم الهدف',
+                labelText: FlumeaLocalizations.of(context).text('اسم الهدف'),
+                hintText: FlumeaLocalizations.of(context).text('اسم الهدف'),
                 hintStyle: TextStyle(color: _subtle),
                 labelStyle: TextStyle(color: navy),
                 filled: true,
@@ -3222,7 +3222,7 @@ class _PlanScreenState extends State<PlanScreen> {
               size: MediaQuery.sizeOf(context).width < 600 ? 20 * 0.90 : 20,
             ),
             label: Text(
-              _isSavingHabit ? 'جاري الحفظ...' : FlumeaLocalizations.of(context).text('add_habit'),
+              _isSavingHabit ? FlumeaLocalizations.of(context).text('جاري الحفظ...') : FlumeaLocalizations.of(context).text('add_habit'),
               style: TextStyle(
                 fontSize: 12.6,
                 fontWeight: FontWeight.w800,
