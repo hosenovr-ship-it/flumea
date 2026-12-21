@@ -2573,7 +2573,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                     size: MediaQuery.sizeOf(context).width < 600 ? 23 * 0.90 : 23,
                                   ),
                                   label: Text(
-                                    'إضافة المهمة',
+                                    FlumeaLocalizations.of(context).text('add_new_task'),
                                     style: TextStyle(
                                       fontSize: 14.4,
                                       fontWeight: FontWeight.w800,
