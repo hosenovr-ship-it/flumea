@@ -1436,6 +1436,46 @@ class _PlanScreenState extends State<PlanScreen> {
     );
   }
 
+  String _localizedTaskCategory(String value) {
+    const knownCategories = <String, String>{
+      'study': 'دراسة',
+      'health': 'صحة',
+      'sports': 'رياضة',
+      'productivity': 'إنتاجية',
+      'personal development': 'تطوير الذات',
+      'personal': 'شخصي',
+      'review': 'مراجعة',
+      'general': 'عام',
+    };
+    final source = knownCategories[value.trim().toLowerCase()] ?? value.trim();
+    return FlumeaLocalizations.of(context).text(source);
+  }
+
+  // Format saved task times using the app language, not the device language.
+  String _localizedTaskTime(String value) {
+    final raw = value.trim();
+    if (raw.isEmpty || raw == 'بدون وقت') {
+      return FlumeaLocalizations.of(context).text('بدون وقت');
+    }
+
+    final match = RegExp(r"^(\d{1,2}):(\d{2})(?:\s*(ص|م|AM|PM))?$", caseSensitive: false).firstMatch(raw);
+    if (match == null) return raw;
+
+    var hour = int.tryParse(match.group(1)!) ?? 0;
+    final minute = match.group(2)!;
+    final period = (match.group(3) ?? '').toUpperCase();
+    if (period == 'م' || period == 'PM') {
+      if (hour < 12) hour += 12;
+    } else if (period == 'ص' || period == 'AM') {
+      if (hour == 12) hour = 0;
+    }
+
+    final isArabic = FlumeaLocalizations.of(context).locale.languageCode == 'ar';
+    final displayHour = hour % 12 == 0 ? 12 : hour % 12;
+    final suffix = hour < 12 ? (isArabic ? 'ص' : 'AM') : (isArabic ? 'م' : 'PM');
+    return '$displayHour:$minute $suffix';
+  }
+
   // ============================================================
   // بطاقة المهمة
   // ============================================================
@@ -1455,22 +1495,12 @@ class _PlanScreenState extends State<PlanScreen> {
       fallback: FlumeaLocalizations.of(context).text('مهمة جديدة'),
     );
 
-    final String subtitle =
-        _safeString(
-      task['description'],
-      fallback: FlumeaLocalizations.of(context).text('مهمة جديدة'),
+    final String time = _localizedTaskTime(
+      _safeString(task['time'], fallback: 'بدون وقت'),
     );
 
-    final String time =
-        _safeString(
-      task['time'],
-      fallback: 'بدون وقت',
-    );
-
-    final String tag =
-        _safeString(
-      task['tag'],
-      fallback: 'عام',
+    final String tag = _localizedTaskCategory(
+      _safeString(task['tag'], fallback: 'عام'),
     );
 
     final String emoji =
@@ -1629,24 +1659,6 @@ class _PlanScreenState extends State<PlanScreen> {
                   ),
                   ),
 
-                  SizedBox(
-                    height: 4,
-                  ),
-
-                  Text(
-                    subtitle,
-                    textAlign:
-                        TextAlign.right,
-                    maxLines: 1,
-                    overflow:
-                        TextOverflow.ellipsis,
-                    style:
-                        TextStyle(
-                      fontSize: 10.8,
-                      color:
-                          Color(0xFF7B8798),
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -1780,8 +1792,8 @@ class _PlanScreenState extends State<PlanScreen> {
     final task = tasks[index];
     final title = _safeString(task['title'], fallback: FlumeaLocalizations.of(context).text('مهمة جديدة'));
     final description = _safeString(task['description']).trim();
-    final time = _safeString(task['time'], fallback: 'بدون وقت');
-    final tag = _safeString(task['tag'], fallback: 'عام');
+    final time = _localizedTaskTime(_safeString(task['time'], fallback: 'بدون وقت'));
+    final tag = _localizedTaskCategory(_safeString(task['tag'], fallback: 'عام'));
     final emoji = _safeString(task['emoji'], fallback: '📝');
 
     showDialog<void>(
@@ -2078,7 +2090,7 @@ class _PlanScreenState extends State<PlanScreen> {
       text: _safeString(initialTask?['title']),
     );
     final timeController = TextEditingController(
-      text: _safeString(initialTask?['time']),
+      text: initialTask == null ? '' : _localizedTaskTime(_safeString(initialTask['time'])),
     );
     final categoryController = TextEditingController(
       text: _safeString(initialTask?['tag']),
@@ -2248,9 +2260,10 @@ class _PlanScreenState extends State<PlanScreen> {
                               final minute = picked.minute
                                   .toString()
                                   .padLeft(2, '0');
+                              final isArabic = FlumeaLocalizations.of(context).locale.languageCode == 'ar';
                               final period = picked.period == DayPeriod.am
-                                  ? 'ص'
-                                  : 'م';
+                                  ? (isArabic ? 'ص' : 'AM')
+                                  : (isArabic ? 'م' : 'PM');
 
                               setDialogState(() {
                                 timeController.text = '$hour:$minute $period';
