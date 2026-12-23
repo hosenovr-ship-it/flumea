@@ -83,7 +83,7 @@ String _accountLocalizedText(BuildContext context, String key) {
     'تعذر رفع الصورة': ['Could not upload image', 'No se pudo subir la imagen', 'Impossible de téléverser l’image', 'Bild konnte nicht hochgeladen werden', 'Görsel yüklenemedi', 'Não foi possível enviar a imagem', '无法上传图片', 'छवि अपलोड नहीं हो सकी', '画像をアップロードできませんでした', 'Не удалось загрузить изображение'],
     'تعذر حفظ صورة الحساب': ['Could not save profile picture', 'No se pudo guardar la foto de perfil', 'Impossible d’enregistrer la photo de profil', 'Profilbild konnte nicht gespeichert werden', 'Profil fotoğrafı kaydedilemedi', 'Não foi possível salvar a foto do perfil', '无法保存头像', 'प्रोफ़ाइल फ़ोटो सहेजी नहीं जा सकी', 'プロフィール画像を保存できませんでした', 'Не удалось сохранить фото профиля'],
     'حاول مرة أخرى.': ['Please try again.', 'Inténtalo de nuevo.', 'Veuillez réessayer.', 'Bitte versuche es erneut.', 'Lütfen tekrar dene.', 'Tente novamente.', '请重试。', 'कृपया पुनः प्रयास करें।', 'もう一度お試しください。', 'Попробуйте ещё раз.'],
-    'هل أنت متأكد أنك تريد تسجيل الخروج؟\\nيمكنك تسجيل الدخول مرة أخرى في أي وقت.': [
+    'هل أنت متأكد أنك تريد تسجيل الخروج؟\nيمكنك تسجيل الدخول مرة أخرى في أي وقت.': [
       'Are you sure you want to log out?\\nYou can log in again at any time.',
       '¿Seguro que quieres cerrar sesión?\\nPuedes volver a iniciar sesión cuando quieras.',
       'Voulez-vous vraiment vous déconnecter ?\\nVous pourrez vous reconnecter à tout moment.',
