@@ -341,7 +341,6 @@ class FlumeaLocalizations {
     'view_all': 'عرض الكل',
     'login_required_progress': 'يجب تسجيل الدخول لعرض تقدمك.',
     'new_achievement': 'إنجاز جديد! 🏆',
-    'completed': 'مكتملة',
     'in_progress': 'قيد التنفيذ',
     'not_completed': 'لم تنجز',
     'days_short': 'أيام',
