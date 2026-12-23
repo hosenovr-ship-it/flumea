@@ -95,7 +95,7 @@ String _accountLocalizedText(BuildContext context, String key) {
       'ログアウトしてもよろしいですか？\\nいつでも再ログインできます。',
       'Вы действительно хотите выйти?\\nВы сможете войти снова в любое время.',
     ],
-    'البقاء': ['Stay', 'Permanecer', 'Rester', 'Bleiben', 'Kal', 'Permanecer', '留下', 'रहें', ' დარჩる', 'Остаться'],
+    'البقاء': ['Stay', 'Permanecer', 'Rester', 'Bleiben', 'Kal', 'Permanecer', '留下', 'रहें', '留まる', 'Остаться'],
     'تعذر تسجيل الخروج': ['Could not log out', 'No se pudo cerrar sesión', 'Impossible de se déconnecter', 'Abmeldung nicht möglich', 'Çıkış yapılamadı', 'Não foi possível sair', '无法退出登录', 'लॉग आउट नहीं हो सका', 'ログアウトできませんでした', 'Не удалось выйти'],
     'إدارة حسابك وتخصيص تجربتك': ['Manage your account and personalize your experience', 'Administra tu cuenta y personaliza tu experiencia', 'Gérez votre compte et personnalisez votre expérience', 'Verwalte dein Konto und passe dein Erlebnis an', 'Hesabını yönet ve deneyimini kişiselleştir', 'Gerencie sua conta e personalize sua experiência', '管理账户并个性化你的体验', 'अपना खाता प्रबंधित करें और अनुभव को अनुकूलित करें', 'アカウントを管理して体験をカスタマイズ', 'Управляйте аккаунтом и настройте свой интерфейс'],
     '✨  نسخة أفضل من نفسي كل يوم': ['✨ A better version of myself every day', '✨ Una mejor versión de mí cada día', '✨ Une meilleure version de moi chaque jour', '✨ Jeden Tag eine bessere Version von mir', '✨ Her gün kendimin daha iyi bir versiyonu', '✨ Uma versão melhor de mim a cada dia', '✨ 每天成为更好的自己', '✨ हर दिन खुद का बेहतर रूप', '✨ 毎日、より良い自分へ', '✨ С каждым днём я становлюсь лучше'],
@@ -174,7 +174,7 @@ String _accountLocalizedText(BuildContext context, String key) {
   final values = extra[source];
   if (values != null) {
     final index = FlumeaLanguageController.languages.indexWhere((item) => item.code == locale.languageCode);
-    if (index >= 0 && index < values.length) return values[index];
+    if (index > 0 && index <= values.length) return values[index - 1];
   }
   return FlumeaLocalizations.of(context).text(source);
 }
