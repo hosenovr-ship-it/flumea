@@ -118,6 +118,7 @@ class FlumeaLocalizations {
     'دراسة': ['Study', 'Estudio', 'Études', 'Studium', 'Eğitim', 'Estudo', '学习', 'अध्ययन', '勉強', 'Учёба'],
     'صحة': ['Health', 'Salud', 'Santé', 'Gesundheit', 'Sağlık', 'Saúde', '健康', 'स्वास्थ्य', '健康', 'Здоровье'],
     'رياضة': ['Sports', 'Deportes', 'Sport', 'Sport', 'Spor', 'Esportes', '运动', 'खेल', 'スポーツ', 'Спорт'],
+    'بدون وقت': ['No time', 'Sin hora', 'Sans heure', 'Keine Zeit', 'Saat yok', 'Sem horário', '无时间', 'कोई समय नहीं', '時間なし', 'Без времени'],
     'إنتاجية': ['Productivity', 'Productividad', 'Productivité', 'Produktivität', 'Verimlilik', 'Produtividade', '效率', 'उत्पादकता', '生産性', 'Продуктивность'],
     'تطوير الذات': ['Personal development', 'Desarrollo personal', 'Développement personnel', 'Persönliche Entwicklung', 'Kişisel gelişim', 'Desenvolvimento pessoal', '个人成长', 'व्यक्तिगत विकास', '自己啓発', 'Саморазвитие'],
     'شخصي': ['Personal', 'Personal', 'Personnel', 'Persönlich', 'Kişisel', 'Pessoal', '个人', 'व्यक्तिगत', '個人', 'Личное'],
