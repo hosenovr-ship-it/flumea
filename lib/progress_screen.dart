@@ -55,7 +55,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         setState(() {
           _data = _ProgressData.empty();
           _loading = false;
-          _error = 'يجب تسجيل الدخول لعرض تقدمك.';
+          _error = FlumeaLocalizations.of(context).text('login_required_progress');
         });
         return;
       }
@@ -244,7 +244,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
     if (prefs.getString(key) == fingerprint) return;
 
     final shown = await FlumeaNotificationService.instance.show(
-      title: 'إنجاز جديد! 🏆',
+      title: FlumeaLocalizations.of(context).text('new_achievement'),
       body: achievement.title,
       type: FlumeaNotificationType.achievement,
       requestPermission: false,
@@ -499,7 +499,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
       );
       return _TrendData(
         values: [value],
-        labels: ['اليوم'],
+        labels: [FlumeaLocalizations.of(context).text('today')],
       );
     }
 
@@ -720,7 +720,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
       result.add(_AchievementData(
         Icons.check_circle_rounded,
         green,
-        'أكملت ${completedTodayIds.length} من ${habits.length} عادات اليوم',
+        FlumeaLocalizations.of(context).text('achievement_habits_today').replaceAll('{done}', '${completedTodayIds.length}').replaceAll('{total}', '${habits.length}'),
         FlumeaLocalizations.of(context).text('keep_your_momentum'),
       ));
     }
@@ -729,7 +729,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
       result.add(_AchievementData(
         Icons.local_fire_department_rounded,
         green,
-        'سلسلة عادات: $currentStreak ${currentStreak == 1 ? 'يوم' : 'أيام'}',
+        FlumeaLocalizations.of(context).text('achievement_streak').replaceAll('{count}', '$currentStreak'),
         FlumeaLocalizations.of(context).text('build_stronger_habit'),
       ));
     }
@@ -746,14 +746,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
       result.add(_AchievementData(
         Icons.school_rounded,
         blue,
-        'أنجزت $studyTasks ${studyTasks == 1 ? 'مهمة' : 'مهام'} مرتبطة بالتعلم',
+        FlumeaLocalizations.of(context).text('achievement_learning_tasks').replaceAll('{count}', '$studyTasks'),
         FlumeaLocalizations.of(context).text('each_session_brings_you_closer'),
       ));
     } else if (completedTasks.isNotEmpty) {
       result.add(_AchievementData(
         Icons.task_alt_rounded,
         blue,
-        'أنجزت ${completedTasks.length} ${completedTasks.length == 1 ? 'مهمة' : 'مهام'}',
+        FlumeaLocalizations.of(context).text('achievement_tasks').replaceAll('{count}', '${completedTasks.length}'),
         FlumeaLocalizations.of(context).text('task_progress_appears_here'),
       ));
     }
@@ -762,7 +762,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
       result.add(_AchievementData(
         Icons.flag_rounded,
         Colors.orange,
-        'أكملت $completedGoals ${completedGoals == 1 ? 'هدفًا' : 'أهدافًا'}',
+        FlumeaLocalizations.of(context).text('achievement_goals').replaceAll('{count}', '$completedGoals'),
         FlumeaLocalizations.of(context).text('real_achievement'),
       ));
     }
@@ -771,7 +771,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
       result.add(_AchievementData(
         Icons.track_changes_rounded,
         blue,
-        'سجلت ${completedLogs.length} إكمالات للعادات',
+        FlumeaLocalizations.of(context).text('achievement_habit_logs').replaceAll('{count}', '${completedLogs.length}'),
         FlumeaLocalizations.of(context).text('each_log_shows_progress'),
       ));
     }
@@ -831,7 +831,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   String _periodLabel(int period) {
     switch (period) {
       case 0:
-        return 'اليوم';
+        return FlumeaLocalizations.of(context).text('today');
       case 1:
         return FlumeaLocalizations.of(context).text('last_7_days');
       default:
@@ -1496,7 +1496,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            '$completed من $total ${total == 1 ? 'مهمة' : 'مهام'} مكتملة في ${_periodLabel(_selectedPeriod)}',
+            '${FlumeaLocalizations.of(context).text('completed')} $completed / $total · ${_periodLabel(_selectedPeriod)}',
             style: TextStyle(color: _secondaryText, fontSize: 10.8),
           ),
           const SizedBox(height: 16),
@@ -1544,9 +1544,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _Legend(color: green, title: 'مكتملة', value: '$completed'),
-                      _Legend(color: blue, title: 'قيد التنفيذ', value: '$inProgress'),
-                      _Legend(color: Colors.red, title: 'لم تنجز', value: '$unfinished'),
+                      _Legend(color: green, title: FlumeaLocalizations.of(context).text('completed'), value: '$completed'),
+                      _Legend(color: blue, title: FlumeaLocalizations.of(context).text('in_progress'), value: '$inProgress'),
+                      _Legend(color: Colors.red, title: FlumeaLocalizations.of(context).text('not_completed'), value: '$unfinished'),
                     ],
                   ),
                 ),
@@ -1761,7 +1761,7 @@ class _TrendHistoryScreen extends StatelessWidget {
                 Icon(icon, color: barColor, size: isPhone ? 18 : 21),
                 SizedBox(width: isPhone ? 6 : 8),
                 Expanded(child: Text(heading, style: TextStyle(color: primary, fontSize: isPhone ? 13 : 15, fontWeight: FontWeight.w800))),
-                Text('${values.length} يوم', style: TextStyle(color: secondary, fontSize: isPhone ? 9 : 10.5)),
+                Text('${values.length} ${FlumeaLocalizations.of(context).text('days_short')}', style: TextStyle(color: secondary, fontSize: isPhone ? 9 : 10.5)),
               ],
             ),
             SizedBox(height: isPhone ? 8 : 14),
@@ -1796,7 +1796,7 @@ class _TrendHistoryScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(isMonth ? 'نظرة كاملة على إنجازاتك خلال $monthTitle' : 'ملخص يومي مرتب من الأقدم إلى الأحدث ضمن آخر 7 أيام',
+                Text(isMonth ? FlumeaLocalizations.of(context).text('month_trend_description').replaceAll('{month}', monthTitle) : FlumeaLocalizations.of(context).text('week_trend_description'),
                     style: TextStyle(color: secondary, fontSize: isPhone ? 11.5 : 13, height: 1.35)),
                 SizedBox(height: isPhone ? 9 : 14),
                 Container(
@@ -1821,7 +1821,7 @@ class _TrendHistoryScreen extends StatelessWidget {
                           children: [
                             Text(isMonth ? monthTitle : periodLabel, style: TextStyle(color: primary, fontSize: isPhone ? 14 : 16, fontWeight: FontWeight.w800)),
                             const SizedBox(height: 3),
-                            Text('$daysShown يومًا معروضًا', style: TextStyle(color: secondary, fontSize: isPhone ? 10 : 12)),
+                            Text('$daysShown ${FlumeaLocalizations.of(context).text('days_displayed')}', style: TextStyle(color: secondary, fontSize: isPhone ? 10 : 12)),
                           ],
                         ),
                       ),
@@ -1837,7 +1837,7 @@ class _TrendHistoryScreen extends StatelessWidget {
                 ),
                 SizedBox(height: isPhone ? 9 : 14),
                 chartCard(
-                  heading: 'إكمال العادات',
+                  heading: FlumeaLocalizations.of(context).text('habits_completion_heading'),
                   icon: Icons.check_circle_outline_rounded,
                   values: habitValues,
                   labels: habitLabels,
@@ -1846,12 +1846,12 @@ class _TrendHistoryScreen extends StatelessWidget {
                 ),
                 SizedBox(height: isPhone ? 9 : 14),
                 chartCard(
-                  heading: 'إنجاز المهام',
+                  heading: FlumeaLocalizations.of(context).text('tasks_completion_heading'),
                   icon: Icons.task_alt_rounded,
                   values: taskValues,
                   labels: taskLabels,
                   barColor: isDark ? const Color(0xFF34D399) : const Color(0xFF18A875),
-                  legend: 'نسبة إكمال المهام يوميًا',
+                  legend: FlumeaLocalizations.of(context).text('daily_task_completion_rate'),
                 ),
                 SizedBox(height: isPhone ? 8 : 12),
                 Container(
@@ -1864,7 +1864,7 @@ class _TrendHistoryScreen extends StatelessWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'يعرض المخططان نسبة إكمال العادات والمهام يوميًا. تُحتسب المهام حسب تاريخ الاستحقاق، أو تاريخ الإنشاء إذا لم يوجد موعد استحقاق.',
+                          FlumeaLocalizations.of(context).text('trend_explanation'),
                           style: TextStyle(color: secondary, fontSize: isPhone ? 10 : 11.5, height: 1.45),
                         ),
                       ),
