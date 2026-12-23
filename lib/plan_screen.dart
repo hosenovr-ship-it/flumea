@@ -23,41 +23,6 @@ class _PlanScreenState extends State<PlanScreen> {
 
   bool get _isDark => Theme.of(context).brightness == Brightness.dark;
 
-  String _localizedTaskTime(String value) {
-    final raw = value.trim();
-    if (raw.isEmpty || raw == 'بدون وقت') {
-      return FlumeaLocalizations.of(context).text('بدون وقت');
-    }
-
-    final match = RegExp(r'^(\d{1,2}):(\d{2})\s*(ص|م|AM|PM)$', caseSensitive: false).firstMatch(raw);
-    if (match != null) {
-      var hour = int.tryParse(match.group(1)!) ?? 0;
-      final minute = int.tryParse(match.group(2)!) ?? 0;
-      final period = match.group(3)!.toUpperCase();
-      if (period == 'م' || period == 'PM') {
-        if (hour < 12) hour += 12;
-      } else if (hour == 12) {
-        hour = 0;
-      }
-      return MaterialLocalizations.of(context).formatTimeOfDay(
-        TimeOfDay(hour: hour % 24, minute: minute),
-        alwaysUse24HourFormat: false,
-      );
-    }
-
-    final twentyFourHour = RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(raw);
-    if (twentyFourHour != null) {
-      final hour = int.tryParse(twentyFourHour.group(1)!) ?? 0;
-      final minute = int.tryParse(twentyFourHour.group(2)!) ?? 0;
-      return MaterialLocalizations.of(context).formatTimeOfDay(
-        TimeOfDay(hour: hour % 24, minute: minute),
-        alwaysUse24HourFormat: false,
-      );
-    }
-    return raw;
-  }
-
-
   Color get navy => _isDark ? const Color(0xFFF2F5F8) : const Color(0xFF102A4C);
   Color get background => _isDark ? const Color(0xFF0B141D) : const Color(0xFFF7FBFF);
   Color get _surface => _isDark ? const Color(0xFF111217) : Colors.white;
@@ -1487,21 +1452,25 @@ class _PlanScreenState extends State<PlanScreen> {
     final String title =
         _safeString(
       task['title'],
-      fallback: 'مهمة جديدة',
+      fallback: FlumeaLocalizations.of(context).text('مهمة جديدة'),
     );
 
     final String subtitle =
         _safeString(
       task['description'],
-      fallback: 'مهمة جديدة',
+      fallback: FlumeaLocalizations.of(context).text('مهمة جديدة'),
     );
 
-    final String time = _localizedTaskTime(
-      _safeString(task['time'], fallback: 'بدون وقت'),
+    final String time =
+        _safeString(
+      task['time'],
+      fallback: 'بدون وقت',
     );
 
-    final String tag = FlumeaLocalizations.of(context).text(
-      _safeString(task['tag'], fallback: 'عام'),
+    final String tag =
+        _safeString(
+      task['tag'],
+      fallback: 'عام',
     );
 
     final String emoji =
@@ -1809,10 +1778,10 @@ class _PlanScreenState extends State<PlanScreen> {
   void _showTaskDetails(int index) {
     if (index < 0 || index >= tasks.length) return;
     final task = tasks[index];
-    final title = _safeString(task['title'], fallback: 'مهمة جديدة');
+    final title = _safeString(task['title'], fallback: FlumeaLocalizations.of(context).text('مهمة جديدة'));
     final description = _safeString(task['description']).trim();
-    final time = _localizedTaskTime(_safeString(task['time'], fallback: 'بدون وقت'));
-    final tag = FlumeaLocalizations.of(context).text(_safeString(task['tag'], fallback: 'عام'));
+    final time = _safeString(task['time'], fallback: 'بدون وقت');
+    final tag = _safeString(task['tag'], fallback: 'عام');
     final emoji = _safeString(task['emoji'], fallback: '📝');
 
     showDialog<void>(
@@ -2273,11 +2242,18 @@ class _PlanScreenState extends State<PlanScreen> {
                                 return;
                               }
 
-                              final localizedTime = MaterialLocalizations.of(dialogContext)
-                                  .formatTimeOfDay(picked, alwaysUse24HourFormat: false);
+                              final hour = picked.hourOfPeriod == 0
+                                  ? 12
+                                  : picked.hourOfPeriod;
+                              final minute = picked.minute
+                                  .toString()
+                                  .padLeft(2, '0');
+                              final period = picked.period == DayPeriod.am
+                                  ? 'ص'
+                                  : 'م';
 
                               setDialogState(() {
-                                timeController.text = localizedTime;
+                                timeController.text = '$hour:$minute $period';
                               });
                             },
                             child: AbsorbPointer(
@@ -2597,7 +2573,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                     size: MediaQuery.sizeOf(context).width < 600 ? 23 * 0.90 : 23,
                                   ),
                                   label: Text(
-                                    'إضافة المهمة',
+                                    FlumeaLocalizations.of(context).text('add_new_task'),
                                     style: TextStyle(
                                       fontSize: 14.4,
                                       fontWeight: FontWeight.w800,
