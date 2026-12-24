@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'language_controller.dart';
 import 'flumea_localizations.dart';
+import 'services/flumea_notification_service.dart';
 
 class LanguageScreen extends StatelessWidget {
   const LanguageScreen({super.key});
@@ -38,6 +41,9 @@ class LanguageScreen extends StatelessWidget {
                 onTap: () async {
                   await FlumeaLanguageController.setLanguage(language.code);
                   if (context.mounted) Navigator.pop(context);
+                  unawaited(
+                    FlumeaNotificationService.instance.refreshLocalizedReminders(),
+                  );
                 },
               ),
             );
