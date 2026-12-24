@@ -191,6 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
         )),
     ]).catchError((Object error) {
       debugPrint('FLUMEA reminder sync error: $error');
+      return <void>[];
     });
   }
 
