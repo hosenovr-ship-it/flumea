@@ -48,6 +48,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    // Fetch Home data only when this page is opened. No periodic/background
+    // refresh is registered; pull-to-refresh remains a user action.
     _loadHomeData();
   }
 
@@ -131,12 +133,6 @@ class _HomeScreenState extends State<HomeScreen> {
             .order('time')
             .limit(50);
         tasks = List<Map<String, dynamic>>.from(response);
-        if (mounted) {
-          setState(() {
-            _tasks = List<Map<String, dynamic>>.from(tasks);
-            _loading = false;
-          });
-        }
       } catch (e) {
         debugPrint('FLUMEA tasks load error: $e');
       }
@@ -157,15 +153,6 @@ class _HomeScreenState extends State<HomeScreen> {
           if (id != null && id.isNotEmpty) {
             completedMap[id] = prefs.getBool('flumea_habit_done_${user.id}_${id}_$dateKey') ?? false;
           }
-        }
-        if (mounted) {
-          setState(() {
-            _habits = List<Map<String, dynamic>>.from(habits);
-            _habitCompleted
-              ..clear()
-              ..addAll(completedMap);
-            _loading = false;
-          });
         }
       } catch (e) {
         debugPrint('FLUMEA habits load error: $e');
@@ -189,16 +176,6 @@ class _HomeScreenState extends State<HomeScreen> {
           if (mealCalories.containsKey(meal)) {
             mealCalories[meal] = (mealCalories[meal] ?? 0) + calories;
           }
-        }
-        if (mounted) {
-          setState(() {
-            _foodTotalCalories = foodTotalCalories;
-            _foodSelectedCalories = foodSelectedCalories;
-            _mealCalories
-              ..clear()
-              ..addAll(mealCalories);
-            _loading = false;
-          });
         }
       } catch (e) {
         debugPrint('FLUMEA food logs load error: $e');
@@ -232,16 +209,18 @@ class _HomeScreenState extends State<HomeScreen> {
           allHabitsCompleted: habits.isNotEmpty &&
               habits.every((habit) => completedMap[habit['id']?.toString()] == true),
         );
-        for (final task in tasks) {
-          if (task['completed'] != true) {
-            await FlumeaNotificationService.instance.scheduleTaskReminder(
+        // Schedule independent task reminders concurrently. This maintenance
+        // runs after the data is already visible and must never serialize work.
+        await Future.wait(
+          tasks.where((task) => task['completed'] != true).map((task) {
+            return FlumeaNotificationService.instance.scheduleTaskReminder(
               taskId: task['id']?.toString() ?? '',
               title: task['title']?.toString() ?? '',
               time: task['time']?.toString() ?? '',
               dueDate: task['due_date']?.toString() ?? _today(),
             );
-          }
-        }
+          }),
+        );
       } catch (e) {
         debugPrint('FLUMEA reminder sync error: $e');
       }
