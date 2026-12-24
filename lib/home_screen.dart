@@ -60,7 +60,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadHomeData() async {
     final user = _supabase.auth.currentUser;
-
     if (user == null) {
       if (mounted) setState(() => _loading = false);
       return;
@@ -69,73 +68,8 @@ class _HomeScreenState extends State<HomeScreen> {
     List<Map<String, dynamic>> tasks = [];
     List<Map<String, dynamic>> habits = [];
     final completedMap = <String, bool>{};
-
-    // Load the same profile data used by AccountScreen so the Home
-    // screen always shows the saved account name and profile image.
     String profileName = '';
     String? profileAvatarUrl;
-    try {
-      final profile = await _supabase
-          .from('profiles')
-          .select('full_name,avatar_url')
-          .eq('id', user.id)
-          .maybeSingle();
-
-      profileName = profile?['full_name']?.toString().trim() ?? '';
-      profileAvatarUrl = profile?['avatar_url']?.toString();
-    } catch (e) {
-      debugPrint('FLUMEA profile load error: $e');
-    }
-
-    // Load tasks independently so an error in another table
-    // cannot make the whole Home screen look empty.
-    try {
-      final response = await _supabase
-          .from('tasks')
-          .select(
-            'id,title,description,completed,priority,due_date,user_id,time,tag,emoji,color',
-          )
-          .eq('user_id', user.id)
-          // الصفحة الرئيسية تعرض مهام اليوم فقط.
-          .eq('due_date', _today())
-          .order('time')
-          .limit(50);
-
-      tasks = List<Map<String, dynamic>>.from(response);
-    } catch (e) {
-      debugPrint('FLUMEA tasks load error: $e');
-    }
-
-    // Load habits independently.
-    try {
-      final response = await _supabase
-          .from('habits')
-          .select('id,name,description,created_at,user_id,completed')
-          .eq('user_id', user.id)
-          .order('created_at', ascending: true);
-
-      habits = List<Map<String, dynamic>>.from(response);
-
-      // Match PlanScreen's per-day habit state exactly.
-      // Key format mirrors PlanScreen._habitDailyKey.
-      final prefs = await SharedPreferences.getInstance();
-      final today = DateTime.now();
-      final dateKey =
-          '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
-      for (final habit in habits) {
-        final id = habit['id']?.toString();
-        if (id != null && id.isNotEmpty) {
-          final key = 'flumea_habit_done_${user.id}_${id}_$dateKey';
-          completedMap[id] = prefs.getBool(key) ?? false;
-        }
-      }
-    } catch (e) {
-      debugPrint('FLUMEA habits load error: $e');
-    }
-
-    // The Plan screen uses habits.completed as the single source of truth.
-    // Do not override it with habit_logs, because Plan updates habits.completed directly.
-
     int foodTotalCalories = 0;
     int foodSelectedCalories = 0;
     final mealCalories = <String, int>{
@@ -145,32 +79,85 @@ class _HomeScreenState extends State<HomeScreen> {
       'وجبة خفيفة': 0,
     };
 
-    // Read the same food_logs used by the food-tracking screen so the
-    // Home screen never uses hard-coded calorie values.
-    try {
-      final response = await _supabase
-          .from('food_logs')
-          .select('meal_type,calories,selected')
-          .eq('user_id', user.id)
-          .eq('logged_date', _today());
-
-      for (final row in response) {
-        final calories = (row['calories'] is num)
-            ? (row['calories'] as num).toInt()
-            : int.tryParse(row['calories']?.toString() ?? '') ?? 0;
-        final meal = row['meal_type']?.toString() ?? '';
-        foodTotalCalories += calories;
-        if (row['selected'] == true) foodSelectedCalories += calories;
-        if (mealCalories.containsKey(meal)) {
-          mealCalories[meal] = (mealCalories[meal] ?? 0) + calories;
+    // Fetch independent Supabase tables at the same time. Each request keeps
+    // its own error handling so one unavailable table does not block others.
+    await Future.wait<void>([
+      (() async {
+        try {
+          final profile = await _supabase
+              .from('profiles')
+              .select('full_name,avatar_url')
+              .eq('id', user.id)
+              .maybeSingle();
+          profileName = profile?['full_name']?.toString().trim() ?? '';
+          profileAvatarUrl = profile?['avatar_url']?.toString();
+        } catch (e) {
+          debugPrint('FLUMEA profile load error: $e');
         }
-      }
-    } catch (e) {
-      debugPrint('FLUMEA food logs load error: $e');
-    }
+      })(),
+      (() async {
+        try {
+          final response = await _supabase
+              .from('tasks')
+              .select('id,title,description,completed,priority,due_date,user_id,time,tag,emoji,color')
+              .eq('user_id', user.id)
+              .eq('due_date', _today())
+              .order('time')
+              .limit(50);
+          tasks = List<Map<String, dynamic>>.from(response);
+        } catch (e) {
+          debugPrint('FLUMEA tasks load error: $e');
+        }
+      })(),
+      (() async {
+        try {
+          final response = await _supabase
+              .from('habits')
+              .select('id,name,description,created_at,user_id,completed')
+              .eq('user_id', user.id)
+              .order('created_at', ascending: true);
+          habits = List<Map<String, dynamic>>.from(response);
+          final prefs = await SharedPreferences.getInstance();
+          final today = DateTime.now();
+          final dateKey =
+              '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
+          for (final habit in habits) {
+            final id = habit['id']?.toString();
+            if (id != null && id.isNotEmpty) {
+              completedMap[id] = prefs.getBool(
+                    'flumea_habit_done_${user.id}_${id}_$dateKey',
+                  ) ?? false;
+            }
+          }
+        } catch (e) {
+          debugPrint('FLUMEA habits load error: $e');
+        }
+      })(),
+      (() async {
+        try {
+          final response = await _supabase
+              .from('food_logs')
+              .select('meal_type,calories,selected')
+              .eq('user_id', user.id)
+              .eq('logged_date', _today());
+          for (final row in response) {
+            final calories = (row['calories'] is num)
+                ? (row['calories'] as num).toInt()
+                : int.tryParse(row['calories']?.toString() ?? '') ?? 0;
+            final meal = row['meal_type']?.toString() ?? '';
+            foodTotalCalories += calories;
+            if (row['selected'] == true) foodSelectedCalories += calories;
+            if (mealCalories.containsKey(meal)) {
+              mealCalories[meal] = (mealCalories[meal] ?? 0) + calories;
+            }
+          }
+        } catch (e) {
+          debugPrint('FLUMEA food logs load error: $e');
+        }
+      })(),
+    ]);
 
     if (!mounted) return;
-
     setState(() {
       _profileName = profileName;
       _profileAvatarUrl = profileAvatarUrl;
@@ -186,21 +173,25 @@ class _HomeScreenState extends State<HomeScreen> {
         ..addAll(mealCalories);
       _loading = false;
     });
-    await FlumeaNotificationService.instance.syncHabitReminders(
-      hasHabits: habits.isNotEmpty,
-      allHabitsCompleted: habits.isNotEmpty &&
-          habits.every((habit) => completedMap[habit['id']?.toString()] == true),
-    );
-    for (final task in tasks) {
-      if (task['completed'] != true) {
-        await FlumeaNotificationService.instance.scheduleTaskReminder(
+
+    // Schedule reminders after rendering the loaded screen; do not make the
+    // user wait for Android notification permissions or alarm scheduling.
+    Future.wait<void>([
+      FlumeaNotificationService.instance.syncHabitReminders(
+        hasHabits: habits.isNotEmpty,
+        allHabitsCompleted: habits.isNotEmpty &&
+            habits.every((habit) => completedMap[habit['id']?.toString()] == true),
+      ),
+      ...tasks.where((task) => task['completed'] != true).map((task) =>
+        FlumeaNotificationService.instance.scheduleTaskReminder(
           taskId: task['id']?.toString() ?? '',
           title: task['title']?.toString() ?? '',
           time: task['time']?.toString() ?? '',
           dueDate: task['due_date']?.toString() ?? _today(),
-        );
-      }
-    }
+        )),
+    ]).catchError((Object error) {
+      debugPrint('FLUMEA reminder sync error: $error');
+    });
   }
 
   Future<void> _toggleTask(Map<String, dynamic> task) async {
