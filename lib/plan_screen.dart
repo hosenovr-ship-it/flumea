@@ -64,7 +64,6 @@ class _PlanScreenState extends State<PlanScreen> {
     selectedDay = DateTime.now().weekday % 7;
     _loadTasks();
     _loadHabits();
-    _loadActiveDays();
     _loadWeeklyGoals();
   }
 
@@ -72,67 +71,71 @@ class _PlanScreenState extends State<PlanScreen> {
     try {
       final userId = _supabase.auth.currentUser?.id;
       if (userId == null) {
-        if (mounted) {
-          setState(() => _activeDays = 0);
-        }
+        if (mounted) setState(() => _activeDays = 0);
         return;
       }
 
       final now = DateTime.now();
       final today = DateTime(now.year, now.month, now.day);
       final sunday = today.subtract(Duration(days: today.weekday % 7));
-      final saturday = sunday.add(const Duration(days: 6));
+      final nextSunday = sunday.add(const Duration(days: 7));
+      final sundayKey = _dateKey(sunday);
+      final saturdayKey = _dateKey(nextSunday.subtract(const Duration(days: 1)));
 
-      // يوم النشاط الحقيقي = أي يوم خلال هذا الأسبوع حدث فيه إنجاز فعلي.
+      // Fetch the two small weekly datasets concurrently. Restrict habit logs
+      // to this week instead of downloading the user's complete history.
+      final results = await Future.wait<dynamic>([
+        _supabase
+            .from('tasks')
+            .select('due_date')
+            .eq('user_id', userId)
+            .eq('completed', true)
+            .gte('due_date', sundayKey)
+            .lte('due_date', saturdayKey),
+        (() async {
+          try {
+            return await _supabase
+                .from('habit_logs')
+                .select('*')
+                .eq('user_id', userId)
+                .gte('created_at', sunday.toIso8601String())
+                .lt('created_at', nextSunday.toIso8601String());
+          } catch (error) {
+            debugPrint('FLUMEA optional habit log query skipped: $error');
+            return <Map<String, dynamic>>[];
+          }
+        })(),
+      ]);
+
       final activeDates = <String>{};
-
-      final taskResponse = await _supabase
-          .from('tasks')
-          .select('due_date, completed')
-          .eq('user_id', userId)
-          .eq('completed', true)
-          .gte('due_date', _dateKey(sunday))
-          .lte('due_date', _dateKey(saturday));
-
-      for (final row in taskResponse) {
+      for (final row in results[0] as List) {
         final date = _safeString(row['due_date']);
         if (date.isNotEmpty) {
           activeDates.add(date.length >= 10 ? date.substring(0, 10) : date);
         }
       }
 
-      // سجلات العادات تعطي التاريخ الحقيقي للإنجازات السابقة، إن كان الجدول موجوداً.
-      try {
-        final habitLogs = await _supabase
-            .from('habit_logs')
-            .select('*')
-            .eq('user_id', userId);
+      for (final row in results[1] as List) {
+        final completed = row['completed'] == null
+            ? true
+            : _safeBool(row['completed']);
+        if (!completed) continue;
 
-        for (final row in habitLogs) {
-          final completed = row['completed'] == null
-              ? true
-              : _safeBool(row['completed']);
-          if (!completed) continue;
-
-          final rawDate = row['date'] ??
-              row['log_date'] ??
-              row['completed_at'] ??
-              row['created_at'] ??
-              row['updated_at'];
-          final dateText = _safeString(rawDate);
-          if (dateText.length >= 10) {
-            final date = dateText.substring(0, 10);
-            if (date.compareTo(_dateKey(sunday)) >= 0 &&
-                date.compareTo(_dateKey(saturday)) <= 0) {
-              activeDates.add(date);
-            }
+        final rawDate = row['date'] ??
+            row['log_date'] ??
+            row['completed_at'] ??
+            row['created_at'] ??
+            row['updated_at'];
+        final dateText = _safeString(rawDate);
+        if (dateText.length >= 10) {
+          final date = dateText.substring(0, 10);
+          if (date.compareTo(sundayKey) >= 0 &&
+              date.compareTo(saturdayKey) <= 0) {
+            activeDates.add(date);
           }
         }
-      } catch (_) {
-        // جدول habit_logs اختياري؛ لا نوقف حساب الأيام النشطة بسببه.
       }
 
-      // إذا كانت عادة اليوم مكتملة الآن، فهذا نشاط حقيقي لليوم الحالي.
       if (habits.any((habit) => _safeBool(habit['completed']))) {
         activeDates.add(_dateKey(today));
       }
@@ -141,8 +144,9 @@ class _PlanScreenState extends State<PlanScreen> {
       setState(() {
         _activeDays = activeDates.length.clamp(0, 7);
       });
-    } catch (_) {
-      // لا نوقف الصفحة إذا تعذر حساب الأيام النشطة.
+    } catch (error) {
+      // Keep the screen usable if optional activity history is unavailable.
+      debugPrint('FLUMEA active days load error: $error');
     }
   }
 
@@ -319,7 +323,7 @@ class _PlanScreenState extends State<PlanScreen> {
     });
 
     try {
-      final allTasks = await _taskService.getTasks();
+      final allTasks = await _taskService.getTasks(dueDate: _selectedDate);
 
       if (!mounted) {
         return;
@@ -1551,9 +1555,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 crossAxisAlignment:
                     CrossAxisAlignment.end,
                 children: [
-                  Transform.translate(
-                    offset: const Offset(0, 6),
-                    child: Row(
+                  Row(
                     mainAxisAlignment:
                         MainAxisAlignment.end,
                     children: [
@@ -1637,7 +1639,6 @@ class _PlanScreenState extends State<PlanScreen> {
                         ),
                       ),
                     ],
-                  ),
                   ),
 
                 ],
