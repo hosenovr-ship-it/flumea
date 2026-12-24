@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -12,17 +14,26 @@ import 'services/flumea_notification_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await FlumeaNotificationService.instance.initialize();
-
-  await Supabase.initialize(
-    url: 'https://mmmypwmdzkjmsdhmjdfd.supabase.co',
-    publishableKey: 'sb_publishable_RlA_bgKUcEqSRli1CzJTHA_-6g3mOxs',
-  );
-
-  await FlumeaThemeController.load();
-  await FlumeaLanguageController.load();
+  // Run independent startup tasks together instead of waiting for each
+  // service one after another. Supabase must be ready before AuthGate builds.
+  await Future.wait<void>([
+    (() async {
+      await Supabase.initialize(
+        url: 'https://mmmypwmdzkjmsdhmjdfd.supabase.co',
+        publishableKey: 'sb_publishable_RlA_bgKUcEqSRli1CzJTHA_-6g3mOxs',
+      );
+    })(),
+    FlumeaThemeController.load(),
+    FlumeaLanguageController.load(),
+    FlumeaNotificationService.instance.initialize(),
+  ]);
 
   runApp(const FlumeaApp());
+
+  // Restore scheduled reminders after the first frame can be displayed.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(FlumeaNotificationService.instance.refreshLocalizedReminders());
+  });
 }
 
 class _AuthGate extends StatelessWidget {
