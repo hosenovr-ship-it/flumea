@@ -64,6 +64,8 @@ class _PlanScreenState extends State<PlanScreen> {
     selectedDay = DateTime.now().weekday % 7;
     _loadTasks();
     _loadHabits();
+    // _loadHabits updates the daily habit state and then loads active days.
+    // Avoid a duplicate active-days request during the initial page load.
     _loadWeeklyGoals();
   }
 
@@ -71,71 +73,71 @@ class _PlanScreenState extends State<PlanScreen> {
     try {
       final userId = _supabase.auth.currentUser?.id;
       if (userId == null) {
-        if (mounted) setState(() => _activeDays = 0);
+        if (mounted) {
+          setState(() => _activeDays = 0);
+        }
         return;
       }
 
       final now = DateTime.now();
       final today = DateTime(now.year, now.month, now.day);
       final sunday = today.subtract(Duration(days: today.weekday % 7));
-      final nextSunday = sunday.add(const Duration(days: 7));
-      final sundayKey = _dateKey(sunday);
-      final saturdayKey = _dateKey(nextSunday.subtract(const Duration(days: 1)));
+      final saturday = sunday.add(const Duration(days: 6));
 
-      // Fetch the two small weekly datasets concurrently. Restrict habit logs
-      // to this week instead of downloading the user's complete history.
-      final results = await Future.wait<dynamic>([
+      // يوم النشاط الحقيقي = أي يوم خلال هذا الأسبوع حدث فيه إنجاز فعلي.
+      final activeDates = <String>{};
+
+      final results = await Future.wait<List<Map<String, dynamic>>>([
         _supabase
             .from('tasks')
-            .select('due_date')
+            .select('due_date, completed')
             .eq('user_id', userId)
             .eq('completed', true)
-            .gte('due_date', sundayKey)
-            .lte('due_date', saturdayKey),
-        (() async {
-          try {
-            return await _supabase
-                .from('habit_logs')
-                .select('*')
-                .eq('user_id', userId)
-                .gte('created_at', sunday.toIso8601String())
-                .lt('created_at', nextSunday.toIso8601String());
-          } catch (error) {
-            debugPrint('FLUMEA optional habit log query skipped: $error');
-            return <Map<String, dynamic>>[];
-          }
-        })(),
+            .gte('due_date', _dateKey(sunday))
+            .lte('due_date', _dateKey(saturday))
+            .then((rows) => List<Map<String, dynamic>>.from(rows)),
+        _supabase
+            .from('habit_logs')
+            .select('*')
+            .eq('user_id', userId)
+            .then((rows) => List<Map<String, dynamic>>.from(rows))
+            .catchError((_) => <Map<String, dynamic>>[]),
       ]);
+      final taskResponse = results[0];
+      final habitLogs = results[1];
 
-      final activeDates = <String>{};
-      for (final row in results[0] as List) {
+      for (final row in taskResponse) {
         final date = _safeString(row['due_date']);
         if (date.isNotEmpty) {
           activeDates.add(date.length >= 10 ? date.substring(0, 10) : date);
         }
       }
 
-      for (final row in results[1] as List) {
-        final completed = row['completed'] == null
-            ? true
-            : _safeBool(row['completed']);
-        if (!completed) continue;
+      // سجلات العادات تُحمّل بالتوازي مع المهام حتى لا تؤخر إظهار الصفحة.
+      if (habitLogs.isNotEmpty) {
+        for (final row in habitLogs) {
+          final completed = row['completed'] == null
+              ? true
+              : _safeBool(row['completed']);
+          if (!completed) continue;
 
-        final rawDate = row['date'] ??
-            row['log_date'] ??
-            row['completed_at'] ??
-            row['created_at'] ??
-            row['updated_at'];
-        final dateText = _safeString(rawDate);
-        if (dateText.length >= 10) {
-          final date = dateText.substring(0, 10);
-          if (date.compareTo(sundayKey) >= 0 &&
-              date.compareTo(saturdayKey) <= 0) {
-            activeDates.add(date);
+          final rawDate = row['date'] ??
+              row['log_date'] ??
+              row['completed_at'] ??
+              row['created_at'] ??
+              row['updated_at'];
+          final dateText = _safeString(rawDate);
+          if (dateText.length >= 10) {
+            final date = dateText.substring(0, 10);
+            if (date.compareTo(_dateKey(sunday)) >= 0 &&
+                date.compareTo(_dateKey(saturday)) <= 0) {
+              activeDates.add(date);
+            }
           }
         }
       }
 
+      // إذا كانت عادة اليوم مكتملة الآن، فهذا نشاط حقيقي لليوم الحالي.
       if (habits.any((habit) => _safeBool(habit['completed']))) {
         activeDates.add(_dateKey(today));
       }
@@ -144,9 +146,8 @@ class _PlanScreenState extends State<PlanScreen> {
       setState(() {
         _activeDays = activeDates.length.clamp(0, 7);
       });
-    } catch (error) {
-      // Keep the screen usable if optional activity history is unavailable.
-      debugPrint('FLUMEA active days load error: $error');
+    } catch (_) {
+      // لا نوقف الصفحة إذا تعذر حساب الأيام النشطة.
     }
   }
 
@@ -323,7 +324,7 @@ class _PlanScreenState extends State<PlanScreen> {
     });
 
     try {
-      final allTasks = await _taskService.getTasks(dueDate: _selectedDate);
+      final allTasks = await _taskService.getTasks();
 
       if (!mounted) {
         return;
@@ -1552,18 +1553,21 @@ class _PlanScreenState extends State<PlanScreen> {
                 _toggleTask(index);
               },
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.end,
+                crossAxisAlignment: FlumeaLanguageController.isRtl
+                    ? CrossAxisAlignment.end
+                    : CrossAxisAlignment.start,
                 children: [
                   Row(
-                    mainAxisAlignment:
-                        MainAxisAlignment.end,
+                    mainAxisAlignment: FlumeaLanguageController.isRtl
+                        ? MainAxisAlignment.end
+                        : MainAxisAlignment.start,
                     children: [
                       Expanded(
                         child: Text(
                           title,
-                          textAlign:
-                              TextAlign.right,
+                          textAlign: FlumeaLanguageController.isRtl
+                              ? TextAlign.right
+                              : TextAlign.left,
                           maxLines: 1,
                           overflow:
                               TextOverflow.ellipsis,
@@ -1640,7 +1644,6 @@ class _PlanScreenState extends State<PlanScreen> {
                       ),
                     ],
                   ),
-
                 ],
               ),
             ),
