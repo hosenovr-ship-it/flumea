@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -388,52 +389,58 @@ class _PlanScreenState extends State<PlanScreen> {
         return;
       }
 
-      // المهام القديمة التي لا تملك تاريخاً تُربط باليوم الحالي المعروض
-      // مرة واحدة حتى لا تختفي من التطبيق بعد إضافة نظام الأيام.
-      for (final task in allTasks) {
-        final id = _safeString(task['id']);
-        final dueDate = _safeString(task['due_date']);
-
-        if (id.isNotEmpty && dueDate.isEmpty) {
-          try {
-            await _saveTaskDate(id, _selectedDate);
-            task['due_date'] = _dateKey(_selectedDate);
-          } catch (_) {
-            // لا نوقف تحميل بقية المهام إذا تعذر تحديث مهمة قديمة.
-          }
-        }
-      }
-
-      // أعد جدولة كل المهام المستقبلية غير المكتملة عند فتح صفحة الخطة،
-      // حتى تبقى تذكيرات المهام محفوظة حتى لو أُنشئت من جلسة سابقة.
-      for (final task in allTasks) {
-        final taskId = _safeString(task['id']);
-        if (taskId.isEmpty) continue;
-        if (!_safeBool(task['completed'])) {
-          await FlumeaNotificationService.instance.scheduleTaskReminder(
-            taskId: taskId,
-            title: _safeString(task['title']),
-            time: _safeString(task['time']),
-            dueDate: _safeString(task['due_date']),
-          );
-        } else {
-          await FlumeaNotificationService.instance.cancelTaskReminder(taskId);
-        }
-      }
-
+      // Assign legacy tasks a local date immediately, then repair Supabase
+      // and synchronize reminders in the background after the UI is rendered.
       final selectedDateKey = _dateKey(_selectedDate);
+      final tasksNeedingDate = <Map<String, dynamic>>[];
+      for (final task in allTasks) {
+        if (_safeString(task['due_date']).isEmpty) {
+          task['due_date'] = selectedDateKey;
+          tasksNeedingDate.add(task);
+        }
+      }
+
       final selectedTasks = allTasks.where((task) {
         return _safeString(task['due_date']) == selectedDateKey;
       }).toList();
 
-      if (!mounted) {
-        return;
-      }
-
+      if (!mounted) return;
       setState(() {
         tasks = selectedTasks;
         _isLoadingTasks = false;
       });
+
+      // Non-critical maintenance must not hold the loading indicator open.
+      unawaited(Future.wait<void>([
+        ...tasksNeedingDate.map((task) async {
+          final taskId = _safeString(task['id']);
+          final userId = _supabase.auth.currentUser?.id;
+          if (taskId.isEmpty || userId == null) return;
+          await _supabase
+              .from('tasks')
+              .update({'due_date': selectedDateKey})
+              .eq('id', taskId)
+              .eq('user_id', userId);
+        }),
+        ...allTasks.map((task) async {
+          final taskId = _safeString(task['id']);
+          if (taskId.isEmpty) return;
+          if (!_safeBool(task['completed'])) {
+            await FlumeaNotificationService.instance.scheduleTaskReminder(
+              taskId: taskId,
+              title: _safeString(task['title']),
+              time: _safeString(task['time']),
+              dueDate: _safeString(task['due_date']),
+            );
+          } else {
+            await FlumeaNotificationService.instance.cancelTaskReminder(taskId);
+          }
+        }),
+      ]).catchError((Object error) {
+        debugPrint('FLUMEA plan background sync error: $error');
+        return <void>[];
+      }).then<void>((_) {}));
+
     } catch (error) {
       if (!mounted) {
         return;
@@ -491,12 +498,12 @@ class _PlanScreenState extends State<PlanScreen> {
       // عمود completed الدائم في habits، بل من سجل محلي خاص بكل يوم.
       final selectedDate = _selectedDate;
       final dailyHabits = <Map<String, dynamic>>[];
-
+      final prefs = await SharedPreferences.getInstance();
       for (final habit in loadedHabits) {
         final mapped = _habitMap(habit);
         final id = _safeString(mapped['id']);
         final doneToday = id.isNotEmpty
-            ? await _getHabitDailyState(id, selectedDate)
+            ? (prefs.getBool(_habitDailyKey(id, selectedDate)) ?? false)
             : false;
         mapped['completed'] = doneToday;
         dailyHabits.add(mapped);
