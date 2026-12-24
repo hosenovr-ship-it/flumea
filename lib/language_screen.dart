@@ -1,9 +1,6 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'language_controller.dart';
 import 'flumea_localizations.dart';
-import 'services/flumea_notification_service.dart';
 
 class LanguageScreen extends StatelessWidget {
   const LanguageScreen({super.key});
@@ -22,7 +19,7 @@ class LanguageScreen extends StatelessWidget {
         builder: (context, locale, _) => ListView.separated(
           padding: const EdgeInsets.all(16),
           itemCount: FlumeaLanguageController.languages.length,
-          separatorBuilder: (_, index) => const SizedBox(height: 8),
+          separatorBuilder: (_, __) => const SizedBox(height: 8),
           itemBuilder: (context, index) {
             final language = FlumeaLanguageController.languages[index];
             final selected = locale.languageCode == language.code;
@@ -31,7 +28,22 @@ class LanguageScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               child: ListTile(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                leading: Text(language.flag, style: const TextStyle(fontSize: 27)),
+                leading: Container(
+                  width: 46,
+                  height: 46,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF263544) : const Color(0xFFF1F6FB),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: isDark ? const Color(0xFF3A4A59) : const Color(0xFFE2EAF2),
+                    ),
+                  ),
+                  child: Text(
+                    language.flag,
+                    style: const TextStyle(fontSize: 25, height: 1.0),
+                  ),
+                ),
                 title: Text(language.nativeName,
                     style: TextStyle(color: foreground, fontWeight: FontWeight.w600)),
                 subtitle: Text(language.name),
@@ -41,9 +53,6 @@ class LanguageScreen extends StatelessWidget {
                 onTap: () async {
                   await FlumeaLanguageController.setLanguage(language.code);
                   if (context.mounted) Navigator.pop(context);
-                  unawaited(
-                    FlumeaNotificationService.instance.refreshLocalizedReminders(),
-                  );
                 },
               ),
             );
