@@ -34,7 +34,7 @@ class LanguageScreen extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: isDark ? const Color(0xFF263544) : const Color(0xFFF1F6FB),
-                    shape: BoxShape.circle,
+                    borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: isDark ? const Color(0xFF3A4A59) : const Color(0xFFE2EAF2),
                     ),
