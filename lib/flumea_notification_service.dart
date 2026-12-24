@@ -29,155 +29,50 @@ class FlumeaNotificationService {
   bool _initialized = false;
   bool _exactAlarmPermissionAsked = false;
 
-  static String _notificationText(String key) {
+  String _tr(String key) {
     const translations = <String, Map<String, String>>{
       'ar': {
-        'app_channel': 'إشعارات FLUMEA', 'app_channel_desc': 'تنبيهات المهام والعادات والإنجازات في FLUMEA.',
-        'food_channel': 'تذكيرات الطعام', 'food_channel_desc': 'تذكيرات يومية بمواعيد الوجبات التي يحددها المستخدم.',
-        'water_channel': 'تذكير شرب الماء', 'water_channel_desc': 'تذكير يومي بموعد شرب الماء الذي يحدده المستخدم.',
+        'main_channel': 'إشعارات FLUMEA', 'main_description': 'تنبيهات المهام والعادات والإنجازات في FLUMEA.',
+        'food_channel': 'تذكيرات الطعام', 'food_description': 'تذكيرات يومية بمواعيد الوجبات التي يحددها المستخدم.',
+        'water_channel': 'تذكير شرب الماء', 'water_description': 'تذكير يومي بموعد شرب الماء الذي يحدده المستخدم.',
         'water_title': 'حان وقت شرب الماء 💧', 'water_body': 'خذ لحظة واشرب بعض الماء لتحافظ على ترطيبك.',
-        'breakfast': 'حان وقت الإفطار 🍳', 'lunch': 'حان وقت الغداء 🍽️', 'dinner': 'حان وقت العشاء 🌙',
-        'snack': 'حان وقت وجبتك الخفيفة 🍎', 'food_body': 'حافظ على انتظام وجباتك وسجّل طعامك في FLUMEA.',
+        'food_breakfast': 'حان وقت الإفطار 🍳', 'food_lunch': 'حان وقت الغداء 🍽️', 'food_dinner': 'حان وقت العشاء 🌙',
+        'food_snack': 'حان وقت وجبتك الخفيفة 🍎', 'food_body': 'حافظ على انتظام وجباتك وسجّل طعامك في FLUMEA.',
         'habit_title': 'حان وقت عاداتك اليومية 🎯', 'habit_body': 'خصص دقائق لإنجاز عاداتك والمحافظة على تقدمك.',
-        'habit_channel': 'تذكيرات العادات', 'habit_channel_desc': 'تذكيرات يومية لمتابعة العادات.',
-        'task_title': 'موعد مهمتك 📝', 'task_body': 'حان وقت تنفيذ: ', 'task_channel': 'تذكيرات المهام',
-        'task_channel_desc': 'تنبيهات في الوقت المحدد للمهام.',
+        'habit_channel': 'تذكيرات العادات', 'habit_description': 'تذكيرات يومية لمتابعة العادات.',
+        'task_title': 'موعد مهمتك 📝', 'task_body': 'حان وقت تنفيذ: ', 'task_channel': 'تذكيرات المهام', 'task_description': 'تنبيهات في الوقت المحدد للمهام.',
       },
       'en': {
-        'app_channel': 'FLUMEA notifications', 'app_channel_desc': 'Task, habit, and achievement alerts in FLUMEA.',
-        'food_channel': 'Meal reminders', 'food_channel_desc': 'Daily reminders for your scheduled meals.',
-        'water_channel': 'Water reminder', 'water_channel_desc': 'Daily reminder at your chosen time to drink water.',
+        'main_channel': 'FLUMEA notifications', 'main_description': 'Task, habit and achievement alerts in FLUMEA.',
+        'food_channel': 'Meal reminders', 'food_description': 'Daily reminders for your scheduled meals.',
+        'water_channel': 'Water reminder', 'water_description': 'Daily reminder to drink water.',
         'water_title': 'Time to drink water 💧', 'water_body': 'Take a moment to drink some water and stay hydrated.',
-        'breakfast': 'Time for breakfast 🍳', 'lunch': 'Time for lunch 🍽️', 'dinner': 'Time for dinner 🌙',
-        'snack': 'Time for a snack 🍎', 'food_body': 'Keep your meals regular and log your food in FLUMEA.',
-        'habit_title': 'Time for your daily habits 🎯', 'habit_body': 'Take a few minutes to complete your habits and keep making progress.',
-        'habit_channel': 'Habit reminders', 'habit_channel_desc': 'Daily reminders to keep up with your habits.',
-        'task_title': 'Task reminder 📝', 'task_body': 'Time to work on: ', 'task_channel': 'Task reminders',
-        'task_channel_desc': 'Notifications at your scheduled task times.',
+        'food_breakfast': 'Time for breakfast 🍳', 'food_lunch': 'Time for lunch 🍽️', 'food_dinner': 'Time for dinner 🌙',
+        'food_snack': 'Time for a snack 🍎', 'food_body': 'Keep your meals regular and log your food in FLUMEA.',
+        'habit_title': 'Time for your daily habits 🎯', 'habit_body': 'Take a few minutes to complete your habits and keep progressing.',
+        'habit_channel': 'Habit reminders', 'habit_description': 'Daily reminders to keep up with your habits.',
+        'task_title': 'Task reminder 📝', 'task_body': 'Time to complete: ', 'task_channel': 'Task reminders', 'task_description': 'Alerts at your scheduled task times.',
       },
-      'es': {
-        'app_channel': 'Notificaciones de FLUMEA', 'app_channel_desc': 'Avisos de tareas, hábitos y logros en FLUMEA.',
-        'food_channel': 'Recordatorios de comidas', 'food_channel_desc': 'Recordatorios diarios de tus comidas programadas.',
-        'water_channel': 'Recordatorio de agua', 'water_channel_desc': 'Recordatorio diario para beber agua a la hora elegida.',
-        'water_title': 'Hora de beber agua 💧', 'water_body': 'Tómate un momento para beber agua y mantenerte hidratado.',
-        'breakfast': 'Hora del desayuno 🍳', 'lunch': 'Hora del almuerzo 🍽️', 'dinner': 'Hora de la cena 🌙',
-        'snack': 'Hora de un tentempié 🍎', 'food_body': 'Mantén tus comidas regulares y registra tus alimentos en FLUMEA.',
-        'habit_title': 'Hora de tus hábitos diarios 🎯', 'habit_body': 'Dedica unos minutos a completar tus hábitos y seguir avanzando.',
-        'habit_channel': 'Recordatorios de hábitos', 'habit_channel_desc': 'Recordatorios diarios para seguir tus hábitos.',
-        'task_title': 'Recordatorio de tarea 📝', 'task_body': 'Es hora de realizar: ', 'task_channel': 'Recordatorios de tareas',
-        'task_channel_desc': 'Avisos a las horas programadas para tus tareas.',
-      },
-      'fr': {
-        'app_channel': 'Notifications FLUMEA', 'app_channel_desc': 'Alertes de tâches, habitudes et réussites dans FLUMEA.',
-        'food_channel': 'Rappels de repas', 'food_channel_desc': 'Rappels quotidiens pour vos repas programmés.',
-        'water_channel': 'Rappel d’hydratation', 'water_channel_desc': 'Rappel quotidien pour boire de l’eau à l’heure choisie.',
-        'water_title': 'C’est l’heure de boire de l’eau 💧', 'water_body': 'Prenez un instant pour boire de l’eau et rester hydraté.',
-        'breakfast': 'C’est l’heure du petit-déjeuner 🍳', 'lunch': 'C’est l’heure du déjeuner 🍽️', 'dinner': 'C’est l’heure du dîner 🌙',
-        'snack': 'C’est l’heure de la collation 🍎', 'food_body': 'Gardez des repas réguliers et notez vos aliments dans FLUMEA.',
-        'habit_title': 'C’est l’heure de vos habitudes 🎯', 'habit_body': 'Prenez quelques minutes pour accomplir vos habitudes et progresser.',
-        'habit_channel': 'Rappels d’habitudes', 'habit_channel_desc': 'Rappels quotidiens pour suivre vos habitudes.',
-        'task_title': 'Rappel de tâche 📝', 'task_body': 'Il est temps de faire : ', 'task_channel': 'Rappels de tâches',
-        'task_channel_desc': 'Notifications aux heures prévues pour vos tâches.',
-      },
-      'de': {
-        'app_channel': 'FLUMEA-Benachrichtigungen', 'app_channel_desc': 'Hinweise zu Aufgaben, Gewohnheiten und Erfolgen in FLUMEA.',
-        'food_channel': 'Mahlzeit-Erinnerungen', 'food_channel_desc': 'Tägliche Erinnerungen an geplante Mahlzeiten.',
-        'water_channel': 'Trinkerinnerung', 'water_channel_desc': 'Tägliche Erinnerung zur gewählten Zeit Wasser zu trinken.',
-        'water_title': 'Zeit, Wasser zu trinken 💧', 'water_body': 'Trink etwas Wasser und achte auf ausreichende Flüssigkeitszufuhr.',
-        'breakfast': 'Zeit fürs Frühstück 🍳', 'lunch': 'Zeit fürs Mittagessen 🍽️', 'dinner': 'Zeit fürs Abendessen 🌙',
-        'snack': 'Zeit für einen Snack 🍎', 'food_body': 'Iss regelmäßig und erfasse deine Mahlzeiten in FLUMEA.',
-        'habit_title': 'Zeit für deine täglichen Gewohnheiten 🎯', 'habit_body': 'Nimm dir ein paar Minuten für deine Gewohnheiten und bleib dran.',
-        'habit_channel': 'Gewohnheitserinnerungen', 'habit_channel_desc': 'Tägliche Erinnerungen an deine Gewohnheiten.',
-        'task_title': 'Aufgabenerinnerung 📝', 'task_body': 'Zeit für folgende Aufgabe: ', 'task_channel': 'Aufgabenerinnerungen',
-        'task_channel_desc': 'Benachrichtigungen zu geplanten Aufgabenzeiten.',
-      },
-      'tr': {
-        'app_channel': 'FLUMEA bildirimleri', 'app_channel_desc': 'FLUMEA görev, alışkanlık ve başarı bildirimleri.',
-        'food_channel': 'Öğün hatırlatıcıları', 'food_channel_desc': 'Planlanan öğünler için günlük hatırlatmalar.',
-        'water_channel': 'Su içme hatırlatıcısı', 'water_channel_desc': 'Seçtiğiniz saatte su içmeniz için günlük hatırlatma.',
-        'water_title': 'Su içme zamanı 💧', 'water_body': 'Biraz su içerek susuz kalmamaya dikkat edin.',
-        'breakfast': 'Kahvaltı zamanı 🍳', 'lunch': 'Öğle yemeği zamanı 🍽️', 'dinner': 'Akşam yemeği zamanı 🌙',
-        'snack': 'Atıştırmalık zamanı 🍎', 'food_body': 'Öğün düzeninizi koruyun ve yiyeceklerinizi FLUMEA’ya kaydedin.',
-        'habit_title': 'Günlük alışkanlıklarının zamanı 🎯', 'habit_body': 'Alışkanlıklarını tamamlamak ve ilerlemek için birkaç dakika ayır.',
-        'habit_channel': 'Alışkanlık hatırlatıcıları', 'habit_channel_desc': 'Alışkanlıklarını takip etmek için günlük hatırlatmalar.',
-        'task_title': 'Görev hatırlatıcısı 📝', 'task_body': 'Şunu yapma zamanı: ', 'task_channel': 'Görev hatırlatıcıları',
-        'task_channel_desc': 'Planlanan görev saatlerinde bildirimler.',
-      },
-      'pt': {
-        'app_channel': 'Notificações FLUMEA', 'app_channel_desc': 'Alertas de tarefas, hábitos e conquistas no FLUMEA.',
-        'food_channel': 'Lembretes de refeições', 'food_channel_desc': 'Lembretes diários das refeições programadas.',
-        'water_channel': 'Lembrete de água', 'water_channel_desc': 'Lembrete diário para beber água no horário escolhido.',
-        'water_title': 'Hora de beber água 💧', 'water_body': 'Faça uma pausa para beber água e manter-se hidratado.',
-        'breakfast': 'Hora do pequeno-almoço 🍳', 'lunch': 'Hora do almoço 🍽️', 'dinner': 'Hora do jantar 🌙',
-        'snack': 'Hora de um lanche 🍎', 'food_body': 'Mantenha refeições regulares e registe a sua alimentação no FLUMEA.',
-        'habit_title': 'Hora dos seus hábitos diários 🎯', 'habit_body': 'Reserve alguns minutos para concluir os hábitos e continuar a progredir.',
-        'habit_channel': 'Lembretes de hábitos', 'habit_channel_desc': 'Lembretes diários para acompanhar os seus hábitos.',
-        'task_title': 'Lembrete de tarefa 📝', 'task_body': 'Está na hora de fazer: ', 'task_channel': 'Lembretes de tarefas',
-        'task_channel_desc': 'Notificações nos horários programados das tarefas.',
-      },
-      'zh': {
-        'app_channel': 'FLUMEA 通知', 'app_channel_desc': 'FLUMEA 任务、习惯和成就提醒。',
-        'food_channel': '用餐提醒', 'food_channel_desc': '按计划时间发送每日用餐提醒。',
-        'water_channel': '饮水提醒', 'water_channel_desc': '在您设定的时间提醒您每天喝水。',
-        'water_title': '该喝水了 💧', 'water_body': '喝点水，保持身体水分充足。',
-        'breakfast': '该吃早餐了 🍳', 'lunch': '该吃午餐了 🍽️', 'dinner': '该吃晚餐了 🌙',
-        'snack': '该吃点零食了 🍎', 'food_body': '保持规律饮食，并在 FLUMEA 中记录食物。',
-        'habit_title': '该完成每日习惯了 🎯', 'habit_body': '花几分钟完成习惯，保持进步。',
-        'habit_channel': '习惯提醒', 'habit_channel_desc': '每日提醒您坚持习惯。',
-        'task_title': '任务提醒 📝', 'task_body': '现在该执行：', 'task_channel': '任务提醒',
-        'task_channel_desc': '在预定任务时间发送通知。',
-      },
-      'hi': {
-        'app_channel': 'FLUMEA सूचनाएँ', 'app_channel_desc': 'FLUMEA में कार्यों, आदतों और उपलब्धियों की सूचनाएँ।',
-        'food_channel': 'भोजन अनुस्मारक', 'food_channel_desc': 'निर्धारित भोजन के लिए दैनिक अनुस्मारक।',
-        'water_channel': 'पानी पीने का अनुस्मारक', 'water_channel_desc': 'आपके चुने हुए समय पर पानी पीने की दैनिक याद दिलाना।',
-        'water_title': 'पानी पीने का समय 💧', 'water_body': 'थोड़ा पानी पिएँ और शरीर को हाइड्रेटेड रखें।',
-        'breakfast': 'नाश्ते का समय 🍳', 'lunch': 'दोपहर के भोजन का समय 🍽️', 'dinner': 'रात के भोजन का समय 🌙',
-        'snack': 'हल्का नाश्ता करने का समय 🍎', 'food_body': 'भोजन का नियमित समय रखें और FLUMEA में अपना भोजन दर्ज करें।',
-        'habit_title': 'दैनिक आदतों का समय 🎯', 'habit_body': 'अपनी आदतें पूरी करने और आगे बढ़ने के लिए कुछ मिनट निकालें।',
-        'habit_channel': 'आदत अनुस्मारक', 'habit_channel_desc': 'आदतों पर बने रहने के लिए दैनिक अनुस्मारक।',
-        'task_title': 'कार्य अनुस्मारक 📝', 'task_body': 'इसे पूरा करने का समय है: ', 'task_channel': 'कार्य अनुस्मारक',
-        'task_channel_desc': 'निर्धारित कार्य समय पर सूचनाएँ।',
-      },
-      'ja': {
-        'app_channel': 'FLUMEA 通知', 'app_channel_desc': 'FLUMEA のタスク、習慣、達成に関する通知。',
-        'food_channel': '食事のリマインダー', 'food_channel_desc': '予定した食事時刻に毎日お知らせします。',
-        'water_channel': '水分補給リマインダー', 'water_channel_desc': '設定した時刻に毎日水分補給をお知らせします。',
-        'water_title': '水を飲む時間です 💧', 'water_body': '水を飲んで、水分補給を心がけましょう。',
-        'breakfast': '朝食の時間です 🍳', 'lunch': '昼食の時間です 🍽️', 'dinner': '夕食の時間です 🌙',
-        'snack': '軽食の時間です 🍎', 'food_body': '規則正しく食事をとり、FLUMEA に食事を記録しましょう。',
-        'habit_title': '毎日の習慣に取り組む時間です 🎯', 'habit_body': '数分使って習慣を達成し、前進を続けましょう。',
-        'habit_channel': '習慣リマインダー', 'habit_channel_desc': '習慣を続けるための毎日のリマインダー。',
-        'task_title': 'タスクリマインダー 📝', 'task_body': '実行する時間です：', 'task_channel': 'タスクリマインダー',
-        'task_channel_desc': '予定したタスク時刻に通知します。',
-      },
-      'ru': {
-        'app_channel': 'Уведомления FLUMEA', 'app_channel_desc': 'Уведомления о задачах, привычках и достижениях в FLUMEA.',
-        'food_channel': 'Напоминания о приёмах пищи', 'food_channel_desc': 'Ежедневные напоминания о запланированных приёмах пищи.',
-        'water_channel': 'Напоминание о воде', 'water_channel_desc': 'Ежедневное напоминание пить воду в выбранное время.',
-        'water_title': 'Пора выпить воды 💧', 'water_body': 'Сделайте паузу и выпейте немного воды.',
-        'breakfast': 'Пора завтракать 🍳', 'lunch': 'Пора обедать 🍽️', 'dinner': 'Пора ужинать 🌙',
-        'snack': 'Время перекусить 🍎', 'food_body': 'Соблюдайте режим питания и записывайте еду в FLUMEA.',
-        'habit_title': 'Время для ежедневных привычек 🎯', 'habit_body': 'Уделите несколько минут привычкам и продолжайте двигаться вперёд.',
-        'habit_channel': 'Напоминания о привычках', 'habit_channel_desc': 'Ежедневные напоминания о ваших привычках.',
-        'task_title': 'Напоминание о задаче 📝', 'task_body': 'Пора выполнить: ', 'task_channel': 'Напоминания о задачах',
-        'task_channel_desc': 'Уведомления в запланированное время выполнения задач.',
-      },
+      'es': {'main_channel':'Notificaciones de FLUMEA','main_description':'Avisos de tareas, hábitos y logros.','food_channel':'Recordatorios de comidas','food_description':'Recordatorios diarios de tus comidas.','water_channel':'Recordatorio de agua','water_description':'Recordatorio diario para beber agua.','water_title':'Hora de beber agua 💧','water_body':'Tómate un momento para beber agua y mantenerte hidratado.','food_breakfast':'Hora del desayuno 🍳','food_lunch':'Hora del almuerzo 🍽️','food_dinner':'Hora de la cena 🌙','food_snack':'Hora de un tentempié 🍎','food_body':'Mantén tus comidas regulares y registra tus alimentos en FLUMEA.','habit_title':'Hora de tus hábitos diarios 🎯','habit_body':'Dedica unos minutos a completar tus hábitos y seguir avanzando.','habit_channel':'Recordatorios de hábitos','habit_description':'Recordatorios diarios para seguir tus hábitos.','task_title':'Recordatorio de tarea 📝','task_body':'Hora de completar: ','task_channel':'Recordatorios de tareas','task_description':'Avisos a la hora programada de tus tareas.'},
+      'fr': {'main_channel':'Notifications FLUMEA','main_description':'Alertes de tâches, habitudes et réussites.','food_channel':'Rappels de repas','food_description':'Rappels quotidiens pour vos repas.','water_channel':'Rappel d’hydratation','water_description':'Rappel quotidien pour boire de l’eau.','water_title':'C’est le moment de boire de l’eau 💧','water_body':'Prenez un instant pour boire de l’eau et rester hydraté.','food_breakfast':'C’est l’heure du petit-déjeuner 🍳','food_lunch':'C’est l’heure du déjeuner 🍽️','food_dinner':'C’est l’heure du dîner 🌙','food_snack':'C’est l’heure d’une collation 🍎','food_body':'Gardez des repas réguliers et notez vos aliments dans FLUMEA.','habit_title':'C’est l’heure de vos habitudes 🎯','habit_body':'Prenez quelques minutes pour accomplir vos habitudes.','habit_channel':'Rappels d’habitudes','habit_description':'Rappels quotidiens pour suivre vos habitudes.','task_title':'Rappel de tâche 📝','task_body':'Il est temps de faire : ','task_channel':'Rappels de tâches','task_description':'Alertes aux heures prévues pour vos tâches.'},
+      'de': {'main_channel':'FLUMEA-Benachrichtigungen','main_description':'Hinweise zu Aufgaben, Gewohnheiten und Erfolgen.','food_channel':'Mahlzeiten-Erinnerungen','food_description':'Tägliche Erinnerungen an deine Mahlzeiten.','water_channel':'Trinkerinnerung','water_description':'Tägliche Erinnerung, Wasser zu trinken.','water_title':'Zeit, Wasser zu trinken 💧','water_body':'Trink etwas Wasser und achte auf ausreichende Flüssigkeitszufuhr.','food_breakfast':'Zeit fürs Frühstück 🍳','food_lunch':'Zeit fürs Mittagessen 🍽️','food_dinner':'Zeit fürs Abendessen 🌙','food_snack':'Zeit für einen Snack 🍎','food_body':'Achte auf regelmäßige Mahlzeiten und erfasse dein Essen in FLUMEA.','habit_title':'Zeit für deine täglichen Gewohnheiten 🎯','habit_body':'Nimm dir ein paar Minuten für deine Gewohnheiten.','habit_channel':'Gewohnheits-Erinnerungen','habit_description':'Tägliche Erinnerungen an deine Gewohnheiten.','task_title':'Aufgabenerinnerung 📝','task_body':'Zeit für folgende Aufgabe: ','task_channel':'Aufgaben-Erinnerungen','task_description':'Benachrichtigungen zu geplanten Aufgaben.'},
+      'tr': {'main_channel':'FLUMEA bildirimleri','main_description':'Görev, alışkanlık ve başarı bildirimleri.','food_channel':'Öğün hatırlatıcıları','food_description':'Planlanan öğünleriniz için günlük hatırlatmalar.','water_channel':'Su hatırlatıcısı','water_description':'Su içmeniz için günlük hatırlatma.','water_title':'Su içme zamanı 💧','water_body':'Biraz su içerek susuz kalmayın.','food_breakfast':'Kahvaltı zamanı 🍳','food_lunch':'Öğle yemeği zamanı 🍽️','food_dinner':'Akşam yemeği zamanı 🌙','food_snack':'Atıştırmalık zamanı 🍎','food_body':'Öğün düzeninizi koruyun ve yediklerinizi FLUMEA’ya kaydedin.','habit_title':'Günlük alışkanlıklarının zamanı 🎯','habit_body':'Alışkanlıklarını tamamlamak için birkaç dakika ayır.','habit_channel':'Alışkanlık hatırlatıcıları','habit_description':'Alışkanlıklarınızı takip etmek için günlük hatırlatmalar.','task_title':'Görev hatırlatıcısı 📝','task_body':'Tamamlama zamanı: ','task_channel':'Görev hatırlatıcıları','task_description':'Planlanan görev saatlerinde bildirimler.'},
+      'pt': {'main_channel':'Notificações FLUMEA','main_description':'Alertas de tarefas, hábitos e conquistas.','food_channel':'Lembretes de refeições','food_description':'Lembretes diários das refeições programadas.','water_channel':'Lembrete de água','water_description':'Lembrete diário para beber água.','water_title':'Hora de beber água 💧','water_body':'Faça uma pausa para beber água e manter-se hidratado.','food_breakfast':'Hora do pequeno-almoço 🍳','food_lunch':'Hora do almoço 🍽️','food_dinner':'Hora do jantar 🌙','food_snack':'Hora de um lanche 🍎','food_body':'Mantenha refeições regulares e registe a sua alimentação no FLUMEA.','habit_title':'Hora dos seus hábitos diários 🎯','habit_body':'Reserve alguns minutos para concluir os seus hábitos.','habit_channel':'Lembretes de hábitos','habit_description':'Lembretes diários para acompanhar os seus hábitos.','task_title':'Lembrete de tarefa 📝','task_body':'Hora de concluir: ','task_channel':'Lembretes de tarefas','task_description':'Alertas nos horários definidos para as tarefas.'},
+      'zh': {'main_channel':'FLUMEA 通知','main_description':'任务、习惯和成就提醒。','food_channel':'用餐提醒','food_description':'按计划提醒每日用餐。','water_channel':'饮水提醒','water_description':'每日饮水提醒。','water_title':'该喝水了 💧','water_body':'喝点水，保持身体水分充足。','food_breakfast':'该吃早餐了 🍳','food_lunch':'该吃午餐了 🍽️','food_dinner':'该吃晚餐了 🌙','food_snack':'该吃点零食了 🍎','food_body':'保持规律饮食，并在 FLUMEA 记录食物。','habit_title':'该完成每日习惯了 🎯','habit_body':'花几分钟完成习惯，持续进步。','habit_channel':'习惯提醒','habit_description':'每日习惯跟进提醒。','task_title':'任务提醒 📝','task_body':'该完成任务：','task_channel':'任务提醒','task_description':'在设定的任务时间发送提醒。'},
+      'hi': {'main_channel':'FLUMEA सूचनाएँ','main_description':'कार्य, आदतों और उपलब्धियों के अलर्ट।','food_channel':'भोजन रिमाइंडर','food_description':'आपके भोजन के लिए दैनिक रिमाइंडर।','water_channel':'पानी पीने का रिमाइंडर','water_description':'पानी पीने के लिए दैनिक रिमाइंडर।','water_title':'पानी पीने का समय 💧','water_body':'थोड़ा पानी पिएँ और खुद को हाइड्रेटेड रखें।','food_breakfast':'नाश्ते का समय 🍳','food_lunch':'दोपहर के भोजन का समय 🍽️','food_dinner':'रात के भोजन का समय 🌙','food_snack':'हल्का नाश्ता करने का समय 🍎','food_body':'नियमित भोजन करें और FLUMEA में अपना भोजन दर्ज करें।','habit_title':'अपनी दैनिक आदतों का समय 🎯','habit_body':'अपनी आदतें पूरी करने के लिए कुछ मिनट निकालें।','habit_channel':'आदत रिमाइंडर','habit_description':'आदतों पर नज़र रखने के लिए दैनिक रिमाइंडर।','task_title':'कार्य रिमाइंडर 📝','task_body':'इसे पूरा करने का समय: ','task_channel':'कार्य रिमाइंडर','task_description':'निर्धारित कार्य समय पर अलर्ट।'},
+      'ja': {'main_channel':'FLUMEA 通知','main_description':'タスク、習慣、達成の通知。','food_channel':'食事のリマインダー','food_description':'予定した食事の毎日の通知。','water_channel':'水分補給の通知','water_description':'水を飲むための毎日の通知。','water_title':'水を飲む時間です 💧','water_body':'水を飲んで水分を補給しましょう。','food_breakfast':'朝食の時間です 🍳','food_lunch':'昼食の時間です 🍽️','food_dinner':'夕食の時間です 🌙','food_snack':'軽食の時間です 🍎','food_body':'規則正しく食事をし、FLUMEA に記録しましょう。','habit_title':'毎日の習慣の時間です 🎯','habit_body':'習慣を達成するために数分取りましょう。','habit_channel':'習慣のリマインダー','habit_description':'習慣を続けるための毎日の通知。','task_title':'タスクの通知 📝','task_body':'実行する時間です：','task_channel':'タスクのリマインダー','task_description':'予定時刻にタスクを通知します。'},
+      'ru': {'main_channel':'Уведомления FLUMEA','main_description':'Напоминания о задачах, привычках и достижениях.','food_channel':'Напоминания о приёмах пищи','food_description':'Ежедневные напоминания о запланированном питании.','water_channel':'Напоминание о воде','water_description':'Ежедневное напоминание пить воду.','water_title':'Пора выпить воды 💧','water_body':'Сделайте паузу и выпейте немного воды.','food_breakfast':'Пора завтракать 🍳','food_lunch':'Пора обедать 🍽️','food_dinner':'Пора ужинать 🌙','food_snack':'Время перекусить 🍎','food_body':'Питайтесь регулярно и записывайте еду в FLUMEA.','habit_title':'Время ваших ежедневных привычек 🎯','habit_body':'Уделите несколько минут своим привычкам и продолжайте двигаться вперёд.','habit_channel':'Напоминания о привычках','habit_description':'Ежедневные напоминания о ваших привычках.','task_title':'Напоминание о задаче 📝','task_body':'Пора выполнить: ','task_channel':'Напоминания о задачах','task_description':'Уведомления в запланированное время задач.'},
     };
-    final language = translations[FlumeaLanguageController.languageCode] ?? translations['ar']!;
-    return language[key] ?? translations['en']![key] ?? key;
+    final code = FlumeaLanguageController.languageCode;
+    return translations[code]?[key] ?? translations['en']![key] ?? key;
   }
 
-  static final AndroidNotificationChannel _channel =
-      AndroidNotificationChannel(
-    'flumea_notifications',
-    _notificationText('app_channel'),
-    description: _notificationText('app_channel_desc'),
-    importance: Importance.max,
-    playSound: true,
-    enableVibration: true,
-    showBadge: true,
+  AndroidNotificationChannel get _channel => AndroidNotificationChannel(
+    'flumea_notifications', _tr('main_channel'),
+    description: _tr('main_description'), importance: Importance.max,
+    playSound: true, enableVibration: true, showBadge: true,
   );
+
 
   Future<void> initialize() {
     if (_initialized) return Future<void>.value();
@@ -206,18 +101,53 @@ class FlumeaNotificationService {
       // على إصدارات Android المختلفة ولا نعتمد على إنشائها عند أول عرض.
       await android?.createNotificationChannel(
         AndroidNotificationChannel(
-          'flumea_food_reminders',
-          _notificationText('food_channel'),
-          description: _notificationText('food_channel_desc'),
+          'flumea_food_reminders', _tr('food_channel'),
+          description: _tr('food_description'),
+          importance: Importance.high,
+          playSound: true,
+          enableVibration: true,
+        ),
+      );
+      await android?.createNotificationChannel(
+        AndroidNotificationChannel(
+          'flumea_water_reminder', _tr('water_channel'),
+          description: _tr('water_description'),
+          importance: Importance.high,
+          playSound: true,
+          enableVibration: true,
+        ),
+      );
+      await android?.createNotificationChannel(
+        AndroidNotificationChannel(
+          'flumea_habit_reminders', _tr('habit_channel'),
+          description: _tr('habit_description'),
+          importance: Importance.high,
+          playSound: true,
+          enableVibration: true,
+        ),
+      );
+      await android?.createNotificationChannel(
+        AndroidNotificationChannel(
+          'flumea_task_reminders', _tr('task_channel'),
+          description: _tr('task_description'),
           importance: Importance.high,
           playSound: true,
           enableVibration: true,
         ),
       );
       _initialized = true;
+    } catch (_) {
+      // لا نوقف التطبيق إذا تعذر تشغيل الإشعارات.
+    }
+  }
 
-      final prefs = await SharedPreferences.getInstance();
-      if ((prefs.getBool('flumea_notifications_master_enabled') ?? true) &&
+  /// يعيد إنشاء التذكيرات المحفوظة بعد ظهور واجهة التطبيق.
+  Future<void> restoreSavedReminders() async {
+    await initialize();
+    if (!_initialized) return;
+    final prefs = await SharedPreferences.getInstance();
+    await cancelWaterReminder();
+    if ((prefs.getBool('flumea_notifications_master_enabled') ?? true) &&
           (prefs.getBool('flumea_notify_water') ?? false)) {
         final savedTimes = prefs.getStringList('flumea_water_times') ?? <String>[];
         if (savedTimes.isNotEmpty) {
@@ -250,9 +180,55 @@ class FlumeaNotificationService {
           snacks: snackTimes,
         );
       }
-    } catch (_) {
-      // لا نوقف التطبيق إذا تعذر تشغيل الإشعارات.
+
+    if (prefs.getBool('flumea_notifications_master_enabled') ?? true) {
+      await syncHabitReminders(
+        hasHabits: prefs.getBool('flumea_cached_has_habits') ?? false,
+        allHabitsCompleted: prefs.getBool('flumea_cached_all_habits_completed') ?? false,
+      );
+      final cachedTasks = prefs.getStringList('flumea_cached_task_reminders') ?? <String>[];
+      for (final encoded in cachedTasks) {
+        final parts = encoded.split('|');
+        if (parts.length < 4) continue;
+        await scheduleTaskReminder(
+          taskId: parts[0], title: parts[1], time: parts[2], dueDate: parts[3],
+          cacheReminder: false,
+        );
+      }
     }
+  }
+
+  /// يحدّث أسماء قنوات Android أيضاً، ثم يعيد جدولة النصوص باللغة الجديدة.
+  Future<void> refreshLocalizedReminders() async {
+    await initialize();
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    await android?.createNotificationChannel(_channel);
+    for (final channel in <AndroidNotificationChannel>[
+      AndroidNotificationChannel(
+        'flumea_food_reminders', _tr('food_channel'),
+        description: _tr('food_description'), importance: Importance.high,
+        playSound: true, enableVibration: true,
+      ),
+      AndroidNotificationChannel(
+        'flumea_water_reminder', _tr('water_channel'),
+        description: _tr('water_description'), importance: Importance.high,
+        playSound: true, enableVibration: true,
+      ),
+      AndroidNotificationChannel(
+        'flumea_habit_reminders', _tr('habit_channel'),
+        description: _tr('habit_description'), importance: Importance.high,
+        playSound: true, enableVibration: true,
+      ),
+      AndroidNotificationChannel(
+        'flumea_task_reminders', _tr('task_channel'),
+        description: _tr('task_description'), importance: Importance.high,
+        playSound: true, enableVibration: true,
+      ),
+    ]) {
+      await android?.createNotificationChannel(channel);
+    }
+    await restoreSavedReminders();
   }
 
   /// يفضّل التوقيت الدقيق، ويطلب إذنه مرة واحدة عند الحاجة.
@@ -366,8 +342,8 @@ class FlumeaNotificationService {
     final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'flumea_water_reminder',
-        _notificationText('water_channel'),
-        channelDescription: _notificationText('water_channel_desc'),
+        _tr('water_channel'),
+        channelDescription: _tr('water_description'),
         importance: Importance.high,
         priority: Priority.high,
         playSound: true,
@@ -376,8 +352,8 @@ class FlumeaNotificationService {
     );
     await _plugin.zonedSchedule(
       id: _waterReminderId + reminderIndex,
-      title: _notificationText('water_title'),
-      body: _notificationText('water_body'),
+      title: _tr('water_title'),
+      body: _tr('water_body'),
       scheduledDate: scheduled,
       notificationDetails: details,
       androidScheduleMode: scheduleMode,
@@ -443,11 +419,11 @@ class FlumeaNotificationService {
     }
 
     final reminders = <({int id, String title, TimeOfDay time})>[];
-    if (breakfast != null) reminders.add((id: _foodReminderIdStart, title: _notificationText('breakfast'), time: breakfast));
-    if (lunch != null) reminders.add((id: _foodReminderIdStart + 1, title: _notificationText('lunch'), time: lunch));
-    if (dinner != null) reminders.add((id: _foodReminderIdStart + 2, title: _notificationText('dinner'), time: dinner));
+    if (breakfast != null) reminders.add((id: _foodReminderIdStart, title: _tr('food_breakfast'), time: breakfast));
+    if (lunch != null) reminders.add((id: _foodReminderIdStart + 1, title: _tr('food_lunch'), time: lunch));
+    if (dinner != null) reminders.add((id: _foodReminderIdStart + 2, title: _tr('food_dinner'), time: dinner));
     for (var i = 0; i < snacks.length && i < 10; i++) {
-      reminders.add((id: _foodReminderIdStart + 3 + i, title: _notificationText('snack'), time: snacks[i]));
+      reminders.add((id: _foodReminderIdStart + 3 + i, title: _tr('food_snack'), time: snacks[i]));
     }
 
     final scheduleMode = await _getScheduleMode();
@@ -461,12 +437,12 @@ class FlumeaNotificationService {
       await _plugin.zonedSchedule(
         id: reminder.id,
         title: reminder.title,
-        body: _notificationText('food_body'),
+        body: _tr('food_body'),
         scheduledDate: scheduled,
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
-            'flumea_food_reminders', _notificationText('food_channel'),
-            channelDescription: _notificationText('food_channel_desc'),
+            'flumea_food_reminders', _tr('food_channel'),
+            channelDescription: _tr('food_description'),
             importance: Importance.high,
             priority: Priority.high,
             icon: '@mipmap/ic_launcher',
@@ -502,6 +478,9 @@ class FlumeaNotificationService {
   }) async {
     await initialize();
     if (!_initialized) return;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('flumea_cached_has_habits', hasHabits);
+    await prefs.setBool('flumea_cached_all_habits_completed', allHabitsCompleted);
     for (var i = 0; i < _habitReminderTimes.length; i++) {
       await _plugin.cancel(id: _habitReminderIdStart + i);
     }
@@ -525,13 +504,13 @@ class FlumeaNotificationService {
       }
       await _plugin.zonedSchedule(
         id: _habitReminderIdStart + i,
-        title: _notificationText('habit_title'),
-        body: _notificationText('habit_body'),
+        title: _tr('habit_title'),
+        body: _tr('habit_body'),
         scheduledDate: scheduled,
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
-            'flumea_habit_reminders', _notificationText('habit_channel'),
-            channelDescription: _notificationText('habit_channel_desc'),
+            'flumea_habit_reminders', _tr('habit_channel'),
+            channelDescription: _tr('habit_description'),
             importance: Importance.high, priority: Priority.high,
             playSound: true, enableVibration: true,
           ),
@@ -557,9 +536,17 @@ class FlumeaNotificationService {
     required String title,
     required String time,
     required String dueDate,
+    bool cacheReminder = true,
   }) async {
     await initialize();
     if (!_initialized || taskId.isEmpty) return;
+    if (cacheReminder) {
+      final prefs = await SharedPreferences.getInstance();
+      final cached = prefs.getStringList('flumea_cached_task_reminders') ?? <String>[];
+      cached.removeWhere((item) => item.split('|').first == taskId);
+      cached.add('$taskId|${title.replaceAll('|', ' ')}|$time|$dueDate');
+      await prefs.setStringList('flumea_cached_task_reminders', cached);
+    }
     final id = _taskNotificationId(taskId);
     await _plugin.cancel(id: id);
     if (!await _isEnabled(FlumeaNotificationType.task)) return;
@@ -581,13 +568,13 @@ class FlumeaNotificationService {
     final scheduleMode = await _getScheduleMode();
     await _plugin.zonedSchedule(
       id: id,
-      title: _notificationText('task_title'),
-      body: '${_notificationText('task_body')}$title',
+      title: _tr('task_title'),
+      body: '${_tr('task_body')}$title',
       scheduledDate: scheduled,
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
-          'flumea_task_reminders', _notificationText('task_channel'),
-          channelDescription: _notificationText('task_channel_desc'),
+          'flumea_task_reminders', _tr('task_channel'),
+          channelDescription: _tr('task_description'),
           importance: Importance.high, priority: Priority.high,
           playSound: true, enableVibration: true,
         ),
@@ -600,6 +587,10 @@ class FlumeaNotificationService {
     await initialize();
     if (taskId.isEmpty) return;
     await _plugin.cancel(id: _taskNotificationId(taskId));
+    final prefs = await SharedPreferences.getInstance();
+    final cached = prefs.getStringList('flumea_cached_task_reminders') ?? <String>[];
+    cached.removeWhere((item) => item.split('|').first == taskId);
+    await prefs.setStringList('flumea_cached_task_reminders', cached);
   }
 
   TimeOfDay? _parseTaskTime(String value) {
