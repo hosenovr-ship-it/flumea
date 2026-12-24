@@ -1,3 +1,4 @@
+import 'dart:async';
 // ignore_for_file: unused_field, unused_element
 
 import 'dart:io';
@@ -220,6 +221,22 @@ class _AccountScreenState extends State<AccountScreen> {
       return;
     }
 
+    // Show the last known profile immediately; refresh it from Supabase below.
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final cachedName = prefs.getString('flumea_profile_name_${user.id}');
+      final cachedAvatar = prefs.getString('flumea_profile_avatar_${user.id}');
+      if (mounted && ((cachedName?.isNotEmpty ?? false) || (cachedAvatar?.isNotEmpty ?? false))) {
+        setState(() {
+          if (cachedName != null && cachedName.isNotEmpty) _fullName = cachedName;
+          if (cachedAvatar != null && cachedAvatar.isNotEmpty) _avatarUrl = cachedAvatar;
+          _loading = false;
+        });
+      }
+    } catch (e) {
+      debugPrint('FLUMEA account profile cache read error: $e');
+    }
+
     try {
       final data = await _supabase
           .from('profiles')
@@ -268,17 +285,29 @@ class _AccountScreenState extends State<AccountScreen> {
       if (storedAvatar.isEmpty && resolvedAvatar != null) {
         updates['avatar_url'] = resolvedAvatar;
       }
-      if (updates.length > 2) {
-        await _supabase.from('profiles').upsert(updates);
+      // Persist the profile cache before rendering; the optional profile
+      // repair must never delay the visible account screen.
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('flumea_profile_name_${user.id}', resolvedName);
+      if (resolvedAvatar != null && resolvedAvatar.isNotEmpty) {
+        await prefs.setString('flumea_profile_avatar_${user.id}', resolvedAvatar);
       }
 
       if (!mounted) return;
-
       setState(() {
         _fullName = resolvedName;
         _avatarUrl = resolvedAvatar;
         _loading = false;
       });
+
+      if (updates.length > 2) {
+        unawaited(_supabase.from('profiles').upsert(updates).then<void>(
+          (_) {},
+          onError: (Object error, StackTrace stackTrace) {
+            debugPrint('FLUMEA profile repair error: $error');
+          },
+        ));
+      }
     } catch (_) {
       if (mounted) setState(() => _loading = false);
     }
