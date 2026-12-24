@@ -22,7 +22,7 @@ class LanguageScreen extends StatelessWidget {
         builder: (context, locale, _) => ListView.separated(
           padding: const EdgeInsets.all(16),
           itemCount: FlumeaLanguageController.languages.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 8),
+          separatorBuilder: (_, index) => const SizedBox(height: 8),
           itemBuilder: (context, index) {
             final language = FlumeaLanguageController.languages[index];
             final selected = locale.languageCode == language.code;
