@@ -27,19 +27,28 @@ class TaskService {
 
   String? get _userId => _client.auth.currentUser?.id;
 
-  Future<List<Map<String, dynamic>>> getTasks() async {
+  Future<List<Map<String, dynamic>>> getTasks({
+    DateTime? dueDate,
+  }) async {
     final userId = _userId;
 
     if (userId == null) {
       throw Exception(_taskServiceMessage('login_required'));
     }
 
-    final response = await _client
+    var query = _client
         .from('tasks')
-        .select()
-        .eq('user_id', userId)
-        .order('created_at', ascending: true);
+        .select('id,title,description,completed,due_date,time,tag,emoji,color')
+        .eq('user_id', userId);
 
+    if (dueDate != null) {
+      final dateKey =
+          '${dueDate.year}-${dueDate.month.toString().padLeft(2, '0')}-${dueDate.day.toString().padLeft(2, '0')}';
+      // Fetch only the selected day's tasks plus legacy rows without a date.
+      query = query.or('due_date.eq.$dateKey,due_date.is.null');
+    }
+
+    final response = await query.order('created_at', ascending: true);
     return List<Map<String, dynamic>>.from(response);
   }
 
