@@ -65,6 +65,23 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
 
+    // Restore the profile immediately from local cache so the header does not
+    // wait for the network request to finish.
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final cachedName = prefs.getString('flumea_profile_name_${user.id}') ?? '';
+      final cachedAvatar = prefs.getString('flumea_profile_avatar_${user.id}');
+      if (mounted && (cachedName.isNotEmpty || (cachedAvatar?.isNotEmpty ?? false))) {
+        setState(() {
+          _profileName = cachedName;
+          _profileAvatarUrl = cachedAvatar;
+          _loading = false;
+        });
+      }
+    } catch (e) {
+      debugPrint('FLUMEA profile cache read error: $e');
+    }
+
     List<Map<String, dynamic>> tasks = [];
     List<Map<String, dynamic>> habits = [];
     final completedMap = <String, bool>{};
@@ -91,6 +108,20 @@ class _HomeScreenState extends State<HomeScreen> {
               .maybeSingle();
           profileName = profile?['full_name']?.toString().trim() ?? '';
           profileAvatarUrl = profile?['avatar_url']?.toString();
+          if (mounted) {
+            setState(() {
+              _profileName = profileName;
+              _profileAvatarUrl = profileAvatarUrl;
+              _loading = false;
+            });
+          }
+          final prefs = await SharedPreferences.getInstance();
+          if (profileName.isNotEmpty) {
+            await prefs.setString('flumea_profile_name_${user.id}', profileName);
+          }
+          if (profileAvatarUrl != null && profileAvatarUrl!.trim().isNotEmpty) {
+            await prefs.setString('flumea_profile_avatar_${user.id}', profileAvatarUrl!.trim());
+          }
         } catch (e) {
           debugPrint('FLUMEA profile load error: $e');
         }
