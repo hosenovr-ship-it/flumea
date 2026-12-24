@@ -1493,12 +1493,15 @@ class _PlanScreenState extends State<PlanScreen> {
     );
 
     return Container(
-      padding:
-          EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 14,
+      margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+      decoration: BoxDecoration(
+        color: completed ? _habitDone : _habitUndone,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(
+          color: completed ? _habitDoneBorder : _habitUndoneBorder,
+        ),
       ),
-      decoration: const BoxDecoration(),
       child: Row(
         children: [
           GestureDetector(
