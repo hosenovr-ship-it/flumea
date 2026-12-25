@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -6,7 +8,6 @@ import 'services/flumea_notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'flumea_localizations.dart';
 import 'language_controller.dart';
-import 'flumea_navigation_controller.dart';
 
 class ProgressScreen extends StatefulWidget {
   const ProgressScreen({super.key});
@@ -25,7 +26,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   final SupabaseClient _supabase = Supabase.instance.client;
   int _selectedPeriod = 0;
   bool _loading = true;
-  int _loadRequestId = 0;
+  bool _hasLoadedProgress = false;
   String? _error;
   _ProgressData _data = _ProgressData.empty();
   List<double> _weekTrendValues = const <double>[];
@@ -40,32 +41,17 @@ class _ProgressScreenState extends State<ProgressScreen> {
   @override
   void initState() {
     super.initState();
-    FlumeaNavigationController.dataVersion.addListener(_handleSharedDataChange);
     _loadProgress();
   }
 
-  @override
-  void dispose() {
-    FlumeaNavigationController.dataVersion.removeListener(_handleSharedDataChange);
-    super.dispose();
-  }
-
-  void _handleSharedDataChange() {
+  Future<void> _loadProgress() async {
     if (!mounted) return;
-    // Refresh Progress from the latest task/habit state without showing a
-    // blocking loader or clearing the currently visible statistics.
-    _loadProgress(showLoading: false);
-  }
-
-  Future<void> _loadProgress({bool showLoading = true}) async {
-    if (!mounted) return;
-    final requestId = ++_loadRequestId;
-    if (showLoading) {
-      setState(() {
-        _loading = true;
-        _error = null;
-      });
-    }
+    setState(() {
+      // Keep the last visible snapshot on screen during a manual/background
+      // refresh; show the loader only on the very first uncached visit.
+      _loading = !_hasLoadedProgress;
+      _error = null;
+    });
 
     try {
       final user = _supabase.auth.currentUser;
@@ -79,111 +65,118 @@ class _ProgressScreenState extends State<ProgressScreen> {
         return;
       }
 
-      // نحمّل كل جدول بشكل مستقل حتى لا تتعطل صفحة التقدم بالكامل
-      // إذا كان أحد الجداول فارغًا أو كانت سياساته مختلفة.
-      final habits = await _safeSelect(
-        table: 'habits',
-        columns: 'id, name, created_at, completed, user_id',
-        userId: user.id,
-      );
-
-      final habitLogs = await _safeSelect(
-        table: 'habit_logs',
-        columns: 'id, habit_id, completed_date, completed, created_at, user_id',
-        userId: user.id,
-      );
-
-      // The Plan/Home screens also persist daily habit state locally. Merge
-      // those daily records into the progress history so the chart and counts
-      // reflect completed habits even when a habit_logs write was unavailable.
+      // Restore the latest same-day snapshot first so returning users see
+      // their progress immediately while fresh data is fetched in background.
       final prefs = await SharedPreferences.getInstance();
-      final localPrefix = 'flumea_habit_done_${user.id}_';
-      final todayDate = _dateOnly(DateTime.now());
-      final todayKey = _dateKey(todayDate);
+      final cacheKey = 'flumea_progress_cache_${user.id}_${FlumeaLanguageController.languageCode}_${_dateKey(_dateOnly(DateTime.now()))}';
+      final cachedSnapshot = prefs.getString(cacheKey);
+      if (cachedSnapshot != null) {
+        try {
+          final cached = jsonDecode(cachedSnapshot) as Map<String, dynamic>;
+          final cachedData = _progressDataFromJson(cached['data'] as Map<String, dynamic>);
+          if (mounted) {
+            setState(() {
+              _data = cachedData;
+              _weekTrendValues = _doubleList(cached['weekTrendValues']);
+              _weekTrendLabels = _stringList(cached['weekTrendLabels']);
+              _monthTrendValues = _doubleList(cached['monthTrendValues']);
+              _monthTrendLabels = _stringList(cached['monthTrendLabels']);
+              _weekTaskValues = _doubleList(cached['weekTaskValues']);
+              _weekTaskLabels = _stringList(cached['weekTaskLabels']);
+              _monthTaskValues = _doubleList(cached['monthTaskValues']);
+              _monthTaskLabels = _stringList(cached['monthTaskLabels']);
+              _loading = false;
+              _hasLoadedProgress = true;
+            });
+          }
+        } catch (cacheError) {
+          debugPrint('FLUMEA progress cache ignored: $cacheError');
+        }
+      }
 
-      // حالة اليوم في الخطة محفوظة محليًا لكل عادة. اعتبرها المصدر
-      // النهائي لليوم الحالي حتى لا تُظهر سجلات Supabase القديمة عادةً
-      // مكتملة بعد أن ألغى المستخدم تحديدها في صفحة الخطة.
+      // Load independent Supabase tables and local preferences together.
+      // The previous sequential requests added one full network round-trip
+      // for every table, which made this page noticeably slower to open.
+      final results = await Future.wait<dynamic>([
+        _safeSelect(
+          table: 'habits',
+          columns: 'id, name, created_at, completed, user_id',
+          userId: user.id,
+        ),
+        _safeSelect(
+          table: 'habit_logs',
+          columns: 'id, habit_id, completed_date, completed, created_at, user_id',
+          userId: user.id,
+        ),
+        _safeSelect(
+          table: 'tasks',
+          columns: 'id, title, completed, due_date, created_at, user_id, tag',
+          userId: user.id,
+        ),
+        _safeSelect(
+          table: 'goals',
+          columns: 'id, title, description, target_date, completed, created_at, user_id',
+          userId: user.id,
+        ),
+      ]);
+
+      final habits = results[0] as List<Map<String, dynamic>>;
+      final habitLogs = results[1] as List<Map<String, dynamic>>;
+      final tasks = results[2] as List<Map<String, dynamic>>;
+      final goals = results[3] as List<Map<String, dynamic>>;
+
+      // Merge locally saved daily states in one pass. Using a keyed override
+      // map avoids repeatedly scanning the complete history for each record.
+      final localPrefix = 'flumea_habit_done_${user.id}_';
+      final todayKey = _dateKey(_dateOnly(DateTime.now()));
       final todayLocalStates = <String, bool>{};
+      final localOverrides = <String, bool>{};
+      final localKeyPattern = RegExp(r'^(.+)_([0-9]{4}-[0-9]{2}-[0-9]{2})$');
+
       for (final habit in habits) {
         final habitId = habit['id']?.toString();
         if (habitId == null || habitId.isEmpty) continue;
-        final key = '$localPrefix${habitId}_$todayKey';
-        final localValue = prefs.getBool(key) ?? false;
+        final localValue = prefs.getBool('$localPrefix${habitId}_$todayKey') ?? false;
         todayLocalStates[habitId] = localValue;
         habit['completed'] = localValue;
+        localOverrides['$habitId|$todayKey'] = localValue;
       }
 
-      // احتفظ بسجلات الأيام السابقة، لكن أعد بناء سجلات اليوم من الحالة
-      // نفسها التي تعرضها الخطة. هذا يمنع اختلاف العدادات والرسم بين الصفحتين.
-      habitLogs.removeWhere((log) {
-        final habitId = log['habit_id']?.toString();
-        final logDate = _readDate(log['completed_date']) ??
-            _readDate(log['created_at']);
-        return habitId != null &&
-            todayLocalStates.containsKey(habitId) &&
-            logDate != null &&
-            _dateKey(logDate) == todayKey;
-      });
-
-      for (final entry in todayLocalStates.entries) {
-        if (!entry.value) continue;
-        habitLogs.add({
-          'id': 'local_${entry.key}_$todayKey',
-          'habit_id': entry.key,
-          'completed_date': todayKey,
-          'completed': true,
-          'created_at': todayKey,
-          'user_id': user.id,
-        });
-      }
-
-      // أضف السجلات المحلية التاريخية أيضًا؛ وهي مفيدة إذا تعذر حفظ سجل
-      // اليوم في Supabase، مع احترام قيمة false عند إلغاء عادة في أي يوم.
       for (final key in prefs.getKeys()) {
         if (!key.startsWith(localPrefix)) continue;
         final localValue = prefs.getBool(key);
         if (localValue == null) continue;
-        final suffix = key.substring(localPrefix.length);
-        final match = RegExp(r'^(.+)_([0-9]{4}-[0-9]{2}-[0-9]{2})$')
-            .firstMatch(suffix);
+        final match = localKeyPattern.firstMatch(key.substring(localPrefix.length));
         if (match == null) continue;
         final habitId = match.group(1)!;
         final dateKey = match.group(2)!;
-        if (dateKey == todayKey) continue;
-
-        final localIdentity = '${habitId}_$dateKey';
-        habitLogs.removeWhere((log) {
-          final logHabitId = log['habit_id']?.toString();
-          final logDate = _readDate(log['completed_date']) ??
-              _readDate(log['created_at']);
-          return logHabitId == habitId &&
-              logDate != null &&
-              _dateKey(logDate) == dateKey;
-        });
-        if (localValue) {
-          habitLogs.add({
-            'id': 'local_$localIdentity',
-            'habit_id': habitId,
-            'completed_date': dateKey,
-            'completed': true,
-            'created_at': dateKey,
-            'user_id': user.id,
-          });
-        }
+        localOverrides['$habitId|$dateKey'] = localValue;
       }
 
-      final tasks = await _safeSelect(
-        table: 'tasks',
-        columns: 'id, title, completed, due_date, created_at, user_id, tag',
-        userId: user.id,
-      );
+      DateTime? logDate(Map<String, dynamic> log) =>
+          _readDate(log['completed_date']) ?? _readDate(log['created_at']);
 
-      final goals = await _safeSelect(
-        table: 'goals',
-        columns: 'id, title, description, target_date, completed, created_at, user_id',
-        userId: user.id,
-      );
+      habitLogs.removeWhere((log) {
+        final habitId = log['habit_id']?.toString();
+        final date = logDate(log);
+        return habitId != null && date != null &&
+            localOverrides.containsKey('$habitId|${_dateKey(date)}');
+      });
+
+      for (final entry in localOverrides.entries) {
+        if (!entry.value) continue;
+        final separator = entry.key.lastIndexOf('|');
+        final habitId = entry.key.substring(0, separator);
+        final dateKey = entry.key.substring(separator + 1);
+        habitLogs.add({
+          'id': 'local_${habitId}_$dateKey',
+          'habit_id': habitId,
+          'completed_date': dateKey,
+          'completed': true,
+          'created_at': dateKey,
+          'user_id': user.id,
+        });
+      }
 
       final data = _buildProgressData(
         habits: habits,
@@ -224,7 +217,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         _DateRange(monthStart, monthEnd),
       );
 
-      if (!mounted || requestId != _loadRequestId) return;
+      if (!mounted) return;
       setState(() {
         _data = data;
         _weekTrendValues = weekTrend.values;
@@ -236,17 +229,109 @@ class _ProgressScreenState extends State<ProgressScreen> {
         _monthTaskValues = monthTasksTrend.values;
         _monthTaskLabels = monthTasksTrend.labels;
         _loading = false;
+        _hasLoadedProgress = true;
       });
+
+      // Persist a compact local snapshot for instant rendering on next visit.
+      final snapshot = <String, dynamic>{
+        'data': _progressDataToJson(data),
+        'weekTrendValues': weekTrend.values,
+        'weekTrendLabels': weekTrend.labels,
+        'monthTrendValues': monthTrend.values,
+        'monthTrendLabels': monthTrend.labels,
+        'weekTaskValues': weekTasksTrend.values,
+        'weekTaskLabels': weekTasksTrend.labels,
+        'monthTaskValues': monthTasksTrend.values,
+        'monthTaskLabels': monthTasksTrend.labels,
+      };
+      await prefs.setString(cacheKey, jsonEncode(snapshot));
 
       await _maybeNotifyAchievement(data);
     } catch (e) {
-      if (!mounted || requestId != _loadRequestId) return;
+      if (!mounted) return;
+      final hadUsableSnapshot = _hasLoadedProgress;
       setState(() {
         _loading = false;
-        _data = _ProgressData.empty();
+        _hasLoadedProgress = true;
+        // If the network is temporarily unavailable, keep the cached values
+        // visible instead of replacing a useful page with empty statistics.
+        if (!hadUsableSnapshot) _data = _ProgressData.empty();
         _error = null;
       });
+      debugPrint('FLUMEA progress refresh failed: $e');
     }
+  }
+
+  List<double> _doubleList(dynamic value) => value is List
+      ? value.map((item) => (item as num).toDouble()).toList()
+      : const <double>[];
+
+  List<String> _stringList(dynamic value) => value is List
+      ? value.map((item) => item.toString()).toList()
+      : const <String>[];
+
+  Map<String, dynamic> _progressDataToJson(_ProgressData data) => {
+        'activityDays': data.activityDays,
+        'completedHabitLogs': data.completedHabitLogs,
+        'goalsInProgress': data.goalsInProgress,
+        'dailyRate': data.dailyRate,
+        'chartValues': data.chartValues,
+        'chartNames': data.chartNames,
+        'trendValues': data.trendValues,
+        'trendLabels': data.trendLabels,
+        'periodLabel': data.periodLabel,
+        'improvement': data.improvement,
+        'improvementLabel': data.improvementLabel,
+        'achievements': data.achievements
+            .map((item) => {'title': item.title, 'subtitle': item.subtitle})
+            .toList(),
+        'timeSummary': {
+          'totalTasks': data.timeSummary.totalTasks,
+          'completedTasks': data.timeSummary.completedTasks,
+          'inProgressTasks': data.timeSummary.inProgressTasks,
+          'unfinishedTasks': data.timeSummary.unfinishedTasks,
+          'topTags': data.timeSummary.topTags
+              .map((entry) => {'name': entry.key, 'count': entry.value})
+              .toList(),
+        },
+      };
+
+  _ProgressData _progressDataFromJson(Map<String, dynamic> json) {
+    final achievementItems = (json['achievements'] as List? ?? const [])
+        .whereType<Map>()
+        .map((item) => _AchievementData(
+              Icons.auto_awesome_rounded,
+              green,
+              item['title']?.toString() ?? '',
+              item['subtitle']?.toString() ?? '',
+            ))
+        .toList();
+    final summary = Map<String, dynamic>.from(json['timeSummary'] as Map? ?? const {});
+    final tags = (summary['topTags'] as List? ?? const [])
+        .whereType<Map>()
+        .map((item) => MapEntry(item['name']?.toString() ?? '', (item['count'] as num?)?.toInt() ?? 0))
+        .toList();
+    return _ProgressData(
+      activityDays: (json['activityDays'] as num?)?.toInt() ?? 0,
+      completedHabitLogs: (json['completedHabitLogs'] as num?)?.toInt() ?? 0,
+      goalsInProgress: (json['goalsInProgress'] as num?)?.toInt() ?? 0,
+      dailyRate: (json['dailyRate'] as num?)?.toDouble() ?? 0,
+      chartValues: _doubleList(json['chartValues']),
+      chartNames: _stringList(json['chartNames']),
+      trendValues: _doubleList(json['trendValues']),
+      trendLabels: _stringList(json['trendLabels']),
+      periodLabel: json['periodLabel']?.toString() ?? '',
+      improvement: (json['improvement'] as num?)?.toDouble() ?? 0,
+      improvementLabel: json['improvementLabel']?.toString() ?? '',
+      achievements: achievementItems,
+      timeSummary: _TimeSummary(
+        totalTasks: (summary['totalTasks'] as num?)?.toInt() ?? 0,
+        completedTasks: (summary['completedTasks'] as num?)?.toInt() ?? 0,
+        inProgressTasks: (summary['inProgressTasks'] as num?)?.toInt() ?? 0,
+        unfinishedTasks: (summary['unfinishedTasks'] as num?)?.toInt() ?? 0,
+        topTags: tags,
+      ),
+    );
   }
 
   Future<void> _maybeNotifyAchievement(_ProgressData data) async {
@@ -1035,7 +1120,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     FlumeaLocalizations.of(context).text('progress'),
                     style: TextStyle(
                       color: _primaryText,
-                      fontSize: 27,
+                      fontSize: 26,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -1046,8 +1131,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
               'FLUMEA',
               style: TextStyle(
                 color: _primaryText,
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
                 letterSpacing: 4,
               ),
             ),
