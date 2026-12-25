@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'bottom_navigation.dart';
+import 'flumea_navigation_controller.dart';
 import 'food_tracking_screen.dart';
 import 'services/flumea_notification_service.dart';
 import 'flumea_localizations.dart';
