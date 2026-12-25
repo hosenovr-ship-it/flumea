@@ -65,9 +65,23 @@ class _PlanScreenState extends State<PlanScreen> {
     selectedDay = DateTime.now().weekday % 7;
     _loadTasks();
     _loadHabits();
+    FlumeaNavigationController.dataVersion.addListener(_handleSharedDataChange);
     // _loadHabits updates the daily habit state and then loads active days.
     // Avoid a duplicate active-days request during the initial page load.
     _loadWeeklyGoals();
+  }
+
+  void _handleSharedDataChange() {
+    // Home and Plan keep their own in-memory lists. Refresh only the affected
+    // cached data after a real mutation, not on ordinary tab navigation.
+    _loadTasks();
+    _loadHabits();
+  }
+
+  @override
+  void dispose() {
+    FlumeaNavigationController.dataVersion.removeListener(_handleSharedDataChange);
+    super.dispose();
   }
 
   Future<void> _loadActiveDays() async {
