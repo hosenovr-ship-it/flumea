@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'bottom_navigation.dart';
+import 'flumea_navigation_controller.dart';
 import 'services/task_service.dart';
 import 'services/habit_service.dart';
 import 'services/flumea_notification_service.dart';
