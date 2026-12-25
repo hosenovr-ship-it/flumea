@@ -6,60 +6,27 @@ import 'progress_screen.dart';
 import 'account_screen.dart';
 import 'flumea_navigation_controller.dart';
 
-class FlumeaShell extends StatefulWidget {
+/// Hosts the four primary tabs in one persistent tree.
+/// All tabs are mounted once so their initial data requests can run in parallel;
+/// IndexedStack keeps their State alive while the user switches tabs.
+class FlumeaShell extends StatelessWidget {
   const FlumeaShell({super.key});
 
-  @override
-  State<FlumeaShell> createState() => _FlumeaShellState();
-}
-
-class _FlumeaShellState extends State<FlumeaShell> {
-  late final List<Widget?> _pages = <Widget?>[
-    const HomeScreen(),
-    null,
-    null,
-    null,
+  static const List<Widget> _pages = <Widget>[
+    HomeScreen(),
+    PlanScreen(),
+    ProgressScreen(),
+    AccountScreen(),
   ];
-
-  @override
-  void initState() {
-    super.initState();
-    FlumeaNavigationController.index.addListener(_handleTabChange);
-  }
-
-  void _handleTabChange() {
-    final index = FlumeaNavigationController.index.value;
-    if (_pages[index] == null) {
-      setState(() {
-        switch (index) {
-          case 1: _pages[index] = const PlanScreen(); break;
-          case 2: _pages[index] = const ProgressScreen(); break;
-          case 3: _pages[index] = const AccountScreen(); break;
-        }
-      });
-    } else {
-      setState(() {});
-    }
-  }
-
-  @override
-  void dispose() {
-    FlumeaNavigationController.index.removeListener(_handleTabChange);
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<int>(
       valueListenable: FlumeaNavigationController.index,
       builder: (context, selectedIndex, _) => IndexedStack(
-        index: selectedIndex,
-        children: List<Widget>.generate(
-          _pages.length,
-          (index) => _pages[index] ?? const SizedBox.shrink(),
-        ),
+        index: selectedIndex.clamp(0, _pages.length - 1).toInt(),
+        children: _pages,
       ),
     );
   }
 }
-
