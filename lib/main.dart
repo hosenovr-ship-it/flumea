@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'home_screen.dart';
+import 'bottom_navigation.dart';
 import 'login_screen.dart';
 import 'theme_controller.dart';
 import 'language_controller.dart';
@@ -54,7 +55,7 @@ class _AuthGate extends StatelessWidget {
         final session = snapshot.data?.session ?? auth.currentSession;
 
         if (session != null) {
-          return const HomeScreen();
+          return const FlumeaShell();
         }
 
         return const LoginScreen();
