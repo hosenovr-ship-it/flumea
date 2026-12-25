@@ -30,8 +30,8 @@ class LanguageScreen extends StatelessWidget {
               child: ListTile(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 leading: Container(
-                  width: 54,
-                  height: 40,
+                  width: 64,
+                  height: 44,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(7),
@@ -45,7 +45,7 @@ class LanguageScreen extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   child: CustomPaint(
                     painter: _FlatFlagPainter(language.code),
-                    size: const Size(54, 40),
+                    size: const Size(64, 44),
                   ),
                 ),
                 title: Text(language.nativeName,
@@ -127,7 +127,7 @@ class _FlatFlagPainter extends CustomPainter {
             text: 'الله أكبر',
             style: TextStyle(
               color: Color(0xFF16834A),
-              fontSize: 5.2,
+              fontSize: 6.4,
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -152,7 +152,7 @@ class _FlatFlagPainter extends CustomPainter {
           for (int col = 0; col < count; col++) {
             final x = w * (.035 + col * .067 + (row.isOdd ? .034 : 0));
             final y = h * (.035 + row * .064);
-            canvas.drawCircle(Offset(x, y), .78, p);
+            canvas.drawCircle(Offset(x, y), 1.0, p);
           }
         }
         break;
