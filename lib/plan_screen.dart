@@ -594,6 +594,7 @@ class _PlanScreenState extends State<PlanScreen> {
       }
 
       await _loadActiveDays();
+      FlumeaNavigationController.notifyDataChanged();
 
     } catch (error) {
       if (!mounted) {
@@ -636,6 +637,7 @@ class _PlanScreenState extends State<PlanScreen> {
 
     try {
       await _habitService.deleteHabit(id);
+      FlumeaNavigationController.notifyDataChanged();
     } catch (error) {
       if (!mounted) {
         return;
@@ -692,6 +694,7 @@ class _PlanScreenState extends State<PlanScreen> {
       }
 
       await _loadActiveDays();
+      FlumeaNavigationController.notifyDataChanged();
 
     } catch (error) {
       if (!mounted) {
@@ -732,6 +735,7 @@ class _PlanScreenState extends State<PlanScreen> {
     try {
       await _taskService.deleteTask(id);
       await FlumeaNotificationService.instance.cancelTaskReminder(id);
+      FlumeaNavigationController.notifyDataChanged();
 
       if (!mounted) {
         return;
@@ -2504,6 +2508,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                               });
 
                                               await _loadActiveDays();
+                                              FlumeaNavigationController.notifyDataChanged();
                                               await FlumeaNotificationService.instance
                                                   .scheduleTaskReminder(
                                                 taskId: id,
@@ -2534,6 +2539,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                                 tasks.add(newTask);
                                                 _isSavingTask = false;
                                               });
+                                              FlumeaNavigationController.notifyDataChanged();
                                               await FlumeaNotificationService.instance
                                                   .scheduleTaskReminder(
                                                 taskId: _safeString(newTask['id']),
@@ -3522,6 +3528,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                   });
 
                                   await _loadActiveDays();
+                                  FlumeaNavigationController.notifyDataChanged();
 
                                   if (!mounted) return;
                                   if (!dialogContext.mounted) return;
@@ -3546,6 +3553,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                     habits.add(_habitMap(created));
                                     _isSavingHabit = false;
                                   });
+                                  FlumeaNavigationController.notifyDataChanged();
 
                                   if (!dialogContext.mounted) return;
                                   Navigator.pop(dialogContext);
