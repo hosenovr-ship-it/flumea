@@ -6,6 +6,7 @@ import 'services/flumea_notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'flumea_localizations.dart';
 import 'language_controller.dart';
+import 'flumea_navigation_controller.dart';
 
 class ProgressScreen extends StatefulWidget {
   const ProgressScreen({super.key});
@@ -24,6 +25,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   final SupabaseClient _supabase = Supabase.instance.client;
   int _selectedPeriod = 0;
   bool _loading = true;
+  int _loadRequestId = 0;
   String? _error;
   _ProgressData _data = _ProgressData.empty();
   List<double> _weekTrendValues = const <double>[];
@@ -38,15 +40,32 @@ class _ProgressScreenState extends State<ProgressScreen> {
   @override
   void initState() {
     super.initState();
+    FlumeaNavigationController.dataVersion.addListener(_handleSharedDataChange);
     _loadProgress();
   }
 
-  Future<void> _loadProgress() async {
+  @override
+  void dispose() {
+    FlumeaNavigationController.dataVersion.removeListener(_handleSharedDataChange);
+    super.dispose();
+  }
+
+  void _handleSharedDataChange() {
     if (!mounted) return;
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+    // Refresh Progress from the latest task/habit state without showing a
+    // blocking loader or clearing the currently visible statistics.
+    _loadProgress(showLoading: false);
+  }
+
+  Future<void> _loadProgress({bool showLoading = true}) async {
+    if (!mounted) return;
+    final requestId = ++_loadRequestId;
+    if (showLoading) {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    }
 
     try {
       final user = _supabase.auth.currentUser;
@@ -205,7 +224,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         _DateRange(monthStart, monthEnd),
       );
 
-      if (!mounted) return;
+      if (!mounted || requestId != _loadRequestId) return;
       setState(() {
         _data = data;
         _weekTrendValues = weekTrend.values;
@@ -221,7 +240,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
       await _maybeNotifyAchievement(data);
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || requestId != _loadRequestId) return;
       setState(() {
         _loading = false;
         _data = _ProgressData.empty();
