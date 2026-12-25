@@ -72,7 +72,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final prefs = await SharedPreferences.getInstance();
     final cachedName = prefs.getString('flumea_home_name_${user.id}') ?? '';
     final cachedAvatar = prefs.getString('flumea_home_avatar_${user.id}');
-    if (mounted && (cachedName.isNotEmpty || (cachedAvatar?.isNotEmpty ?? false))) {
+    // Never hold the whole Home page behind a network request.
+    // Render the page immediately from the local cache (or empty defaults),
+    // then let each section fill in as its own request completes.
+    if (mounted) {
       setState(() {
         _profileName = cachedName;
         _profileAvatarUrl = cachedAvatar;
@@ -133,6 +136,9 @@ class _HomeScreenState extends State<HomeScreen> {
             .order('time')
             .limit(50);
         tasks = List<Map<String, dynamic>>.from(response);
+        if (mounted) {
+          setState(() => _tasks = List<Map<String, dynamic>>.from(tasks));
+        }
       } catch (e) {
         debugPrint('FLUMEA tasks load error: $e');
       }
@@ -153,6 +159,14 @@ class _HomeScreenState extends State<HomeScreen> {
           if (id != null && id.isNotEmpty) {
             completedMap[id] = prefs.getBool('flumea_habit_done_${user.id}_${id}_$dateKey') ?? false;
           }
+        }
+        if (mounted) {
+          setState(() {
+            _habits = List<Map<String, dynamic>>.from(habits);
+            _habitCompleted
+              ..clear()
+              ..addAll(completedMap);
+          });
         }
       } catch (e) {
         debugPrint('FLUMEA habits load error: $e');
@@ -176,6 +190,15 @@ class _HomeScreenState extends State<HomeScreen> {
           if (mealCalories.containsKey(meal)) {
             mealCalories[meal] = (mealCalories[meal] ?? 0) + calories;
           }
+        }
+        if (mounted) {
+          setState(() {
+            _foodTotalCalories = foodTotalCalories;
+            _foodSelectedCalories = foodSelectedCalories;
+            _mealCalories
+              ..clear()
+              ..addAll(mealCalories);
+          });
         }
       } catch (e) {
         debugPrint('FLUMEA food logs load error: $e');
