@@ -275,6 +275,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     try {
       await _supabase.from('tasks').update({'completed': newValue}).eq('id', id);
+      // Notify the Plan tab so its in-memory task list reflects this change immediately.
+      FlumeaNavigationController.notifyDataChanged();
       if (newValue) {
         await FlumeaNotificationService.instance.cancelTaskReminder(id);
       } else {
@@ -348,6 +350,10 @@ class _HomeScreenState extends State<HomeScreen> {
       } catch (logError) {
         debugPrint('FLUMEA optional habit log error: $logError');
       }
+
+      // The daily completion is stored locally and in habit_logs; notify Plan
+      // after the write so its cached daily state is refreshed without app restart.
+      FlumeaNavigationController.notifyDataChanged();
 
       await FlumeaNotificationService.instance.syncHabitReminders(
         hasHabits: _habits.isNotEmpty,
