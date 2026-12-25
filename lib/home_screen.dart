@@ -48,9 +48,22 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    // Fetch Home data only when this page is opened. No periodic/background
-    // refresh is registered; pull-to-refresh remains a user action.
+    // Fetch once when the tab is first opened. Keep the page alive in the
+    // main IndexedStack so tab switches do not repeat Supabase requests.
     _loadHomeData();
+    FlumeaNavigationController.dataVersion.addListener(_handleSharedDataChange);
+  }
+
+  void _handleSharedDataChange() {
+    // Another tab changed tasks or habits. Refresh this tab only on an actual
+    // data mutation, never merely because the user navigated between tabs.
+    _loadHomeData();
+  }
+
+  @override
+  void dispose() {
+    FlumeaNavigationController.dataVersion.removeListener(_handleSharedDataChange);
+    super.dispose();
   }
 
   String _today() {
