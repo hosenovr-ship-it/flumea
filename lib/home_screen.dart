@@ -275,8 +275,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
     try {
       await _supabase.from('tasks').update({'completed': newValue}).eq('id', id);
-      // Notify the Plan tab so its in-memory task list reflects this change immediately.
-      FlumeaNavigationController.notifyDataChanged();
       if (newValue) {
         await FlumeaNotificationService.instance.cancelTaskReminder(id);
       } else {
@@ -350,10 +348,6 @@ class _HomeScreenState extends State<HomeScreen> {
       } catch (logError) {
         debugPrint('FLUMEA optional habit log error: $logError');
       }
-
-      // The daily completion is stored locally and in habit_logs; notify Plan
-      // after the write so its cached daily state is refreshed without app restart.
-      FlumeaNavigationController.notifyDataChanged();
 
       await FlumeaNotificationService.instance.syncHabitReminders(
         hasHabits: _habits.isNotEmpty,
@@ -471,33 +465,35 @@ class _HomeScreenState extends State<HomeScreen> {
         Row(
           textDirection: TextDirection.ltr,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                'FLUMEA',
-                style: TextStyle(
-                  color: flumeaColor,
-                  fontSize: 20,
-                  letterSpacing: 4.0,
-                  fontWeight: FontWeight.w700,
-                ),
+            if (!FlumeaLanguageController.isRtl) ...[
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                backgroundImage: avatarUrl != null && avatarUrl.isNotEmpty ? NetworkImage(avatarUrl) : null,
+                child: avatarUrl == null || avatarUrl.isEmpty
+                    ? const Icon(Icons.person_rounded, color: darkBlue, size: 28)
+                    : null,
               ),
-            ),
-            const Spacer(),
-            CircleAvatar(
-              radius: 24,
-              backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-              backgroundImage: avatarUrl != null && avatarUrl.isNotEmpty
-                  ? NetworkImage(avatarUrl)
-                  : null,
-              child: avatarUrl == null || avatarUrl.isEmpty
-                  ? const Icon(
-                      Icons.person_rounded,
-                      color: darkBlue,
-                      size: 28,
-                    )
-                  : null,
-            ),
+              const Spacer(),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
+              ),
+            ] else ...[
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
+              ),
+              const Spacer(),
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                backgroundImage: avatarUrl != null && avatarUrl.isNotEmpty ? NetworkImage(avatarUrl) : null,
+                child: avatarUrl == null || avatarUrl.isEmpty
+                    ? const Icon(Icons.person_rounded, color: darkBlue, size: 28)
+                    : null,
+              ),
+            ],
           ],
         ),
         const SizedBox(height: 10),
