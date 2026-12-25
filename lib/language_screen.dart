@@ -30,8 +30,8 @@ class LanguageScreen extends StatelessWidget {
               child: ListTile(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 leading: Container(
-                  width: 48,
-                  height: 38,
+                  width: 54,
+                  height: 40,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(7),
@@ -45,7 +45,7 @@ class LanguageScreen extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   child: CustomPaint(
                     painter: _FlatFlagPainter(language.code),
-                    size: const Size(48, 38),
+                    size: const Size(54, 40),
                   ),
                 ),
                 title: Text(language.nativeName,
@@ -108,21 +108,53 @@ class _FlatFlagPainter extends CustomPainter {
       case 'ja':
         rect(white, 0, 0, w, h); circle(const Color(0xFFBC002D), Offset(w * .5, h * .5), h * .25); break;
       case 'zh':
-        rect(const Color(0xFFDE2910), 0, 0, w, h); _star(canvas, Offset(w * .22, h * .3), h * .16, gold);
-        _star(canvas, Offset(w * .43, h * .16), h * .055, gold); _star(canvas, Offset(w * .51, h * .32), h * .055, gold);
-        _star(canvas, Offset(w * .51, h * .52), h * .055, gold); _star(canvas, Offset(w * .42, h * .68), h * .055, gold); break;
+        rect(const Color(0xFFDE2910), 0, 0, w, h);
+        _star(canvas, Offset(w * .23, h * .30), h * .19, gold);
+        _star(canvas, Offset(w * .44, h * .15), h * .075, gold);
+        _star(canvas, Offset(w * .53, h * .29), h * .075, gold);
+        _star(canvas, Offset(w * .53, h * .48), h * .075, gold);
+        _star(canvas, Offset(w * .43, h * .63), h * .075, gold);
+        break;
       case 'hi':
         rect(const Color(0xFFFF9933), 0, 0, w, h / 3); rect(white, 0, h / 3, w, h / 3); rect(const Color(0xFF138808), 0, 2 * h / 3, w, h / 3);
         circle(const Color(0xFF000080), Offset(w * .5, h * .5), h * .14); circle(white, Offset(w * .5, h * .5), h * .09); break;
       case 'ar':
-        rect(red, 0, 0, w, h / 3); rect(white, 0, h / 3, w, h / 3); rect(black, 0, 2 * h / 3, w, h / 3);
-        p.color = green; for (int i = 0; i < 3; i++) { canvas.drawRect(Rect.fromLTWH(w * .36, h * (.39 + i * .07), w * .28, h * .025), p); } break;
+        rect(red, 0, 0, w, h / 3);
+        rect(white, 0, h / 3, w, h / 3);
+        rect(black, 0, 2 * h / 3, w, h / 3);
+        final textPainter = TextPainter(
+          text: const TextSpan(
+            text: 'الله أكبر',
+            style: TextStyle(
+              color: Color(0xFF16834A),
+              fontSize: 5.2,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          textDirection: TextDirection.rtl,
+          textAlign: TextAlign.center,
+        )..layout(maxWidth: w * .48);
+        textPainter.paint(
+          canvas,
+          Offset((w - textPainter.width) / 2, (h - textPainter.height) / 2),
+        );
+        break;
       case 'en':
-        rect(const Color(0xFFB22234), 0, 0, w, h);
-        for (int i = 0; i < 7; i++) { rect(white, 0, h * (i * 2 + 1) / 13, w, h / 13); }
-        rect(const Color(0xFF3C3B6E), 0, 0, w * .46, h * .54);
+        // United States flag: all 13 stripes and a correctly proportioned canton.
+        for (int i = 0; i < 13; i++) {
+          rect(i.isEven ? const Color(0xFFB22234) : white,
+              0, h * i / 13, w, h / 13 + .15);
+        }
+        rect(const Color(0xFF3C3B6E), 0, 0, w * .42, h * 7 / 13);
         p.color = white;
-        for (int row = 0; row < 4; row++) { for (int col = 0; col < 5; col++) { canvas.drawCircle(Offset(w * (.05 + col * .085), h * (.07 + row * .13)), 0.7, p); } }
+        for (int row = 0; row < 9; row++) {
+          final count = row.isEven ? 6 : 5;
+          for (int col = 0; col < count; col++) {
+            final x = w * (.035 + col * .067 + (row.isOdd ? .034 : 0));
+            final y = h * (.035 + row * .064);
+            canvas.drawCircle(Offset(x, y), .78, p);
+          }
+        }
         break;
     }
   }
