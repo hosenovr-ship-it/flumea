@@ -5,8 +5,7 @@ class FlumeaLanguage {
   final String code;
   final String name;
   final String nativeName;
-  final String flag;
-  const FlumeaLanguage(this.code, this.name, this.nativeName, this.flag);
+  const FlumeaLanguage(this.code, this.name, this.nativeName);
 
   Locale get locale => Locale.fromSubtags(
         languageCode: code,
@@ -19,17 +18,17 @@ class FlumeaLanguageController {
   static const _manualKey = 'flumea_language_selected_manually';
 
   static const languages = <FlumeaLanguage>[
-    FlumeaLanguage('ar', 'Arabic', 'العربية', '🇮🇶'),
-    FlumeaLanguage('en', 'English', 'English', '🇺🇸'),
-    FlumeaLanguage('es', 'Spanish', 'Español', '🇪🇸'),
-    FlumeaLanguage('fr', 'French', 'Français', '🇫🇷'),
-    FlumeaLanguage('de', 'German', 'Deutsch', '🇩🇪'),
-    FlumeaLanguage('tr', 'Turkish', 'Türkçe', '🇹🇷'),
-    FlumeaLanguage('pt', 'Portuguese', 'Português', '🇵🇹'),
-    FlumeaLanguage('zh', 'Chinese (Simplified)', '简体中文', '🇨🇳'),
-    FlumeaLanguage('hi', 'Hindi', 'हिन्दी', '🇮🇳'),
-    FlumeaLanguage('ja', 'Japanese', '日本語', '🇯🇵'),
-    FlumeaLanguage('ru', 'Russian', 'Русский', '🇷🇺'),
+    FlumeaLanguage('ar', 'Arabic', 'العربية'),
+    FlumeaLanguage('en', 'English', 'English'),
+    FlumeaLanguage('es', 'Spanish', 'Español'),
+    FlumeaLanguage('fr', 'French', 'Français'),
+    FlumeaLanguage('de', 'German', 'Deutsch'),
+    FlumeaLanguage('tr', 'Turkish', 'Türkçe'),
+    FlumeaLanguage('pt', 'Portuguese', 'Português'),
+    FlumeaLanguage('zh', 'Chinese (Simplified)', '简体中文'),
+    FlumeaLanguage('hi', 'Hindi', 'हिन्दी'),
+    FlumeaLanguage('ja', 'Japanese', '日本語'),
+    FlumeaLanguage('ru', 'Russian', 'Русский'),
   ];
 
   static final ValueNotifier<Locale> locale = ValueNotifier(const Locale('ar'));
