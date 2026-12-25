@@ -1008,7 +1008,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 SizedBox(
                   height: 74,
                   child: Row(
-                    textDirection: TextDirection.ltr,
+                    textDirection: FlumeaLanguageController.isRtl ? TextDirection.ltr : TextDirection.rtl,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
@@ -1024,15 +1024,15 @@ class _AccountScreenState extends State<AccountScreen> {
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                          crossAxisAlignment: FlumeaLanguageController.isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                           children: [
                             SizedBox(
                               width: double.infinity,
                               child: Text(
                                 _t('account'),
-                                textAlign: TextAlign.right,
+                                textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                                 style: TextStyle(
-                                  fontSize: 27,
+                                  fontSize: 26,
                                   height: 1.05,
                                   fontWeight: FontWeight.bold,
                                   color: isDark
@@ -1046,7 +1046,7 @@ class _AccountScreenState extends State<AccountScreen> {
                               width: double.infinity,
                               child: Text(
                                 _t('إدارة حسابك وتخصيص تجربتك'),
-                                textAlign: TextAlign.right,
+                                textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                                 style: TextStyle(
                                   fontSize: 14.4,
                                   color: isDark
@@ -1234,7 +1234,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         return _settingRow(
                           icon: Icons.language,
                           title: _t('language'),
-                          subtitle: '${language.flag} ${language.nativeName}',
+                          subtitle: language.nativeName,
                           color: blue,
                           onTap: () {
                             Navigator.of(context).push(
