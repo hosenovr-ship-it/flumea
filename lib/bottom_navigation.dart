@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'home_screen.dart';
-import 'plan_screen.dart';
-import 'progress_screen.dart';
-import 'account_screen.dart';
 import 'flumea_localizations.dart';
 import 'language_controller.dart';
+import 'flumea_navigation_controller.dart';
 
 class FlumeaBottomNavigation extends StatelessWidget {
   final int selectedIndex;
@@ -17,38 +14,9 @@ class FlumeaBottomNavigation extends StatelessWidget {
 
   void _navigate(BuildContext context, int index) {
     if (index == selectedIndex) return;
-
-    Widget page;
-
-    switch (index) {
-      case 0:
-        page = const HomeScreen();
-        break;
-      case 1:
-        page = const PlanScreen();
-        break;
-      case 2:
-        page = const ProgressScreen();
-        break;
-      case 3:
-        page = const AccountScreen();
-        break;
-      default:
-        return;
-    }
-
-    Navigator.pushReplacement(
-      context,
-      PageRouteBuilder<void>(
-        pageBuilder: (context, animation, secondaryAnimation) => page,
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          // Switch pages immediately, without the default sliding animation.
-          return child;
-        },
-      ),
-    );
+    // Switch the already-mounted tab instead of pushing a new route.
+    // This preserves each page's State and prevents repeated Supabase loads.
+    FlumeaNavigationController.index.value = index;
   }
 
   @override
