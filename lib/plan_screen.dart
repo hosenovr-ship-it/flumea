@@ -65,23 +65,9 @@ class _PlanScreenState extends State<PlanScreen> {
     selectedDay = DateTime.now().weekday % 7;
     _loadTasks();
     _loadHabits();
-    FlumeaNavigationController.dataVersion.addListener(_handleSharedDataChange);
     // _loadHabits updates the daily habit state and then loads active days.
     // Avoid a duplicate active-days request during the initial page load.
     _loadWeeklyGoals();
-  }
-
-  void _handleSharedDataChange() {
-    // Home and Plan keep their own in-memory lists. Refresh only the affected
-    // cached data after a real mutation, not on ordinary tab navigation.
-    _loadTasks();
-    _loadHabits();
-  }
-
-  @override
-  void dispose() {
-    FlumeaNavigationController.dataVersion.removeListener(_handleSharedDataChange);
-    super.dispose();
   }
 
   Future<void> _loadActiveDays() async {
@@ -653,6 +639,12 @@ class _PlanScreenState extends State<PlanScreen> {
     try {
       await _habitService.deleteHabit(id);
       FlumeaNavigationController.notifyDataChanged();
+      if (mounted) {
+        FlumeaNotificationService.showTopMessage(
+          context,
+          FlumeaLocalizations.of(context).text('تم حذف العادة'),
+        );
+      }
     } catch (error) {
       if (!mounted) {
         return;
@@ -662,7 +654,7 @@ class _PlanScreenState extends State<PlanScreen> {
         habits.insert(index, removedHabit);
       });
 
-      FlumeaNotificationService.showTopMessage(context, 'تعذر حذف العادة: $error');
+      FlumeaNotificationService.showTopMessage(context, FlumeaLocalizations.of(context).text('تعذر حذف العادة') + ': $error');
     }
   }
 
@@ -756,7 +748,7 @@ class _PlanScreenState extends State<PlanScreen> {
         return;
       }
 
-      FlumeaNotificationService.showTopMessage(context, 'تم حذف المهمة');
+      FlumeaNotificationService.showTopMessage(context, FlumeaLocalizations.of(context).text('تم حذف المهمة'));
     } catch (error) {
       if (!mounted) {
         return;
@@ -769,7 +761,7 @@ class _PlanScreenState extends State<PlanScreen> {
         );
       });
 
-      FlumeaNotificationService.showTopMessage(context, 'تعذر حذف المهمة: $error');
+      FlumeaNotificationService.showTopMessage(context, FlumeaLocalizations.of(context).text('تعذر حذف المهمة') + ': $error');
     }
   }
 
@@ -863,7 +855,7 @@ class _PlanScreenState extends State<PlanScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: FlumeaLanguageController.isRtl ? CrossAxisAlignment.start : CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -871,9 +863,9 @@ class _PlanScreenState extends State<PlanScreen> {
               children: [
                 Text(
                   FlumeaLocalizations.of(context).text('plan_title'),
-                  textAlign: TextAlign.right,
+                  textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                   style: TextStyle(
-                    fontSize: 27,
+                    fontSize: 26,
                     fontWeight: FontWeight.w800,
                     color: navy,
                   ),
@@ -889,7 +881,7 @@ class _PlanScreenState extends State<PlanScreen> {
             const SizedBox(height: 4),
             Text(
               FlumeaLocalizations.of(context).text('plan_subtitle'),
-              textAlign: TextAlign.right,
+              textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
               style: TextStyle(
                 fontSize: 14.4,
                 color: _subtle,
@@ -904,8 +896,8 @@ class _PlanScreenState extends State<PlanScreen> {
             'FLUMEA',
             style: TextStyle(
               color: navy,
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
               letterSpacing: 4,
             ),
           ),
@@ -2453,7 +2445,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                               nameController.text.trim();
 
                                           if (name.isEmpty) {
-                                            FlumeaNotificationService.showTopMessage(context, 'اكتب اسم المهمة أولاً');
+                                            FlumeaNotificationService.showTopMessage(context, FlumeaLocalizations.of(context).text('اكتب اسم المهمة أولاً'));
                                             return;
                                           }
 
@@ -2539,7 +2531,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                               if (!mounted) return;
                                               FlumeaNotificationService.showTopMessage(
                                                 context,
-                                                'تم تحديث المهمة وإعادتها بنجاح ✅',
+                                                FlumeaLocalizations.of(context).text('تم تحديث المهمة وإعادتها بنجاح ✅'),
                                               );
                                             } else {
                                               final newTask = await _insertTaskWithRetry(
@@ -2568,7 +2560,7 @@ class _PlanScreenState extends State<PlanScreen> {
 
                                               FlumeaNotificationService.showTopMessage(
                                                 context,
-                                                'تم حفظ المهمة بنجاح ✅',
+                                                FlumeaLocalizations.of(context).text('تم حفظ المهمة بنجاح ✅'),
                                               );
 
                                             }
@@ -2582,8 +2574,8 @@ class _PlanScreenState extends State<PlanScreen> {
                                             });
 
                                             final message = _isTemporaryConnectionError(error)
-                                                ? 'تعذر الاتصال بالخادم مؤقتاً. لم تُحفظ المهمة بعد؛ تحقق من الاتصال وحاول مجدداً.'
-                                                : 'تعذر حفظ المهمة. تحقق من بيانات المهمة وحاول مرة أخرى.';
+                                                ? FlumeaLocalizations.of(context).text('تعذر الاتصال بالخادم مؤقتاً. لم تُحفظ المهمة بعد؛ تحقق من الاتصال وحاول مجدداً.')
+                                                : FlumeaLocalizations.of(context).text('تعذر حفظ المهمة. تحقق من بيانات المهمة وحاول مرة أخرى.');
                                             FlumeaNotificationService.showTopMessage(context, message);
                                           }
                                         },
@@ -3552,7 +3544,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                   if (!mounted) return;
                                   FlumeaNotificationService.showTopMessage(
                                     context,
-                                    'تم تحديث العادة وإعادتها بنجاح ✅',
+                                    FlumeaLocalizations.of(context).text('تم تحديث العادة وإعادتها بنجاح ✅'),
                                   );
                                 } else {
                                   final created =
@@ -3577,7 +3569,7 @@ class _PlanScreenState extends State<PlanScreen> {
 
                                   FlumeaNotificationService.showTopMessage(
                                     context,
-                                    'تم حفظ العادة بنجاح ✅',
+                                    FlumeaLocalizations.of(context).text('تم حفظ العادة بنجاح ✅'),
                                   );
 
                                 }
@@ -3590,7 +3582,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                   _isSavingHabit = false;
                                 });
 
-                                FlumeaNotificationService.showTopMessage(context, 'تعذر حفظ العادة: $error');
+                                FlumeaNotificationService.showTopMessage(context, FlumeaLocalizations.of(context).text('تعذر حفظ العادة') + ': $error');
                               }
                             },
                       style: ElevatedButton.styleFrom(
