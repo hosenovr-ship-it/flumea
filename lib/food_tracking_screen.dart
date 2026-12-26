@@ -383,6 +383,8 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
         appBar: AppBar(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           elevation: 0,
+          scrolledUnderElevation: 0,
+          toolbarHeight: kToolbarHeight,
           leading: IconButton(
             icon: Icon(Icons.arrow_forward_ios, color: Theme.of(context).colorScheme.onSurface),
             onPressed: () => Navigator.pop(context),
