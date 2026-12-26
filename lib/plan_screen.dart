@@ -865,7 +865,7 @@ class _PlanScreenState extends State<PlanScreen> {
                   FlumeaLocalizations.of(context).text('plan_title'),
                   textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                   style: TextStyle(
-                    fontSize: 26,
+                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 23 : 26,
                     fontWeight: FontWeight.w800,
                     color: navy,
                   ),
@@ -896,7 +896,7 @@ class _PlanScreenState extends State<PlanScreen> {
             'FLUMEA',
             style: TextStyle(
               color: navy,
-              fontSize: 20,
+              fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20,
               fontWeight: FontWeight.w700,
               letterSpacing: 4,
             ),
@@ -2090,7 +2090,13 @@ class _PlanScreenState extends State<PlanScreen> {
       context: context,
       barrierColor: Colors.black54,
       builder: (dialogContext) {
-        return Directionality(
+        return MediaQuery(
+          data: MediaQuery.of(dialogContext).copyWith(
+            textScaler: TextScaler.linear(
+              MediaQuery.sizeOf(dialogContext).width < 600 ? 0.84 : 1.0,
+            ),
+          ),
+          child: Directionality(
           textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: Dialog(
             backgroundColor: Colors.transparent,
@@ -2102,8 +2108,10 @@ class _PlanScreenState extends State<PlanScreen> {
               builder: (dialogContext, setDialogState) {
                 return ConstrainedBox(
                   constraints: const BoxConstraints(
-                    maxWidth: 520,
-                    maxHeight: 760,
+                    maxWidth: MediaQuery.sizeOf(dialogContext).width < 600 ? 440 : 520,
+                    maxHeight: MediaQuery.sizeOf(dialogContext).width < 600
+                        ? MediaQuery.sizeOf(dialogContext).height * 0.78
+                        : 760,
                   ),
                   child: Container(
                     decoration: BoxDecoration(
@@ -2604,7 +2612,7 @@ class _PlanScreenState extends State<PlanScreen> {
               },
             ),
           ),
-        );
+        ));
       },
     );
   }
@@ -3026,9 +3034,19 @@ class _PlanScreenState extends State<PlanScreen> {
       context: context,
       barrierColor: Colors.black54,
       builder: (dialogContext) {
-        return Directionality(
+        return MediaQuery(
+          data: MediaQuery.of(dialogContext).copyWith(
+            textScaler: TextScaler.linear(
+              MediaQuery.sizeOf(dialogContext).width < 600 ? 0.84 : 1.0,
+            ),
+          ),
+          child: Directionality(
           textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: AlertDialog(
+            insetPadding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.sizeOf(dialogContext).width < 600 ? 30 : 40,
+              vertical: 24,
+            ),
             backgroundColor: _surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(26),
@@ -3141,7 +3159,7 @@ class _PlanScreenState extends State<PlanScreen> {
               ),
             ],
           ),
-        );
+        ));
       },
     );
   }
@@ -3419,9 +3437,19 @@ class _PlanScreenState extends State<PlanScreen> {
     showDialog(
       context: context,
       builder: (dialogContext) {
-        return Directionality(
+        return MediaQuery(
+          data: MediaQuery.of(dialogContext).copyWith(
+            textScaler: TextScaler.linear(
+              MediaQuery.sizeOf(dialogContext).width < 600 ? 0.84 : 1.0,
+            ),
+          ),
+          child: Directionality(
           textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: AlertDialog(
+            insetPadding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.sizeOf(dialogContext).width < 600 ? 30 : 40,
+              vertical: 24,
+            ),
             backgroundColor: _surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(28),
@@ -3595,7 +3623,7 @@ class _PlanScreenState extends State<PlanScreen> {
               ),
             ],
           ),
-        );
+        ));
       },
     );
   }
