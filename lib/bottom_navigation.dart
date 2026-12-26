@@ -123,7 +123,7 @@ class _NavItem extends StatelessWidget {
       child: Center(
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(
+          padding: EdgeInsets.symmetric(
             horizontal: MediaQuery.sizeOf(context).width < 600 ? 10 : 18,
             vertical: MediaQuery.sizeOf(context).width < 600 ? 6 : 7,
           ),
