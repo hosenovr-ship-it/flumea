@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'bottom_navigation.dart';
+import 'flumea_navigation_controller.dart';
 import 'services/flumea_notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'flumea_localizations.dart';
@@ -27,6 +28,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   int _selectedPeriod = 0;
   bool _loading = true;
   bool _hasLoadedProgress = false;
+  bool _refreshInFlight = false;
   String? _error;
   _ProgressData _data = _ProgressData.empty();
   List<double> _weekTrendValues = const <double>[];
@@ -41,17 +43,30 @@ class _ProgressScreenState extends State<ProgressScreen> {
   @override
   void initState() {
     super.initState();
+    FlumeaNavigationController.dataVersion.addListener(_handleSharedDataChange);
     _loadProgress();
   }
 
+  void _handleSharedDataChange() {
+    // Refresh progress only after a real task/habit/goal mutation.
+    // Keep the currently rendered snapshot visible while the refresh runs.
+    _loadProgress();
+  }
+
+  @override
+  void dispose() {
+    FlumeaNavigationController.dataVersion.removeListener(_handleSharedDataChange);
+    super.dispose();
+  }
+
   Future<void> _loadProgress() async {
-    if (!mounted) return;
-    setState(() {
-      // Keep the last visible snapshot on screen during a manual/background
-      // refresh; show the loader only on the very first uncached visit.
-      _loading = !_hasLoadedProgress;
-      _error = null;
-    });
+    if (!mounted || _refreshInFlight) return;
+    _refreshInFlight = true;
+    // Never block the page with a full-screen spinner. Cached/current values
+    // remain visible while Supabase refreshes in the background.
+    if (_loading) {
+      setState(() => _loading = false);
+    }
 
     try {
       final user = _supabase.auth.currentUser;
@@ -68,8 +83,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
       // Restore the latest same-day snapshot first so returning users see
       // their progress immediately while fresh data is fetched in background.
       final prefs = await SharedPreferences.getInstance();
-      final cacheKey = 'flumea_progress_cache_${user.id}_${FlumeaLanguageController.languageCode}_${_dateKey(_dateOnly(DateTime.now()))}';
-      final cachedSnapshot = prefs.getString(cacheKey);
+      final cacheKey = 'flumea_progress_cache_${user.id}_${_dateKey(_dateOnly(DateTime.now()))}';
+      final cachedSnapshot = prefs.getString(cacheKey) ??
+          prefs.getString('flumea_progress_cache_${user.id}_${FlumeaLanguageController.languageCode}_${_dateKey(_dateOnly(DateTime.now()))}');
       if (cachedSnapshot != null) {
         try {
           final cached = jsonDecode(cachedSnapshot) as Map<String, dynamic>;
@@ -259,6 +275,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
         _error = null;
       });
       debugPrint('FLUMEA progress refresh failed: $e');
+    } finally {
+      _refreshInFlight = false;
     }
   }
 
