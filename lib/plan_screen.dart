@@ -865,7 +865,7 @@ class _PlanScreenState extends State<PlanScreen> {
                   FlumeaLocalizations.of(context).text('plan_title'),
                   textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                   style: TextStyle(
-                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 23 : 26,
+                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 19 : 26,
                     fontWeight: FontWeight.w800,
                     color: navy,
                   ),
@@ -896,7 +896,7 @@ class _PlanScreenState extends State<PlanScreen> {
             'FLUMEA',
             style: TextStyle(
               color: navy,
-              fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20,
+              fontSize: MediaQuery.sizeOf(context).width < 600 ? 15 : 20,
               fontWeight: FontWeight.w700,
               letterSpacing: 4,
             ),
@@ -2093,7 +2093,7 @@ class _PlanScreenState extends State<PlanScreen> {
         return MediaQuery(
           data: MediaQuery.of(dialogContext).copyWith(
             textScaler: TextScaler.linear(
-              MediaQuery.sizeOf(dialogContext).width < 600 ? 0.84 : 1.0,
+              MediaQuery.sizeOf(dialogContext).width < 600 ? 0.72 : 1.0,
             ),
           ),
           child: Directionality(
@@ -2101,14 +2101,14 @@ class _PlanScreenState extends State<PlanScreen> {
           child: Dialog(
             backgroundColor: Colors.transparent,
             insetPadding: EdgeInsets.symmetric(
-              horizontal: 18,
+              horizontal: MediaQuery.sizeOf(dialogContext).width < 600 ? 30 : 18,
               vertical: 24,
             ),
             child: StatefulBuilder(
               builder: (dialogContext, setDialogState) {
                 return ConstrainedBox(
                   constraints: BoxConstraints(
-                    maxWidth: MediaQuery.sizeOf(dialogContext).width < 600 ? 440 : 520,
+                    maxWidth: MediaQuery.sizeOf(dialogContext).width < 600 ? 350 : 520,
                     maxHeight: MediaQuery.sizeOf(dialogContext).width < 600
                         ? MediaQuery.sizeOf(dialogContext).height * 0.78
                         : 760,
@@ -2127,7 +2127,7 @@ class _PlanScreenState extends State<PlanScreen> {
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: SingleChildScrollView(
-                      padding: EdgeInsets.fromLTRB(18, 18, 18, 18),
+                      padding: EdgeInsets.fromLTRB(14, 14, 14, 14),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -2146,7 +2146,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                         textAlign: TextAlign.right,
                                         style: TextStyle(
                                           color: navy,
-                                          fontSize: 22.5,
+                                          fontSize: 19,
                                           fontWeight: FontWeight.w800,
                                           height: 1.2,
                                         ),
@@ -3037,14 +3037,14 @@ class _PlanScreenState extends State<PlanScreen> {
         return MediaQuery(
           data: MediaQuery.of(dialogContext).copyWith(
             textScaler: TextScaler.linear(
-              MediaQuery.sizeOf(dialogContext).width < 600 ? 0.84 : 1.0,
+              MediaQuery.sizeOf(dialogContext).width < 600 ? 0.72 : 1.0,
             ),
           ),
           child: Directionality(
           textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: AlertDialog(
             insetPadding: EdgeInsets.symmetric(
-              horizontal: MediaQuery.sizeOf(dialogContext).width < 600 ? 30 : 40,
+              horizontal: MediaQuery.sizeOf(dialogContext).width < 600 ? 48 : 40,
               vertical: 24,
             ),
             backgroundColor: _surface,
@@ -3440,14 +3440,14 @@ class _PlanScreenState extends State<PlanScreen> {
         return MediaQuery(
           data: MediaQuery.of(dialogContext).copyWith(
             textScaler: TextScaler.linear(
-              MediaQuery.sizeOf(dialogContext).width < 600 ? 0.84 : 1.0,
+              MediaQuery.sizeOf(dialogContext).width < 600 ? 0.72 : 1.0,
             ),
           ),
           child: Directionality(
           textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: AlertDialog(
             insetPadding: EdgeInsets.symmetric(
-              horizontal: MediaQuery.sizeOf(dialogContext).width < 600 ? 30 : 40,
+              horizontal: MediaQuery.sizeOf(dialogContext).width < 600 ? 48 : 40,
               vertical: 24,
             ),
             backgroundColor: _surface,
@@ -3459,7 +3459,7 @@ class _PlanScreenState extends State<PlanScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: navy,
-                fontSize: 20.7,
+                fontSize: 18,
                 fontWeight: FontWeight.w800,
               ),
             ),
