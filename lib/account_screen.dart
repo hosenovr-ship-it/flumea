@@ -1001,7 +1001,7 @@ class _AccountScreenState extends State<AccountScreen> {
           ),
           child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 6),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -1015,7 +1015,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         'FLUMEA',
                         textAlign: TextAlign.left,
                         style: TextStyle(
-                          fontSize: 20,
+                          fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 4.0,
                           color: isDark ? Colors.white : navy,
@@ -1032,7 +1032,7 @@ class _AccountScreenState extends State<AccountScreen> {
                                 _t('account'),
                                 textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                                 style: TextStyle(
-                                  fontSize: 26,
+                                  fontSize: MediaQuery.sizeOf(context).width < 600 ? 22 : 26,
                                   height: 1.05,
                                   fontWeight: FontWeight.bold,
                                   color: isDark
