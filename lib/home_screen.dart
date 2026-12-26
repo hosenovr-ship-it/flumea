@@ -477,12 +477,12 @@ class _HomeScreenState extends State<HomeScreen> {
               const Spacer(),
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
+                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
               ),
             ] else ...[
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
+                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
               ),
               const Spacer(),
               CircleAvatar(
@@ -501,7 +501,7 @@ class _HomeScreenState extends State<HomeScreen> {
           '$greeting، $userName 👋',
           textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
           style: TextStyle(
-            fontSize: 26,
+            fontSize: MediaQuery.sizeOf(context).width < 600 ? 22 : 25,
             height: 1.15,
             fontWeight: FontWeight.w800,
             color: Theme.of(context).colorScheme.onSurface,
