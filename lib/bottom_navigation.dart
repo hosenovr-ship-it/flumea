@@ -24,6 +24,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
     const turquoise = Color(0xFF20C7B7);
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isPhone = MediaQuery.sizeOf(context).width < 600;
     final navigationBackground =
         isDark ? const Color(0xFF111217) : Colors.white;
     final topBorderColor =
@@ -37,7 +38,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Container(
-          height: 78,
+          height: isPhone ? 72 : 78,
           decoration: BoxDecoration(
             color: navigationBackground,
             border: Border(
@@ -123,8 +124,8 @@ class _NavItem extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(
-            horizontal: 18,
-            vertical: 7,
+            horizontal: MediaQuery.sizeOf(context).width < 600 ? 10 : 18,
+            vertical: MediaQuery.sizeOf(context).width < 600 ? 6 : 7,
           ),
           decoration: BoxDecoration(
             color: selected
@@ -137,14 +138,14 @@ class _NavItem extends StatelessWidget {
             children: [
               Icon(
                 selected ? activeIcon : icon,
-                size: 24,
+                size: MediaQuery.sizeOf(context).width < 600 ? 22 : 24,
                 color: color,
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: MediaQuery.sizeOf(context).width < 600 ? 3 : 4),
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: MediaQuery.sizeOf(context).width < 600 ? 10 : 11,
                   fontWeight:
                       selected ? FontWeight.w700 : FontWeight.w500,
                   color: color,
