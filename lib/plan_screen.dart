@@ -2107,7 +2107,7 @@ class _PlanScreenState extends State<PlanScreen> {
             child: StatefulBuilder(
               builder: (dialogContext, setDialogState) {
                 return ConstrainedBox(
-                  constraints: const BoxConstraints(
+                  constraints: BoxConstraints(
                     maxWidth: MediaQuery.sizeOf(dialogContext).width < 600 ? 440 : 520,
                     maxHeight: MediaQuery.sizeOf(dialogContext).width < 600
                         ? MediaQuery.sizeOf(dialogContext).height * 0.78
