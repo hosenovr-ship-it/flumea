@@ -364,7 +364,11 @@ class PrivacyScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: background,
       body: SafeArea(
-        child: Directionality(
+        child: MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(MediaQuery.sizeOf(context).width < 600 ? 0.86 : 1.0),
+          ),
+          child: Directionality(
           textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(24, 18, 24, 30),
@@ -593,6 +597,7 @@ class PrivacyScreen extends StatelessWidget {
                 ),
               ],
             ),
+          ),
           ),
         ),
       ),
