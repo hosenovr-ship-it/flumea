@@ -1175,7 +1175,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     FlumeaLocalizations.of(context).text('progress'),
                     style: TextStyle(
                       color: _primaryText,
-                      fontSize: MediaQuery.sizeOf(context).width < 600 ? 23 : 26,
+                      fontSize: MediaQuery.sizeOf(context).width < 600 ? 19 : 26,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -1186,7 +1186,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
               'FLUMEA',
               style: TextStyle(
                 color: _primaryText,
-                fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20,
+                fontSize: MediaQuery.sizeOf(context).width < 600 ? 15 : 20,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 4,
               ),
