@@ -1430,20 +1430,8 @@ class _PlanScreenState extends State<PlanScreen> {
     );
   }
 
-  String _localizedTaskCategory(String value) {
-    const knownCategories = <String, String>{
-      'study': 'دراسة',
-      'health': 'صحة',
-      'sports': 'رياضة',
-      'productivity': 'إنتاجية',
-      'personal development': 'تطوير الذات',
-      'personal': 'شخصي',
-      'review': 'مراجعة',
-      'general': 'عام',
-    };
-    final source = knownCategories[value.trim().toLowerCase()] ?? value.trim();
-    return FlumeaLocalizations.of(context).text(source);
-  }
+  String _localizedTaskCategory(String value) =>
+      FlumeaLocalizations.of(context).category(value);
 
   // Format saved task times using the app language, not the device language.
   String _localizedTaskTime(String value) {
@@ -2872,7 +2860,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 if (mounted) {
                   FlumeaNotificationService.showTopMessage(
                     context,
-                    'تم حذف الهدف',
+                    FlumeaLocalizations.of(context).text('تم حذف الهدف'),
                   );
                 }
               }
