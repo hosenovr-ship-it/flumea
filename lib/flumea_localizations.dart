@@ -84,6 +84,7 @@ class FlumeaLocalizations {
     'تم حفظ الطعام بنجاح ❤️‍🔥': ['Food saved successfully ❤️‍🔥', 'Comida guardada correctamente ❤️‍🔥', 'Repas enregistré avec succès ❤️‍🔥', 'Essen erfolgreich gespeichert ❤️‍🔥', 'Yemek başarıyla kaydedildi ❤️‍🔥', 'Alimento salvo com sucesso ❤️‍🔥', '食物保存成功 ❤️‍🔥', 'भोजन सफलतापूर्वक सहेजा गया ❤️‍🔥', '食事を保存しました ❤️‍🔥', 'Еда успешно сохранена ❤️‍🔥'],
     'تم حذف الوجبة 🗑️': ['Meal deleted 🗑️', 'Comida eliminada 🗑️', 'Repas supprimé 🗑️', 'Mahlzeit gelöscht 🗑️', 'Öğün silindi 🗑️', 'Refeição excluída 🗑️', '餐食已删除 🗑️', 'भोजन हटाया गया 🗑️', '食事を削除しました 🗑️', 'Приём пищи удалён 🗑️'],
     'تم حذف المهمة': ['Task deleted', 'Tarea eliminada', 'Tâche supprimée', 'Aufgabe gelöscht', 'Görev silindi', 'Tarefa excluída', '任务已删除', 'कार्य हटाया गया', 'タスクを削除しました', 'Задача удалена'],
+    'تم حذف الهدف': ['Goal deleted', 'Objetivo eliminado', 'Objectif supprimé', 'Ziel gelöscht', 'Hedef silindi', 'Meta excluída', '目标已删除', 'लक्ष्य हटाया गया', '目標を削除しました', 'Цель удалена'],
     'تعذر حذف المهمة': ['Could not delete task', 'No se pudo eliminar la tarea', 'Impossible de supprimer la tâche', 'Aufgabe konnte nicht gelöscht werden', 'Görev silinemedi', 'Não foi possível excluir a tarefa', '无法删除任务', 'कार्य हटाया नहीं जा सका', 'タスクを削除できませんでした', 'Не удалось удалить задачу'],
     'تعذر حذف العادة': ['Could not delete habit', 'No se pudo eliminar el hábito', 'Impossible de supprimer l’habitude', 'Gewohnheit konnte nicht gelöscht werden', 'Alışkanlık silinemedi', 'Não foi possível excluir o hábito', '无法删除习惯', 'आदत हटाई नहीं जा सकी', '習慣を削除できませんでした', 'Не удалось удалить привычку'],
     'تعذر حفظ العادة': ['Could not save habit', 'No se pudo guardar el hábito', 'Impossible d’enregistrer l’habitude', 'Gewohnheit konnte nicht gespeichert werden', 'Alışkanlık kaydedilemedi', 'Não foi possível salvar o hábito', '无法保存习惯', 'आदत सहेजी नहीं जा सकी', '習慣を保存できませんでした', 'Не удалось сохранить привычку'],
@@ -500,6 +501,33 @@ class FlumeaLocalizations {
     'your_food_today': 'Your food today',
     'your_habits': 'Your habits',
   };
+
+  /// Localizes task categories regardless of whether older rows store the
+  /// Arabic label or newer rows store an English/category key.
+  String category(String value) {
+    const aliases = <String, String>{
+      'study': 'دراسة',
+      'health': 'صحة',
+      'sports': 'رياضة',
+      'sport': 'رياضة',
+      'productivity': 'إنتاجية',
+      'personal development': 'تطوير الذات',
+      'personal': 'شخصي',
+      'review': 'مراجعة',
+      'general': 'عام',
+      'دراسة': 'دراسة',
+      'صحة': 'صحة',
+      'رياضة': 'رياضة',
+      'إنتاجية': 'إنتاجية',
+      'تطوير الذات': 'تطوير الذات',
+      'شخصي': 'شخصي',
+      'مراجعة': 'مراجعة',
+      'عام': 'عام',
+    };
+    final raw = value.trim();
+    if (raw.isEmpty) return text('عام');
+    return text(aliases[raw.toLowerCase()] ?? raw);
+  }
 
   String text(String source) {
     final code = locale.languageCode;
