@@ -366,7 +366,7 @@ class PrivacyScreen extends StatelessWidget {
       body: SafeArea(
         child: MediaQuery(
           data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(MediaQuery.sizeOf(context).width < 600 ? 0.86 : 1.0),
+            textScaler: TextScaler.linear(MediaQuery.sizeOf(context).width < 600 ? 0.76 : 1.0),
           ),
           child: Directionality(
           textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
