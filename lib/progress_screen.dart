@@ -1077,7 +1077,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             onRefresh: _loadProgress,
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+              padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
               child: _loading
                   ? const SizedBox(
                       height: 650,
