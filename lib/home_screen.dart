@@ -501,7 +501,7 @@ class _HomeScreenState extends State<HomeScreen> {
           '$greeting، $userName 👋',
           textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
           style: TextStyle(
-            fontSize: 25,
+            fontSize: 26,
             height: 1.15,
             fontWeight: FontWeight.w800,
             color: Theme.of(context).colorScheme.onSurface,
