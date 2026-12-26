@@ -725,6 +725,43 @@ class _ProgressScreenState extends State<ProgressScreen> {
     return '${date.day}/${date.month}';
   }
 
+  // Translate built-in Arabic habit names at display time. Custom names are
+  // preserved because they are user-created content.
+  String _localizedHabitDisplayName(String source) {
+    final value = source.trim();
+    if (value.isEmpty) return value;
+
+    const translations = <String, Map<String, String>>{
+      'دراسة': {'en':'Study','es':'Estudiar','fr':'Étudier','de':'Lernen','tr':'Ders çalış','pt':'Estudar','zh':'学习','hi':'पढ़ाई','ja':'勉強','ru':'Учёба'},
+      'رياضة': {'en':'Exercise','es':'Ejercicio','fr':'Exercice','de':'Sport','tr':'Egzersiz','pt':'Exercício','zh':'运动','hi':'व्यायाम','ja':'運動','ru':'Тренировка'},
+      'ماء': {'en':'Water','es':'Agua','fr':'Eau','de':'Wasser','tr':'Su','pt':'Água','zh':'喝水','hi':'पानी','ja':'水','ru':'Вода'},
+      'اكل': {'en':'Eat','es':'Comer','fr':'Manger','de':'Essen','tr':'Yemek','pt':'Comer','zh':'饮食','hi':'खाना','ja':'食事','ru':'Питание'},
+      'أكل': {'en':'Eat','es':'Comer','fr':'Manger','de':'Essen','tr':'Yemek','pt':'Comer','zh':'饮食','hi':'खाना','ja':'食事','ru':'Питание'},
+      'نوم': {'en':'Sleep','es':'Dormir','fr':'Dormir','de':'Schlafen','tr':'Uyku','pt':'Dormir','zh':'睡眠','hi':'नींद','ja':'睡眠','ru':'Сон'},
+      'قراءة': {'en':'Reading','es':'Lectura','fr':'Lecture','de':'Lesen','tr':'Okuma','pt':'Leitura','zh':'阅读','hi':'पढ़ना','ja':'読書','ru':'Чтение'},
+      'تأمل': {'en':'Meditation','es':'Meditación','fr':'Méditation','de':'Meditation','tr':'Meditasyon','pt':'Meditação','zh':'冥想','hi':'ध्यान','ja':'瞑想','ru':'Медитация'},
+      'شرب قهوة': {'en':'Drink coffee','es':'Beber café','fr':'Boire du café','de':'Kaffee trinken','tr':'Kahve iç','pt':'Beber café','zh':'喝咖啡','hi':'कॉफ़ी पिएँ','ja':'コーヒーを飲む','ru':'Пить кофе'},
+      'شرب الماء': {'en':'Drink water','es':'Beber agua','fr':'Boire de l’eau','de':'Wasser trinken','tr':'Su iç','pt':'Beber água','zh':'喝水','hi':'पानी पिएँ','ja':'水を飲む','ru':'Пить воду'},
+      'شرب ماء': {'en':'Drink water','es':'Beber agua','fr':'Boire de l’eau','de':'Wasser trinken','tr':'Su iç','pt':'Beber água','zh':'喝水','hi':'पानी पिएँ','ja':'水を飲む','ru':'Пить воду'},
+    };
+
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final direct = translations[value];
+    if (direct != null) {
+      return languageCode == 'ar' ? value : (direct[languageCode] ?? value);
+    }
+    // Keep custom time/details after a recognized water-drinking prefix.
+    for (final prefix in const ['شرب الماء', 'شرب ماء']) {
+      if (value.startsWith('$prefix ')) {
+        final translated = translations[prefix]?[languageCode];
+        if (translated != null && languageCode != 'ar') {
+          return '$translated${value.substring(prefix.length)}';
+        }
+      }
+    }
+    return value;
+  }
+
   _ChartData _buildHabitChart(
     List<Map<String, dynamic>> habits,
     List<Map<String, dynamic>> logs,
@@ -1366,7 +1403,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: List.generate(count, (index) {
                       final value = values[index].clamp(0.0, 1.0).toDouble();
-                      final habitName = names[index];
+                      final habitName = _localizedHabitDisplayName(names[index]);
                       final barColor = _habitColorFor(habitName);
                       final habitEmoji = _habitEmojiFor(habitName);
                       return Expanded(
@@ -1432,7 +1469,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                               ),
                               const SizedBox(height: 5),
                               Text(
-                                names[index],
+                                habitName,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 textAlign: TextAlign.center,
