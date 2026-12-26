@@ -385,7 +385,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // Reduce Home text slightly on narrow phone layouts so it matches the other tabs.
     // Wider tablet layouts keep their existing typography.
     final screenWidth = MediaQuery.sizeOf(context).width;
-    final homeTextScale = screenWidth < 600 ? 0.90 : 1.0;
+    final homeTextScale = screenWidth < 600 ? 0.82 : 1.0;
 
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
@@ -477,12 +477,12 @@ class _HomeScreenState extends State<HomeScreen> {
               const Spacer(),
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
+                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: MediaQuery.sizeOf(context).width < 600 ? 15 : 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
               ),
             ] else ...[
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
+                child: Text('FLUMEA', style: TextStyle(color: flumeaColor, fontSize: MediaQuery.sizeOf(context).width < 600 ? 15 : 20, letterSpacing: 4.0, fontWeight: FontWeight.w700)),
               ),
               const Spacer(),
               CircleAvatar(
