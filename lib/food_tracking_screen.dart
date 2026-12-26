@@ -381,6 +381,8 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
+          primary: true,
+          automaticallyImplyLeading: false,
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           elevation: 0,
           scrolledUnderElevation: 0,
@@ -393,7 +395,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
             FlumeaLocalizations.of(context).text('food_logging'),
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurface,
-              fontSize: 24,
+              fontSize: 21,
               fontWeight: FontWeight.bold,
             ),
           ),
