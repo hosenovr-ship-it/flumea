@@ -615,7 +615,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ..._tasks.map((task) {
               final title = task['title']?.toString() ?? '';
               final time = task['time']?.toString() ?? '';
-              final tag = task['tag']?.toString() ?? FlumeaLocalizations.of(context).text('general');
+              final tag = FlumeaLocalizations.of(context).category(
+                task['tag']?.toString() ?? 'عام',
+              );
               final color = _parseColor(task['color']?.toString());
 
               return _HomeTask(
