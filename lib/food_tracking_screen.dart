@@ -376,44 +376,49 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final foreground = Theme.of(context).colorScheme.onSurface;
     return Directionality(
       textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        // Scaffold keeps its AppBar fixed while only the body scrolls.
-        appBar: AppBar(
-          primary: true,
-          toolbarHeight: kToolbarHeight,
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          surfaceTintColor: Colors.transparent,
-          scrolledUnderElevation: 0,
-          elevation: 0,
-          leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back_ios_new,
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-            onPressed: () => Navigator.pop(context),
-          ),
-          title: Text(
-            FlumeaLocalizations.of(context).text('food_logging'),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurface,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          centerTitle: true,
-        ),
+        // The header is a sibling of the scrollable body, not part of it.
+        // This keeps the title and back arrow pinned on phones and tablets.
         body: SafeArea(
-          child: _loading
-              ? const Center(
-                  child: CircularProgressIndicator(color: green),
-                )
-              : Stack(
+          child: Column(
+            children: [
+              SizedBox(
+                height: kToolbarHeight,
+                child: Row(
                   children: [
-                    SingleChildScrollView(
+                    IconButton(
+                      icon: Icon(Icons.arrow_back_ios_new, color: foreground),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          FlumeaLocalizations.of(context).text('food_logging'),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: foreground,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 48),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: _loading
+                    ? const Center(
+                        child: CircularProgressIndicator(color: green),
+                      )
+                    : Stack(
+                        children: [
+                          SingleChildScrollView(
                             padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
                             child: Column(
                               children: [
@@ -436,7 +441,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                                     icon: const Icon(Icons.add, size: 27),
                                     label: Text(
                                       FlumeaLocalizations.of(context).text('add_meal_food'),
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -467,9 +472,12 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                                   ),
                                 ),
                               ),
+                            ),
+                        ],
                       ),
-                  ],
-                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
