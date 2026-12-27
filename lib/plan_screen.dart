@@ -101,6 +101,11 @@ class _PlanScreenState extends State<PlanScreen> {
             .from('habit_logs')
             .select('*')
             .eq('user_id', userId)
+            // The activity card only represents the current week. Fetching
+            // the user's complete habit history on every Plan visit caused
+            // unnecessary network transfer and parsing on the device.
+            .gte('created_at', _dateKey(sunday))
+            .lt('created_at', _dateKey(saturday.add(const Duration(days: 1))))
             .then((rows) => List<Map<String, dynamic>>.from(rows))
             .catchError((_) => <Map<String, dynamic>>[]),
       ]);
@@ -325,7 +330,7 @@ class _PlanScreenState extends State<PlanScreen> {
     });
 
     try {
-      final allTasks = await _taskService.getTasks();
+      final allTasks = await _taskService.getTasks(dueDate: _selectedDate);
 
       if (!mounted) {
         return;
