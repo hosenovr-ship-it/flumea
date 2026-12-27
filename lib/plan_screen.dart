@@ -63,11 +63,50 @@ class _PlanScreenState extends State<PlanScreen> {
   void initState() {
     super.initState();
     selectedDay = DateTime.now().weekday % 7;
+    FlumeaNavigationController.taskCompletion.addListener(_handleTaskCompletionChange);
+    FlumeaNavigationController.habitCompletion.addListener(_handleHabitCompletionChange);
     _loadTasks();
     _loadHabits();
     // _loadHabits updates the daily habit state and then loads active days.
     // Avoid a duplicate active-days request during the initial page load.
     _loadWeeklyGoals();
+  }
+
+  @override
+  void dispose() {
+    FlumeaNavigationController.taskCompletion.removeListener(_handleTaskCompletionChange);
+    FlumeaNavigationController.habitCompletion.removeListener(_handleHabitCompletionChange);
+    super.dispose();
+  }
+
+  void _handleTaskCompletionChange() {
+    final updates = FlumeaNavigationController.taskCompletion.value;
+    var changed = false;
+    for (final task in tasks) {
+      final id = _safeString(task['id']);
+      if (id.isNotEmpty && updates.containsKey(id) &&
+          task['completed'] != updates[id]) {
+        task['completed'] = updates[id];
+        changed = true;
+      }
+    }
+    if (changed && mounted) setState(() {});
+  }
+
+  void _handleHabitCompletionChange() {
+    final updates = FlumeaNavigationController.habitCompletion.value;
+    final dateKey = _dateKey(_selectedDate);
+    var changed = false;
+    for (final habit in habits) {
+      final id = _safeString(habit['id']);
+      final key = '$id|$dateKey';
+      if (id.isNotEmpty && updates.containsKey(key) &&
+          habit['completed'] != updates[key]) {
+        habit['completed'] = updates[key];
+        changed = true;
+      }
+    }
+    if (changed && mounted) setState(() {});
   }
 
   Future<void> _loadActiveDays() async {
@@ -567,6 +606,9 @@ class _PlanScreenState extends State<PlanScreen> {
     setState(() {
       habits[index]['completed'] = newValue;
     });
+    FlumeaNavigationController.publishHabitCompletion(
+      '$id|${_dateKey(date)}', newValue,
+    );
 
     try {
       // كل يوم له حالة مستقلة؛ إكمال العادة اليوم لا يجعلها
@@ -607,6 +649,9 @@ class _PlanScreenState extends State<PlanScreen> {
         return;
       }
 
+      FlumeaNavigationController.publishHabitCompletion(
+        '$id|${_dateKey(date)}', completed,
+      );
       setState(() {
         habits[index]['completed'] = completed;
       });
@@ -688,6 +733,7 @@ class _PlanScreenState extends State<PlanScreen> {
     setState(() {
       tasks[index]['completed'] = newValue;
     });
+    FlumeaNavigationController.publishTaskCompletion(id, newValue);
 
     try {
       await _taskService.updateTask(
@@ -713,6 +759,7 @@ class _PlanScreenState extends State<PlanScreen> {
         return;
       }
 
+      FlumeaNavigationController.publishTaskCompletion(id, oldValue);
       setState(() {
         tasks[index]['completed'] = oldValue;
       });
