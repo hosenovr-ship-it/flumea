@@ -996,15 +996,20 @@ class _AccountScreenState extends State<AccountScreen> {
         body: MediaQuery(
           data: MediaQuery.of(context).copyWith(
             textScaler: TextScaler.linear(
-              MediaQuery.sizeOf(context).width < 600 ? 0.82 : 1.0,
+              MediaQuery.sizeOf(context).width < 600 ? 0.90 : 1.0,
             ),
           ),
           child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
                 SizedBox(
                   height: 74,
                   child: Row(
@@ -1015,7 +1020,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         'FLUMEA',
                         textAlign: TextAlign.left,
                         style: TextStyle(
-                          fontSize: MediaQuery.sizeOf(context).width < 600 ? 15 : 20,
+                          fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 4.0,
                           color: isDark ? Colors.white : navy,
@@ -1032,7 +1037,7 @@ class _AccountScreenState extends State<AccountScreen> {
                                 _t('account'),
                                 textAlign: FlumeaLanguageController.isRtl ? TextAlign.right : TextAlign.left,
                                 style: TextStyle(
-                                  fontSize: MediaQuery.sizeOf(context).width < 600 ? 19 : 26,
+                                  fontSize: MediaQuery.sizeOf(context).width < 600 ? 22 : 26,
                                   height: 1.05,
                                   fontWeight: FontWeight.bold,
                                   color: isDark
@@ -1318,7 +1323,8 @@ class _AccountScreenState extends State<AccountScreen> {
                   ],
                 ),
 
-                const SizedBox(height: 20),
+                const Spacer(),
+                const SizedBox(height: 12),
 
                 Container(
                   height: 58,
@@ -1345,10 +1351,14 @@ class _AccountScreenState extends State<AccountScreen> {
                     ),
                   ),
                 ),
-              ],
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
-            ),
         ),
         bottomNavigationBar: FlumeaBottomNavigation(
           selectedIndex: 3,
