@@ -380,91 +380,110 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        // Keep the food page header outside the scrolling content.
+        // The header is a fixed sibling of the scroll view, never part of it.
         extendBodyBehindAppBar: false,
-        appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          toolbarHeight: kToolbarHeight,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_forward_ios, color: Theme.of(context).colorScheme.onSurface),
-            onPressed: () => Navigator.pop(context),
-          ),
-          title: Text(
-            FlumeaLocalizations.of(context).text('food_logging'),
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurface,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          centerTitle: true,
-        ),
         body: SafeArea(
-          child: _loading
-              ? const Center(
-                  child: CircularProgressIndicator(color: green),
-                )
-              : Stack(
-                  children: [
-                    SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
-                      child: Column(
-                        children: [
-                          _buildDateSelector(),
-                          const SizedBox(height: 18),
-                          _buildDailySummary(),
-                          const SizedBox(height: 18),
-                          ...meals.map(
-                            (meal) => Padding(
-                              padding: const EdgeInsets.only(bottom: 16),
-                              child: _buildMealCard(meal),
-                            ),
+          child: Column(
+            children: [
+              SizedBox(
+                height: kToolbarHeight,
+                child: Material(
+                  color: Theme.of(context).scaffoldBackgroundColor,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Align(
+                        alignment: FlumeaLanguageController.isRtl
+                            ? Alignment.centerRight
+                            : Alignment.centerLeft,
+                        child: IconButton(
+                          icon: Icon(
+                            Icons.arrow_back_ios_new,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
-                          const SizedBox(height: 8),
-                          SizedBox(
-                            width: double.infinity,
-                            height: 58,
-                            child: ElevatedButton.icon(
-                              onPressed: _saving ? null : _showMealPicker,
-                              icon: const Icon(Icons.add, size: 27),
-                              label: Text(
-                                FlumeaLocalizations.of(context).text('add_meal_food'),
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: green,
-                                foregroundColor: Colors.white,
-                                disabledBackgroundColor: green.withValues(alpha: .55),
-                                elevation: 0,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (_saving)
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: Container(
-                            color: Colors.black.withValues(alpha: .04),
-                            alignment: Alignment.topCenter,
-                            child: const Padding(
-                              padding: EdgeInsets.only(top: 8),
-                              child: LinearProgressIndicator(color: green),
-                            ),
-                          ),
+                          onPressed: () => Navigator.pop(context),
                         ),
                       ),
-                  ],
+                      Text(
+                        FlumeaLocalizations.of(context).text('food_logging'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
+              ),
+              Expanded(
+                child: _loading
+                    ? const Center(
+                        child: CircularProgressIndicator(color: green),
+                      )
+                    : Stack(
+                        children: [
+                          SingleChildScrollView(
+                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
+                            child: Column(
+                              children: [
+                                _buildDateSelector(),
+                                const SizedBox(height: 18),
+                                _buildDailySummary(),
+                                const SizedBox(height: 18),
+                                ...meals.map(
+                                  (meal) => Padding(
+                                    padding: const EdgeInsets.only(bottom: 16),
+                                    child: _buildMealCard(meal),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 58,
+                                  child: ElevatedButton.icon(
+                                    onPressed: _saving ? null : _showMealPicker,
+                                    icon: const Icon(Icons.add, size: 27),
+                                    label: Text(
+                                      FlumeaLocalizations.of(context).text('add_meal_food'),
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: green,
+                                      foregroundColor: Colors.white,
+                                      disabledBackgroundColor: green.withValues(alpha: .55),
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (_saving)
+                            Positioned.fill(
+                              child: IgnorePointer(
+                                child: Container(
+                                  color: Colors.black.withValues(alpha: .04),
+                                  alignment: Alignment.topCenter,
+                                  child: const Padding(
+                                    padding: EdgeInsets.only(top: 8),
+                                    child: LinearProgressIndicator(color: green),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+              ),
+            ],
+          ),
         ),
       ),
     );
