@@ -383,10 +383,28 @@ class _ProgressScreenState extends State<ProgressScreen> {
     required String userId,
   }) async {
     try {
-      final response = await _supabase
-          .from(table)
-          .select(columns)
-          .eq('user_id', userId);
+      // The progress page only displays today, the last 7 days, and this
+      // month (plus the immediately preceding period for comparison).
+      // Restrict large history tables on the server instead of downloading
+      // every record and filtering it on the device.
+      final now = DateTime.now();
+      final rangeStart = _dateKey(DateTime(now.year, now.month - 1, 1));
+      final rangeEnd = _dateKey(DateTime(now.year, now.month + 1, 1));
+
+      var query = _supabase.from(table).select(columns).eq('user_id', userId);
+      if (table == 'habit_logs') {
+        query = query.or(
+          'and(completed_date.gte.$rangeStart,completed_date.lt.$rangeEnd),'
+          'and(created_at.gte.$rangeStart,created_at.lt.$rangeEnd)',
+        );
+      } else if (table == 'tasks') {
+        query = query.or(
+          'and(due_date.gte.$rangeStart,due_date.lt.$rangeEnd),'
+          'and(due_date.is.null,created_at.gte.$rangeStart,created_at.lt.$rangeEnd)',
+        );
+      }
+
+      final response = await query;
       return _asMaps(response);
     } catch (_) {
       // إذا فشل جدول واحد، لا نمنع بقية صفحة التقدم من الظهور.
