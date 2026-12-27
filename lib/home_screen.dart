@@ -49,21 +49,58 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    // Fetch once when the tab is first opened. Keep the page alive in the
-    // main IndexedStack so tab switches do not repeat Supabase requests.
+    // All four main tabs are mounted by FlumeaShell at app startup, so this
+    // initial request starts together with the other tabs' initial requests.
     _loadHomeData();
     FlumeaNavigationController.dataVersion.addListener(_handleSharedDataChange);
+    FlumeaNavigationController.taskCompletion.addListener(_handleTaskCompletionChange);
+    FlumeaNavigationController.habitCompletion.addListener(_handleHabitCompletionChange);
   }
 
   void _handleSharedDataChange() {
-    // Another tab changed tasks or habits. Refresh this tab only on an actual
-    // data mutation, never merely because the user navigated between tabs.
+    // Reload only after a successful data mutation (add/delete/edit).
     _loadHomeData();
+  }
+
+  void _handleTaskCompletionChange() {
+    final updates = FlumeaNavigationController.taskCompletion.value;
+    var changed = false;
+    for (final task in _tasks) {
+      final id = task['id']?.toString();
+      if (id != null && updates.containsKey(id) &&
+          task['completed'] != updates[id]) {
+        task['completed'] = updates[id];
+        changed = true;
+      }
+    }
+    if (changed && mounted) setState(() {});
+  }
+
+  String _todayDateKey() {
+    final now = DateTime.now();
+    return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+  }
+
+  void _handleHabitCompletionChange() {
+    final updates = FlumeaNavigationController.habitCompletion.value;
+    final dateKey = _todayDateKey();
+    var changed = false;
+    for (final entry in updates.entries) {
+      if (!entry.key.endsWith('|$dateKey')) continue;
+      final habitId = entry.key.substring(0, entry.key.length - dateKey.length - 1);
+      if (_habitCompleted[habitId] != entry.value) {
+        _habitCompleted[habitId] = entry.value;
+        changed = true;
+      }
+    }
+    if (changed && mounted) setState(() {});
   }
 
   @override
   void dispose() {
     FlumeaNavigationController.dataVersion.removeListener(_handleSharedDataChange);
+    FlumeaNavigationController.taskCompletion.removeListener(_handleTaskCompletionChange);
+    FlumeaNavigationController.habitCompletion.removeListener(_handleHabitCompletionChange);
     super.dispose();
   }
 
@@ -272,9 +309,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final newValue = !oldValue;
 
     setState(() => task['completed'] = newValue);
+    FlumeaNavigationController.publishTaskCompletion(id, newValue);
 
     try {
       await _supabase.from('tasks').update({'completed': newValue}).eq('id', id);
+      FlumeaNavigationController.notifyDataChanged();
       if (newValue) {
         await FlumeaNotificationService.instance.cancelTaskReminder(id);
       } else {
@@ -287,6 +326,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
 
     } catch (e) {
+      FlumeaNavigationController.publishTaskCompletion(id, oldValue);
       if (!mounted) return;
       setState(() => task['completed'] = oldValue);
       FlumeaNotificationService.showTopMessage(context, FlumeaLocalizations.of(context).text('save_task_error'));
@@ -306,6 +346,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final dailyKey = 'flumea_habit_done_${user.id}_${habitId}_$dateKey';
 
     setState(() => _habitCompleted[habitId] = newValue);
+    FlumeaNavigationController.publishHabitCompletion('$habitId|$dateKey', newValue);
 
     try {
       // This is the same per-day key used by PlanScreen.
@@ -349,6 +390,7 @@ class _HomeScreenState extends State<HomeScreen> {
         debugPrint('FLUMEA optional habit log error: $logError');
       }
 
+      FlumeaNavigationController.notifyDataChanged();
       await FlumeaNotificationService.instance.syncHabitReminders(
         hasHabits: _habits.isNotEmpty,
         allHabitsCompleted: _habits.isNotEmpty &&
@@ -357,6 +399,7 @@ class _HomeScreenState extends State<HomeScreen> {
       );
 
     } catch (e) {
+      FlumeaNavigationController.publishHabitCompletion('$habitId|$dateKey', oldValue);
       if (!mounted) return;
       setState(() => _habitCompleted[habitId] = oldValue);
       FlumeaNotificationService.showTopMessage(context, FlumeaLocalizations.of(context).text('save_habit_error'));
