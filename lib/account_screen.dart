@@ -999,7 +999,10 @@ class _AccountScreenState extends State<AccountScreen> {
               MediaQuery.sizeOf(context).width < 600 ? 0.90 : 1.0,
             ),
           ),
+          // The bottom navigation already handles the device bottom inset.
+          // Avoid applying the same inset to the scrollable account body.
           child: SafeArea(
+            bottom: false,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return SingleChildScrollView(
