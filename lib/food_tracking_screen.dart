@@ -380,9 +380,9 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        // Keep the food page header outside the scrolling content.
+        extendBodyBehindAppBar: false,
         appBar: AppBar(
-          primary: true,
-          automaticallyImplyLeading: false,
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           elevation: 0,
           scrolledUnderElevation: 0,
@@ -395,7 +395,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
             FlumeaLocalizations.of(context).text('food_logging'),
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurface,
-              fontSize: 21,
+              fontSize: 24,
               fontWeight: FontWeight.bold,
             ),
           ),
