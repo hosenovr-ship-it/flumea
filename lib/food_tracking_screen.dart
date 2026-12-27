@@ -380,51 +380,40 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        // The header is a fixed sibling of the scroll view, never part of it.
-        extendBodyBehindAppBar: false,
+        // Scaffold keeps its AppBar fixed while only the body scrolls.
+        appBar: AppBar(
+          primary: true,
+          toolbarHeight: kToolbarHeight,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          surfaceTintColor: Colors.transparent,
+          scrolledUnderElevation: 0,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(
+              Icons.arrow_back_ios_new,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+            onPressed: () => Navigator.pop(context),
+          ),
+          title: Text(
+            FlumeaLocalizations.of(context).text('food_logging'),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurface,
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          centerTitle: true,
+        ),
         body: SafeArea(
-          child: Column(
-            children: [
-              SizedBox(
-                height: kToolbarHeight,
-                child: Material(
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Align(
-                        alignment: FlumeaLanguageController.isRtl
-                            ? Alignment.centerRight
-                            : Alignment.centerLeft,
-                        child: IconButton(
-                          icon: Icon(
-                            Icons.arrow_back_ios_new,
-                            color: Theme.of(context).colorScheme.onSurface,
-                          ),
-                          onPressed: () => Navigator.pop(context),
-                        ),
-                      ),
-                      Text(
-                        FlumeaLocalizations.of(context).text('food_logging'),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurface,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Expanded(
-                child: _loading
-                    ? const Center(
-                        child: CircularProgressIndicator(color: green),
-                      )
-                    : Stack(
-                        children: [
-                          SingleChildScrollView(
+          child: _loading
+              ? const Center(
+                  child: CircularProgressIndicator(color: green),
+                )
+              : Stack(
+                  children: [
+                    SingleChildScrollView(
                             padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
                             child: Column(
                               children: [
@@ -478,12 +467,9 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                                   ),
                                 ),
                               ),
-                            ),
-                        ],
                       ),
-              ),
-            ],
-          ),
+                  ],
+                ),
         ),
       ),
     );
