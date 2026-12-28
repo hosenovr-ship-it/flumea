@@ -1945,7 +1945,12 @@ class _PlanScreenState extends State<PlanScreen> {
           brightness: baseTheme.brightness,
         );
 
-        return Theme(
+        final isPhone = MediaQuery.sizeOf(context).width < 600;
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(isPhone ? 0.88 : 1.0),
+          ),
+          child: Theme(
           data: baseTheme.copyWith(
             colorScheme: scheme.copyWith(
               primary: blue,
@@ -1981,6 +1986,7 @@ class _PlanScreenState extends State<PlanScreen> {
           child: Directionality(
             textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
             child: child,
+          ),
           ),
         );
       },
@@ -2354,12 +2360,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                     textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
                                     child: SafeArea(
                                       child: Padding(
-                                        padding: EdgeInsets.fromLTRB(
-                                          18,
-                                          18,
-                                          18,
-                                          12,
-                                        ),
+                                        padding: const EdgeInsets.fromLTRB(18, 12, 18, 8),
                                         child: Column(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
@@ -2381,28 +2382,29 @@ class _PlanScreenState extends State<PlanScreen> {
                                                 fontWeight: FontWeight.w800,
                                               ),
                                             ),
-                                            SizedBox(height: 8),
-                                            ...categories.map(
-                                              (category) => ListTile(
-                                                contentPadding:
-                                                    EdgeInsets.symmetric(
-                                                  horizontal: 4,
-                                                ),
-                                                title: Text(
-                                                  FlumeaLocalizations.of(context).text(category),
-                                                  textAlign: TextAlign.right,
-                                                  style: TextStyle(
-                                                    color: navy,
-                                                    fontWeight: FontWeight.w700,
-                                                  ),
-                                                ),
-                                                leading: Icon(
-                                                  Icons.local_offer_outlined,
-                                                  color: blue,
-                                                ),
-                                                onTap: () {
-                                                  Navigator.of(sheetContext)
-                                                      .pop(category);
+                                            const SizedBox(height: 6),
+                                            Flexible(
+                                              child: ListView.builder(
+                                                shrinkWrap: true,
+                                                itemCount: categories.length,
+                                                itemBuilder: (context, index) {
+                                                  final category = categories[index];
+                                                  return ListTile(
+                                                    dense: true,
+                                                    visualDensity: const VisualDensity(vertical: -2),
+                                                    contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                                                    title: Text(
+                                                      FlumeaLocalizations.of(context).text(category),
+                                                      textAlign: TextAlign.right,
+                                                      style: const TextStyle(
+                                                        color: navy,
+                                                        fontSize: 14,
+                                                        fontWeight: FontWeight.w700,
+                                                      ),
+                                                    ),
+                                                    leading: const Icon(Icons.local_offer_outlined, color: blue, size: 19),
+                                                    onTap: () => Navigator.of(sheetContext).pop(category),
+                                                  );
                                                 },
                                               ),
                                             ),
