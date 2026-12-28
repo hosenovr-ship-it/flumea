@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -51,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     // All four main tabs are mounted by FlumeaShell at app startup, so this
     // initial request starts together with the other tabs' initial requests.
-    _loadHomeData();
+    _loadHomeData(useCache: true);
     FlumeaNavigationController.dataVersion.addListener(_handleSharedDataChange);
     FlumeaNavigationController.taskCompletion.addListener(_handleTaskCompletionChange);
     FlumeaNavigationController.habitCompletion.addListener(_handleHabitCompletionChange);
@@ -73,7 +75,30 @@ class _HomeScreenState extends State<HomeScreen> {
         changed = true;
       }
     }
-    if (changed && mounted) setState(() {});
+    if (changed && mounted) {
+      setState(() {});
+      _persistTaskCache();
+    }
+  }
+
+  Future<void> _persistTaskCache() async {
+    final userId = _supabase.auth.currentUser?.id;
+    if (userId == null) return;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      'flumea_home_tasks_${userId}_${_today()}',
+      jsonEncode(_tasks),
+    );
+  }
+
+  Future<void> _persistHabitCache() async {
+    final userId = _supabase.auth.currentUser?.id;
+    if (userId == null) return;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      'flumea_home_habit_states_${userId}_${_today()}',
+      jsonEncode(_habitCompleted),
+    );
   }
 
   String _todayDateKey() {
@@ -93,7 +118,10 @@ class _HomeScreenState extends State<HomeScreen> {
         changed = true;
       }
     }
-    if (changed && mounted) setState(() {});
+    if (changed && mounted) {
+      setState(() {});
+      _persistHabitCache();
+    }
   }
 
   @override
@@ -111,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return '${now.year}-$month-$day';
   }
 
-  Future<void> _loadHomeData() async {
+  Future<void> _loadHomeData({bool useCache = false}) async {
     final user = _supabase.auth.currentUser;
     if (user == null) {
       if (mounted) setState(() => _loading = false);
@@ -123,9 +151,44 @@ class _HomeScreenState extends State<HomeScreen> {
     final prefs = await SharedPreferences.getInstance();
     final cachedName = prefs.getString('flumea_home_name_${user.id}') ?? '';
     final cachedAvatar = prefs.getString('flumea_home_avatar_${user.id}');
-    // Never hold the whole Home page behind a network request.
-    // Render the page immediately from the local cache (or empty defaults),
-    // then let each section fill in as its own request completes.
+
+    // On cold launch, render the last known tasks and habits from local storage
+    // before contacting Supabase. This is a display cache only: the existing
+    // completion notifiers and Supabase writes remain the source of truth.
+    if (useCache) {
+      try {
+        final cachedTasks = prefs.getString('flumea_home_tasks_${user.id}_${_today()}');
+        final cachedHabits = prefs.getString('flumea_home_habits_${user.id}');
+        final cachedCompletions = prefs.getString('flumea_home_habit_states_${user.id}_${_today()}');
+        if (cachedTasks != null) {
+          _tasks = List<Map<String, dynamic>>.from(
+            (jsonDecode(cachedTasks) as List).map((item) => Map<String, dynamic>.from(item as Map)),
+          );
+        }
+        if (cachedHabits != null) {
+          _habits = List<Map<String, dynamic>>.from(
+            (jsonDecode(cachedHabits) as List).map((item) => Map<String, dynamic>.from(item as Map)),
+          );
+        }
+        if (cachedCompletions != null) {
+          final decoded = Map<String, dynamic>.from(jsonDecode(cachedCompletions) as Map);
+          _habitCompleted
+            ..clear()
+            ..addAll(decoded.map((key, value) => MapEntry(key, value == true)));
+        } else {
+          for (final habit in _habits) {
+            final id = habit['id']?.toString();
+            if (id != null) {
+              _habitCompleted[id] = prefs.getBool('flumea_habit_done_${user.id}_${id}_${_today()}') ?? false;
+            }
+          }
+        }
+      } catch (e) {
+        debugPrint('FLUMEA local home cache read error: $e');
+      }
+    }
+
+    // The first frame uses the local snapshot; Supabase refreshes it below.
     if (mounted) {
       setState(() {
         _profileName = cachedName;
@@ -134,9 +197,10 @@ class _HomeScreenState extends State<HomeScreen> {
       });
     }
 
-    List<Map<String, dynamic>> tasks = [];
-    List<Map<String, dynamic>> habits = [];
-    final completedMap = <String, bool>{};
+    // Keep the locally rendered snapshot if a background request fails.
+    List<Map<String, dynamic>> tasks = List<Map<String, dynamic>>.from(_tasks);
+    List<Map<String, dynamic>> habits = List<Map<String, dynamic>>.from(_habits);
+    final completedMap = <String, bool>{..._habitCompleted};
     String profileName = cachedName;
     String? profileAvatarUrl = cachedAvatar;
     int foodTotalCalories = 0;
@@ -187,6 +251,10 @@ class _HomeScreenState extends State<HomeScreen> {
             .order('time')
             .limit(50);
         tasks = List<Map<String, dynamic>>.from(response);
+        await prefs.setString(
+          'flumea_home_tasks_${user.id}_${_today()}',
+          jsonEncode(tasks),
+        );
         if (mounted) {
           setState(() => _tasks = List<Map<String, dynamic>>.from(tasks));
         }
@@ -203,6 +271,7 @@ class _HomeScreenState extends State<HomeScreen> {
             .eq('user_id', user.id)
             .order('created_at', ascending: true);
         habits = List<Map<String, dynamic>>.from(response);
+        await prefs.setString('flumea_home_habits_${user.id}', jsonEncode(habits));
         final now = DateTime.now();
         final dateKey = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
         for (final habit in habits) {
@@ -211,6 +280,10 @@ class _HomeScreenState extends State<HomeScreen> {
             completedMap[id] = prefs.getBool('flumea_habit_done_${user.id}_${id}_$dateKey') ?? false;
           }
         }
+        await prefs.setString(
+          'flumea_home_habit_states_${user.id}_$dateKey',
+          jsonEncode(completedMap),
+        );
         if (mounted) {
           setState(() {
             _habits = List<Map<String, dynamic>>.from(habits);
@@ -310,6 +383,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     setState(() => task['completed'] = newValue);
     FlumeaNavigationController.publishTaskCompletion(id, newValue);
+    _persistTaskCache();
 
     try {
       await _supabase.from('tasks').update({'completed': newValue}).eq('id', id);
@@ -346,6 +420,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final dailyKey = 'flumea_habit_done_${user.id}_${habitId}_$dateKey';
 
     setState(() => _habitCompleted[habitId] = newValue);
+    final localPrefs = await SharedPreferences.getInstance();
+    await localPrefs.setBool(dailyKey, newValue);
+    await localPrefs.setString(
+      'flumea_home_habit_states_${user.id}_$dateKey',
+      jsonEncode(_habitCompleted),
+    );
     FlumeaNavigationController.publishHabitCompletion('$habitId|$dateKey', newValue);
 
     try {
