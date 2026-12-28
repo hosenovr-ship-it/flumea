@@ -2396,7 +2396,7 @@ class _PlanScreenState extends State<PlanScreen> {
                                                     title: Text(
                                                       FlumeaLocalizations.of(context).text(category),
                                                       textAlign: TextAlign.right,
-                                                      style: const TextStyle(
+                                                      style: TextStyle(
                                                         color: navy,
                                                         fontSize: 14,
                                                         fontWeight: FontWeight.w700,
