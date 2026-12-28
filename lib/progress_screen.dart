@@ -1417,17 +1417,29 @@ class _ProgressScreenState extends State<ProgressScreen> {
                       style: TextStyle(color: _secondaryText, fontSize: 11.7),
                     ),
                   )
-                : Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: List.generate(count, (index) {
-                      final value = values[index].clamp(0.0, 1.0).toDouble();
-                      final habitName = _localizedHabitDisplayName(names[index]);
-                      final barColor = _habitColorFor(habitName);
-                      final habitEmoji = _habitEmojiFor(habitName);
-                      return Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 5),
-                          child: Column(
+                : LayoutBuilder(
+                    builder: (context, viewport) {
+                      final isPhone = MediaQuery.sizeOf(context).width < 600;
+                      final itemWidth = isPhone ? 112.0 : 100.0;
+                      final chartWidth = (count * itemWidth)
+                          .clamp(viewport.maxWidth, 100000.0).toDouble();
+                      return SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        physics: const BouncingScrollPhysics(),
+                        child: SizedBox(
+                          width: chartWidth,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: List.generate(count, (index) {
+                              final value = values[index].clamp(0.0, 1.0).toDouble();
+                              final habitName = _localizedHabitDisplayName(names[index]);
+                              final barColor = _habitColorFor(habitName);
+                              final habitEmoji = _habitEmojiFor(habitName);
+                              return SizedBox(
+                                width: itemWidth,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                                  child: Column(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
                               Text(
@@ -1443,7 +1455,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                 child: Align(
                                   alignment: Alignment.bottomCenter,
                                   child: Container(
-                                    width: 44,
+                                    width: isPhone ? 52 : 44,
                                     height: 175 * value,
                                     decoration: BoxDecoration(
                                       color: barColor.withValues(alpha: 0.10),
@@ -1481,7 +1493,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                 ),
                                 child: Text(
                                   habitEmoji,
-                                  style: const TextStyle(fontSize: 18.9),
+                                  style: TextStyle(fontSize: isPhone ? 21 : 18.9),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -1493,14 +1505,18 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: _secondaryText,
-                                  fontSize: 9.9,
+                                  fontSize: isPhone ? 11.5 : 9.9,
                                 ),
                               ),
                             ],
+                                  ),
+                                ),
+                              );
+                            }),
                           ),
                         ),
                       );
-                    }),
+                    },
                   ),
           ),
         ],
