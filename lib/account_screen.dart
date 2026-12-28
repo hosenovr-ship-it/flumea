@@ -1023,7 +1023,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         'FLUMEA',
                         textAlign: TextAlign.left,
                         style: TextStyle(
-                          fontSize: MediaQuery.sizeOf(context).width < 600 ? 18 : 20,
+                          fontSize: MediaQuery.sizeOf(context).width < 600 ? 15 : 20,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 4.0,
                           color: isDark ? Colors.white : navy,
