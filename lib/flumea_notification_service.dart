@@ -28,6 +28,7 @@ class FlumeaNotificationService {
   Future<void>? _initializing;
   bool _initialized = false;
   bool _exactAlarmPermissionAsked = false;
+  bool _languageListenerAttached = false;
 
   String _tr(String key) {
     const translations = <String, Map<String, String>>{
@@ -136,9 +137,30 @@ class FlumeaNotificationService {
         ),
       );
       _initialized = true;
+      if (!_languageListenerAttached) {
+        FlumeaLanguageController.locale.addListener(_onAppLanguageChanged);
+        _languageListenerAttached = true;
+      }
     } catch (_) {
       // لا نوقف التطبيق إذا تعذر تشغيل الإشعارات.
     }
+  }
+
+  void _onAppLanguageChanged() {
+    // Notification text is stored when scheduled. Recreate habit reminders
+    // using the newly selected language so pending notifications match the UI.
+    () async {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await syncHabitReminders(
+          hasHabits: prefs.getBool('flumea_cached_has_habits') ?? false,
+          allHabitsCompleted:
+              prefs.getBool('flumea_cached_all_habits_completed') ?? false,
+        );
+      } catch (_) {
+        // A language switch must never interrupt the app.
+      }
+    }();
   }
 
   /// يعيد إنشاء التذكيرات المحفوظة بعد ظهور واجهة التطبيق.
@@ -466,9 +488,9 @@ class FlumeaNotificationService {
 
   static const int _habitReminderIdStart = 730061;
   static const List<TimeOfDay> _habitReminderTimes = <TimeOfDay>[
-    TimeOfDay(hour: 7, minute: 0),
-    TimeOfDay(hour: 11, minute: 0),
-    TimeOfDay(hour: 15, minute: 0),
+    TimeOfDay(hour: 9, minute: 0),
+    TimeOfDay(hour: 14, minute: 0),
+    TimeOfDay(hour: 20, minute: 0),
   ];
 
   /// يزامن تذكيرات العادات: إذا اكتملت كل العادات اليوم تبدأ التذكيرات غداً.
