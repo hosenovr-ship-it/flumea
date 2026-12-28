@@ -44,6 +44,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
   void initState() {
     super.initState();
     FlumeaNavigationController.dataVersion.addListener(_handleSharedDataChange);
+    FlumeaNavigationController.taskCompletion.addListener(_handleCompletionBroadcast);
+    FlumeaNavigationController.habitCompletion.addListener(_handleCompletionBroadcast);
     _loadProgress();
   }
 
@@ -53,9 +55,17 @@ class _ProgressScreenState extends State<ProgressScreen> {
     _loadProgress();
   }
 
+  void _handleCompletionBroadcast() {
+    // React to the optimistic completion event itself, not only to the later
+    // database-mutation notification, so the progress tab stays in sync.
+    _loadProgress();
+  }
+
   @override
   void dispose() {
     FlumeaNavigationController.dataVersion.removeListener(_handleSharedDataChange);
+    FlumeaNavigationController.taskCompletion.removeListener(_handleCompletionBroadcast);
+    FlumeaNavigationController.habitCompletion.removeListener(_handleCompletionBroadcast);
     super.dispose();
   }
 
@@ -2100,9 +2110,9 @@ class _TrendBarChart extends StatelessWidget {
     final secondary = isDark ? const Color(0xFFB8C5D4) : const Color(0xFF7B8798);
     final grid = isDark ? const Color(0xFF344252) : const Color(0xFFE8EEF4);
     final bar = barColor ?? (isDark ? const Color(0xFF60A5FA) : const Color(0xFF193B57));
-    final isLongPeriod = safeValues.length > 14;
+    final isLongPeriod = safeValues.length > 7;
     final axisFontSize = compact ? 7.5 : (isLongPeriod ? 8.0 : 9.0);
-    final labelFontSize = compact ? 7.5 : (isLongPeriod ? 7.0 : 9.0);
+    final labelFontSize = compact ? 8.5 : (isLongPeriod ? 9.0 : 9.5);
 
     return Column(
       children: [
@@ -2128,10 +2138,8 @@ class _TrendBarChart extends StatelessWidget {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, viewport) {
-                    final pointWidth = compact ? 13.0 : (isLongPeriod ? 17.0 : 24.0);
-                    final chartWidth = isLongPeriod
-                        ? (safeValues.length * pointWidth).clamp(viewport.maxWidth, 100000.0).toDouble()
-                        : viewport.maxWidth;
+                    final pointWidth = compact ? 20.0 : (isLongPeriod ? 30.0 : 30.0);
+                    final chartWidth = (safeValues.length * pointWidth).clamp(viewport.maxWidth, 100000.0).toDouble();
                     return SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: SizedBox(
