@@ -68,10 +68,15 @@ class _FlumeaTimePickerDialogState extends State<_FlumeaTimePickerDialog> {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    // Keep the light theme exactly as designed. In dark mode, use a brighter
+    // teal selection and stronger neutral surfaces for clear contrast.
     final surface = dark ? const Color(0xFF171D26) : const Color(0xFFF8FAF9);
     final text = dark ? const Color(0xFFF3F6FA) : ink;
-    final mutedDial = dark ? const Color(0xFF27343C) : dial;
-    final selectedFill = dark ? const Color(0xFF164F4A) : const Color(0xFF9CEFE1);
+    final mutedDial = dark ? const Color(0xFF303D49) : dial;
+    final selectedFill = dark ? const Color(0xFF168F83) : const Color(0xFF9CEFE1);
+    final selectedText = dark ? Colors.white : const Color(0xFF064E47);
+    final inactiveTimeBox = dark ? const Color(0xFF293542) : const Color(0xFFE1EBE9);
+    final outline = dark ? const Color(0xFF71808F) : const Color(0xFF7D8988);
     final width = MediaQuery.sizeOf(context).width;
     final dialSize = math.min(width - 88, 310.0);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
@@ -90,14 +95,14 @@ class _FlumeaTimePickerDialogState extends State<_FlumeaTimePickerDialog> {
             Align(alignment: AlignmentDirectional.centerEnd, child: Text(widget.title, style: TextStyle(color: text, fontSize: 18, fontWeight: FontWeight.w800))),
             const SizedBox(height: 22),
             Directionality(textDirection: TextDirection.ltr, child: Row(children: [
-              _timeBox(hour.toString(), !selectingMinute, selectedFill, text, () => setState(() => selectingMinute = false)),
+              _timeBox(hour.toString(), !selectingMinute, selectedFill, text, selectedText, inactiveTimeBox, () => setState(() => selectingMinute = false)),
               Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(':', style: TextStyle(color: text, fontSize: 38, fontWeight: FontWeight.w800))),
-              _timeBox(minute.toString().padLeft(2, '0'), selectingMinute, selectedFill, text, () => setState(() => selectingMinute = true)),
+              _timeBox(minute.toString().padLeft(2, '0'), selectingMinute, selectedFill, text, selectedText, inactiveTimeBox, () => setState(() => selectingMinute = true)),
               const SizedBox(width: 9),
-              Container(width: 54, height: 92, decoration: BoxDecoration(border: Border.all(color: dark ? Colors.white38 : const Color(0xFF7D8988)), borderRadius: BorderRadius.circular(15)), child: Column(children: [
-                Expanded(child: _periodButton(amLabel, !isPm, text, selectedFill, () => setState(() => isPm = false))),
-                Container(height: 1, color: dark ? Colors.white24 : const Color(0xFF7D8988)),
-                Expanded(child: _periodButton(pmLabel, isPm, text, selectedFill, () => setState(() => isPm = true))),
+              Container(width: 54, height: 92, decoration: BoxDecoration(border: Border.all(color: outline), borderRadius: BorderRadius.circular(15)), child: Column(children: [
+                Expanded(child: _periodButton(amLabel, !isPm, text, selectedFill, selectedText, () => setState(() => isPm = false))),
+                Container(height: 1, color: outline),
+                Expanded(child: _periodButton(pmLabel, isPm, text, selectedFill, selectedText, () => setState(() => isPm = true))),
               ])),
             ])),
             const SizedBox(height: 22),
@@ -119,9 +124,9 @@ class _FlumeaTimePickerDialogState extends State<_FlumeaTimePickerDialog> {
     );
   }
 
-  Widget _timeBox(String value, bool active, Color fill, Color text, VoidCallback onTap) => Expanded(child: GestureDetector(onTap: onTap, child: Container(height: 82, alignment: Alignment.center, decoration: BoxDecoration(color: active ? fill : (Theme.of(context).brightness == Brightness.dark ? const Color(0xFF242D38) : const Color(0xFFE1EBE9)), borderRadius: BorderRadius.circular(17)), child: Text(value, style: TextStyle(color: active ? const Color(0xFF064E47) : text, fontSize: 48, fontWeight: FontWeight.w800)))));
+  Widget _timeBox(String value, bool active, Color fill, Color text, Color selectedText, Color inactiveFill, VoidCallback onTap) => Expanded(child: GestureDetector(onTap: onTap, child: Container(height: 82, alignment: Alignment.center, decoration: BoxDecoration(color: active ? fill : inactiveFill, borderRadius: BorderRadius.circular(17)), child: Text(value, style: TextStyle(color: active ? selectedText : text, fontSize: 48, fontWeight: FontWeight.w800)))));
 
-  Widget _periodButton(String value, bool active, Color text, Color fill, VoidCallback onTap) => Expanded(child: InkWell(onTap: onTap, child: Container(alignment: Alignment.center, decoration: BoxDecoration(color: active ? fill : Colors.transparent, borderRadius: BorderRadius.circular(12)), child: Text(value, style: TextStyle(color: active ? const Color(0xFF064E47) : text, fontSize: 16, fontWeight: FontWeight.w800)))));
+  Widget _periodButton(String value, bool active, Color text, Color fill, Color selectedText, VoidCallback onTap) => Expanded(child: InkWell(onTap: onTap, child: Container(alignment: Alignment.center, decoration: BoxDecoration(color: active ? fill : Colors.transparent, borderRadius: BorderRadius.circular(12)), child: Text(value, style: TextStyle(color: active ? selectedText : text, fontSize: 16, fontWeight: FontWeight.w800)))));
 }
 
 class _ClockDialPainter extends CustomPainter {
