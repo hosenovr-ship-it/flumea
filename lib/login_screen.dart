@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'home_screen.dart';
+import 'flumea_shell.dart';
 import 'flumea_localizations.dart';
 import 'language_controller.dart';
 
@@ -320,7 +320,7 @@ class LoginScreen extends StatelessWidget {
                   _loginText(context, 'welcome'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 26,
+                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 23 : 26,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF102A4C),
                   ),
@@ -332,7 +332,7 @@ class LoginScreen extends StatelessWidget {
                   _loginText(context, 'choose_method'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 14 : 16,
                     color: Color(0xFF8A97AD),
                   ),
                 ),
@@ -370,7 +370,7 @@ class LoginScreen extends StatelessWidget {
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const HomeScreen(),
+                          builder: (context) => const FlumeaShell(),
                         ),
                       );
                     } on GoogleSignInException catch (error) {
@@ -582,7 +582,7 @@ class _EmailAuthScreenState extends State<EmailAuthScreen> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => const HomeScreen(),
+            builder: (context) => const FlumeaShell(),
           ),
         );
       } else {
@@ -607,7 +607,7 @@ class _EmailAuthScreenState extends State<EmailAuthScreen> {
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-              builder: (context) => const HomeScreen(),
+              builder: (context) => const FlumeaShell(),
             ),
           );
         }
