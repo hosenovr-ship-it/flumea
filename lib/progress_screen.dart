@@ -2367,9 +2367,11 @@ class _Legend extends StatelessWidget {
               textAlign: TextAlign.right,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11.7,
-                color: Color(0xFF102A4C),
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xFFE6EDF5)
+                    : const Color(0xFF102A4C),
                 fontWeight: FontWeight.w600,
               ),
             ),
