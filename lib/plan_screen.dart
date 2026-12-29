@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'flumea_time_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'bottom_navigation.dart';
@@ -1929,65 +1930,10 @@ class _PlanScreenState extends State<PlanScreen> {
   Future<TimeOfDay?> _showFlumeaTimePicker({
     required TimeOfDay initialTime,
   }) {
-    // نستخدم منتقي Flutter الأصلي مباشرةً داخل نفس الـ Navigator
-    // الخاص بنافذة إضافة المهمة. هذا يمنع ظهور طبقة التعتيم وحدها.
-    final baseTheme = Theme.of(context);
-
-    return showTimePicker(
-      context: context,
+    return showFlumeaTimePicker(
+      context,
       initialTime: initialTime,
-      useRootNavigator: true,
-      builder: (context, child) {
-        if (child == null) return const SizedBox.shrink();
-
-        final scheme = ColorScheme.fromSeed(
-          seedColor: const Color(0xFF2FB5A4),
-          brightness: baseTheme.brightness,
-        );
-
-        final isPhone = MediaQuery.sizeOf(context).width < 600;
-        return MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(isPhone ? 0.88 : 1.0),
-          ),
-          child: Theme(
-          data: baseTheme.copyWith(
-            colorScheme: scheme.copyWith(
-              primary: const Color(0xFF2FB5A4),
-              secondary: const Color(0xFF9CEFE1),
-              surface: _surface,
-              onSurface: navy,
-            ),
-            timePickerTheme: TimePickerThemeData(
-              backgroundColor: _surface,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(28),
-              ),
-              hourMinuteColor: const Color(0xFFE1EBE9),
-              hourMinuteTextColor: navy,
-              dayPeriodColor: const Color(0xFFD9EAFE),
-              dayPeriodTextColor: navy,
-              dialBackgroundColor: const Color(0xFFE1EBE9),
-              dialHandColor: const Color(0xFF2FB5A4),
-              dialTextColor: navy,
-              entryModeIconColor: navy,
-              helpTextStyle: TextStyle(
-                color: _subtle,
-                fontWeight: FontWeight.w700,
-              ),
-              dayPeriodBorderSide: BorderSide(color: _border),
-              hourMinuteShape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-            ),
-          ),
-          child: Directionality(
-            textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
-            child: child,
-          ),
-          ),
-        );
-      },
+      title: FlumeaLocalizations.of(context).text('time_required'),
     );
   }
 
