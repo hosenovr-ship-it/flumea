@@ -314,13 +314,13 @@ class LoginScreen extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                const SizedBox(height: 24),
+                SizedBox(height: MediaQuery.sizeOf(context).width < 600 ? 14 : 24),
 
                 Text(
                   _loginText(context, 'welcome'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 23 : 26,
+                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 20 : 26,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF102A4C),
                   ),
@@ -332,12 +332,12 @@ class LoginScreen extends StatelessWidget {
                   _loginText(context, 'choose_method'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 14 : 16,
+                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 12.5 : 16,
                     color: Color(0xFF8A97AD),
                   ),
                 ),
 
-                const SizedBox(height: 26),
+                SizedBox(height: MediaQuery.sizeOf(context).width < 600 ? 20 : 26),
 
                 // Google
                 _loginButton(
@@ -419,7 +419,7 @@ class LoginScreen extends StatelessWidget {
                       child: Text(
                         _loginText(context, 'or'),
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: MediaQuery.sizeOf(context).width < 600 ? 14 : 16,
                           color: Color(0xFF8A97AD),
                           fontWeight: FontWeight.w600,
                         ),
@@ -454,19 +454,19 @@ class LoginScreen extends StatelessWidget {
                   },
                 ),
 
-                const SizedBox(height: 22),
+                SizedBox(height: MediaQuery.sizeOf(context).width < 600 ? 16 : 22),
 
                 Text(
                   _loginText(context, 'terms'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: MediaQuery.sizeOf(context).width < 600 ? 11 : 13,
                     color: Color(0xFF8A97AD),
-                    height: 1.6,
+                    height: 1.5,
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: MediaQuery.sizeOf(context).width < 600 ? 14 : 20),
                       ],
                     ),
                   ),
