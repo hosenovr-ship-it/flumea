@@ -1033,20 +1033,23 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                 children: [
                   Container(width: 42, height: 4, decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(20))),
                   const SizedBox(height: 18),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(FlumeaLocalizations.of(sheetContext).text('choose_meal'), style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: Theme.of(sheetContext).colorScheme.onSurface)),
-                            const SizedBox(height: 4),
-                            Text(FlumeaLocalizations.of(sheetContext).text('add_meal_food'), style: TextStyle(fontSize: 13, color: Theme.of(sheetContext).colorScheme.onSurface.withValues(alpha: .58))),
-                          ],
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Row(
+                      children: [
+                        IconButton(onPressed: () => Navigator.pop(sheetContext), icon: const Icon(Icons.close_rounded)),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(FlumeaLocalizations.of(sheetContext).text('choose_meal'), textAlign: TextAlign.right, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: Theme.of(sheetContext).colorScheme.onSurface)),
+                              const SizedBox(height: 4),
+                              Text(FlumeaLocalizations.of(sheetContext).text('add_meal_food'), textAlign: TextAlign.right, style: TextStyle(fontSize: 13, color: Theme.of(sheetContext).colorScheme.onSurface.withValues(alpha: .58))),
+                            ],
+                          ),
                         ),
-                      ),
-                      IconButton(onPressed: () => Navigator.pop(sheetContext), icon: const Icon(Icons.close_rounded)),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 14),
                   ...meals.map((meal) {
@@ -1065,21 +1068,22 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
                             decoration: BoxDecoration(borderRadius: BorderRadius.circular(17), border: Border.all(color: meal.iconColor.withValues(alpha: .16))),
-                            child: Row(
+                            child: Directionality(
+                              textDirection: TextDirection.ltr,
+                              child: Row(
                               children: [
-                                Icon(Icons.chevron_left_rounded, color: Theme.of(sheetContext).colorScheme.onSurface.withValues(alpha: .65)),
+                                Icon(Icons.chevron_left_rounded, color: const Color(0xFF263247).withValues(alpha: .70)),
                                 const Spacer(),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text(labels[meal.title] ?? FlumeaLocalizations.of(sheetContext).text(meal.title), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Theme.of(sheetContext).colorScheme.onSurface)),
-                                    const SizedBox(height: 3),
-                                    Text(meal.title == 'الفطور' ? 'صباحاً' : meal.title == 'الغداء' ? 'ظهراً' : meal.title == 'وجبة خفيفة' ? 'بين الوجبات' : 'مساءً', style: TextStyle(fontSize: 11, color: Theme.of(sheetContext).colorScheme.onSurface.withValues(alpha: .58))),
+                                    Text(labels[meal.title] ?? FlumeaLocalizations.of(sheetContext).text(meal.title), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF263247))),
                                   ],
                                 ),
                                 const SizedBox(width: 12),
                                 Icon(meal.icon, color: meal.iconColor, size: 24),
                               ],
+                            ),
                             ),
                           ),
                         ),
