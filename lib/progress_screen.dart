@@ -1419,7 +1419,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           ),
           const SizedBox(height: 16),
           SizedBox(
-            height: 265,
+            height: MediaQuery.sizeOf(context).width < 600 ? 232 : 265,
             child: count == 0
                 ? Center(
                     child: Text(
@@ -1430,7 +1430,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 : LayoutBuilder(
                     builder: (context, viewport) {
                       final isPhone = MediaQuery.sizeOf(context).width < 600;
-                      final itemWidth = isPhone ? 112.0 : 100.0;
+                      final itemWidth = isPhone ? 88.0 : 100.0;
                       final chartWidth = (count * itemWidth)
                           .clamp(viewport.maxWidth, 100000.0).toDouble();
                       return SingleChildScrollView(
@@ -1465,8 +1465,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                 child: Align(
                                   alignment: Alignment.bottomCenter,
                                   child: Container(
-                                    width: isPhone ? 52 : 44,
-                                    height: 175 * value,
+                                    width: isPhone ? 38 : 44,
+                                    height: (isPhone ? 142 : 175) * value,
                                     decoration: BoxDecoration(
                                       color: barColor.withValues(alpha: 0.10),
                                       borderRadius: BorderRadius.circular(14),
@@ -1475,7 +1475,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                     alignment: Alignment.bottomCenter,
                                     child: Container(
                                       width: double.infinity,
-                                      height: 175 * value,
+                                      height: (isPhone ? 142 : 175) * value,
                                       decoration: BoxDecoration(
                                         gradient: LinearGradient(
                                           begin: Alignment.topCenter,
@@ -1495,15 +1495,15 @@ class _ProgressScreenState extends State<ProgressScreen> {
                               ),
                               const SizedBox(height: 10),
                               Container(
-                                width: 40,
-                                height: 40,
+                                width: isPhone ? 32 : 40,
+                                height: isPhone ? 32 : 40,
                                 decoration: BoxDecoration(
                                   color: barColor.withValues(alpha: 0.10),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Text(
                                   habitEmoji,
-                                  style: TextStyle(fontSize: isPhone ? 21 : 18.9),
+                                  style: TextStyle(fontSize: isPhone ? 17 : 18.9),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -1515,7 +1515,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: _secondaryText,
-                                  fontSize: isPhone ? 11.5 : 9.9,
+                                  fontSize: isPhone ? 10 : 9.9,
                                 ),
                               ),
                             ],
