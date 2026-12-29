@@ -1941,7 +1941,7 @@ class _PlanScreenState extends State<PlanScreen> {
         if (child == null) return const SizedBox.shrink();
 
         final scheme = ColorScheme.fromSeed(
-          seedColor: blue,
+          seedColor: const Color(0xFF2FB5A4),
           brightness: baseTheme.brightness,
         );
 
@@ -1953,8 +1953,8 @@ class _PlanScreenState extends State<PlanScreen> {
           child: Theme(
           data: baseTheme.copyWith(
             colorScheme: scheme.copyWith(
-              primary: blue,
-              secondary: cyan,
+              primary: const Color(0xFF2FB5A4),
+              secondary: const Color(0xFF9CEFE1),
               surface: _surface,
               onSurface: navy,
             ),
@@ -1963,16 +1963,14 @@ class _PlanScreenState extends State<PlanScreen> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(28),
               ),
-              hourMinuteColor: _taskAdd,
+              hourMinuteColor: const Color(0xFFE1EBE9),
               hourMinuteTextColor: navy,
-              dayPeriodColor: cyan.withValues(
-                alpha: _isDark ? 0.18 : 0.12,
-              ),
+              dayPeriodColor: const Color(0xFFD9EAFE),
               dayPeriodTextColor: navy,
-              dialBackgroundColor: _soft,
-              dialHandColor: blue,
+              dialBackgroundColor: const Color(0xFFE1EBE9),
+              dialHandColor: const Color(0xFF2FB5A4),
               dialTextColor: navy,
-              entryModeIconColor: blue,
+              entryModeIconColor: navy,
               helpTextStyle: TextStyle(
                 color: _subtle,
                 fontWeight: FontWeight.w700,
@@ -2383,27 +2381,70 @@ class _PlanScreenState extends State<PlanScreen> {
                                               ),
                                             ),
                                             const SizedBox(height: 6),
-                                            Flexible(
-                                              child: ListView.builder(
-                                                shrinkWrap: true,
+                                            const SizedBox(height: 12),
+                                            SizedBox(
+                                              height: 310,
+                                              child: GridView.builder(
+                                                physics: const BouncingScrollPhysics(),
                                                 itemCount: categories.length,
+                                                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                                  crossAxisCount: 2,
+                                                  mainAxisSpacing: 12,
+                                                  crossAxisSpacing: 12,
+                                                  childAspectRatio: 2.45,
+                                                ),
                                                 itemBuilder: (context, index) {
                                                   final category = categories[index];
-                                                  return ListTile(
-                                                    dense: true,
-                                                    visualDensity: const VisualDensity(vertical: -2),
-                                                    contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                                                    title: Text(
-                                                      FlumeaLocalizations.of(context).text(category),
-                                                      textAlign: TextAlign.right,
-                                                      style: TextStyle(
-                                                        color: navy,
-                                                        fontSize: 14,
-                                                        fontWeight: FontWeight.w700,
+                                                  const categoryIcons = <String, IconData>{
+                                                    'دراسة': Icons.school_rounded,
+                                                    'صحة': Icons.favorite_rounded,
+                                                    'رياضة': Icons.directions_bike_rounded,
+                                                    'إنتاجية': Icons.bolt_rounded,
+                                                    'تطوير الذات': Icons.spa_rounded,
+                                                    'شخصي': Icons.person_rounded,
+                                                    'مراجعة': Icons.fact_check_rounded,
+                                                    'عام': Icons.folder_special_rounded,
+                                                  };
+                                                  const categoryColors = <String, Color>{
+                                                    'دراسة': Color(0xFF6466D9),
+                                                    'صحة': Color(0xFF2FB58C),
+                                                    'رياضة': Color(0xFFE28A62),
+                                                    'إنتاجية': Color(0xFF9B63D5),
+                                                    'تطوير الذات': Color(0xFFD5A83D),
+                                                    'شخصي': Color(0xFFE47C8C),
+                                                    'مراجعة': Color(0xFF45A9B5),
+                                                    'عام': Color(0xFF8493A5),
+                                                  };
+                                                  final color = categoryColors[category]!;
+                                                  return Material(
+                                                    color: color.withValues(alpha: .10),
+                                                    borderRadius: BorderRadius.circular(15),
+                                                    child: InkWell(
+                                                      borderRadius: BorderRadius.circular(15),
+                                                      onTap: () => Navigator.of(sheetContext).pop(category),
+                                                      child: Container(
+                                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                                                        decoration: BoxDecoration(
+                                                          border: Border.all(color: color.withValues(alpha: .28), width: 1.2),
+                                                          borderRadius: BorderRadius.circular(15),
+                                                        ),
+                                                        child: Row(
+                                                          children: [
+                                                            Icon(categoryIcons[category], color: color, size: 21),
+                                                            const SizedBox(width: 7),
+                                                            Expanded(
+                                                              child: Text(
+                                                                FlumeaLocalizations.of(context).text(category),
+                                                                maxLines: 1,
+                                                                overflow: TextOverflow.ellipsis,
+                                                                textAlign: TextAlign.center,
+                                                                style: TextStyle(color: navy, fontSize: 13, fontWeight: FontWeight.w800),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
                                                       ),
                                                     ),
-                                                    leading: const Icon(Icons.local_offer_outlined, color: blue, size: 19),
-                                                    onTap: () => Navigator.of(sheetContext).pop(category),
                                                   );
                                                 },
                                               ),
