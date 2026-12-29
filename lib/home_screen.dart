@@ -510,16 +510,18 @@ class _HomeScreenState extends State<HomeScreen> {
     final screenWidth = MediaQuery.sizeOf(context).width;
     final homeTextScale = screenWidth < 600 ? 0.82 : 1.0;
 
-    return MediaQuery(
-      data: MediaQuery.of(context).copyWith(
-        textScaler: TextScaler.linear(homeTextScale),
-      ),
-      child: Directionality(
-        textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
-        child: Scaffold(
+    return Directionality(
+      textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
+      child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        body: SafeArea(
-          child: _loading
+        body: MediaQuery(
+          // Scale only the Home page content. The shared bottom navigation
+          // must keep the same text size as Plan, Progress, and Account.
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(homeTextScale),
+          ),
+          child: SafeArea(
+            child: _loading
               ? const Center(
                   child: CircularProgressIndicator(color: teal),
                 )
@@ -545,9 +547,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ),
+          ),
         ),
-          bottomNavigationBar: const FlumeaBottomNavigation(selectedIndex: 0),
-        ),
+        bottomNavigationBar: const FlumeaBottomNavigation(selectedIndex: 0),
       ),
     );
   }
