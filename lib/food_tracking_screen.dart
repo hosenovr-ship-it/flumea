@@ -385,38 +385,50 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        // AppBar is owned by Scaffold, so the food title and back button stay
-        // pinned even while the content below it scrolls.
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          surfaceTintColor: Colors.transparent,
-          elevation: 0,
-          centerTitle: true,
-          toolbarHeight: kToolbarHeight,
-          leading: BackButton(
-            color: foreground,
-            onPressed: () => Navigator.pop(context),
-          ),
-          title: Text(
-            FlumeaLocalizations.of(context).text('food_logging'),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: foreground,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
+        // A dedicated, non-scrollable header sits above the scroll view.
+        // Keeping it in the Scaffold body (rather than the scroll content)
+        // guarantees that the title and back arrow never move.
         body: SafeArea(
-          top: false,
-          child: _loading
-              ? const Center(
-                  child: CircularProgressIndicator(color: green),
-                )
-              : Stack(
+          child: Column(
+            children: [
+              SizedBox(
+                height: 56,
+                width: double.infinity,
+                child: Stack(
+                  alignment: Alignment.center,
                   children: [
-                    SingleChildScrollView(
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 56),
+                      child: Text(
+                        FlumeaLocalizations.of(context).text('food_logging'),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: foreground,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    PositionedDirectional(
+                      start: 4,
+                      child: BackButton(
+                        color: foreground,
+                        onPressed: () => Navigator.pop(context),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: _loading
+                    ? const Center(
+                        child: CircularProgressIndicator(color: green),
+                      )
+                    : Stack(
+                        children: [
+                          SingleChildScrollView(
                       padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
                       child: Column(
                         children: [
@@ -458,21 +470,24 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
                         ],
                       ),
                     ),
-                    if (_saving)
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: Container(
-                            color: Colors.black.withValues(alpha: .04),
-                            alignment: Alignment.topCenter,
-                            child: const Padding(
-                              padding: EdgeInsets.only(top: 8),
-                              child: LinearProgressIndicator(color: green),
+                          if (_saving)
+                            Positioned.fill(
+                              child: IgnorePointer(
+                                child: Container(
+                                  color: Colors.black.withValues(alpha: .04),
+                                  alignment: Alignment.topCenter,
+                                  child: const Padding(
+                                    padding: EdgeInsets.only(top: 8),
+                                    child: LinearProgressIndicator(color: green),
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
+                        ],
                       ),
-                  ],
-                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
