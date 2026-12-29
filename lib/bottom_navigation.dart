@@ -42,10 +42,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
           decoration: BoxDecoration(
             color: navigationBackground,
             border: Border(
-              top: BorderSide(
-                color: topBorderColor,
-                width: 1,
-              ),
+              top: BorderSide(color: topBorderColor, width: 1),
             ),
           ),
           child: Row(
@@ -57,6 +54,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
                   label: strings.text('home'),
                   selected: selectedIndex == 0,
                   color: turquoise,
+                  isPhone: isPhone,
                   onTap: () => _navigate(context, 0),
                 ),
               ),
@@ -67,6 +65,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
                   label: strings.text('plan'),
                   selected: selectedIndex == 1,
                   color: turquoise,
+                  isPhone: isPhone,
                   onTap: () => _navigate(context, 1),
                 ),
               ),
@@ -77,6 +76,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
                   label: strings.text('progress'),
                   selected: selectedIndex == 2,
                   color: turquoise,
+                  isPhone: isPhone,
                   onTap: () => _navigate(context, 2),
                 ),
               ),
@@ -87,6 +87,7 @@ class FlumeaBottomNavigation extends StatelessWidget {
                   label: strings.text('account'),
                   selected: selectedIndex == 3,
                   color: turquoise,
+                  isPhone: isPhone,
                   onTap: () => _navigate(context, 3),
                 ),
               ),
@@ -104,6 +105,7 @@ class _NavItem extends StatelessWidget {
   final String label;
   final bool selected;
   final Color color;
+  final bool isPhone;
   final VoidCallback onTap;
 
   const _NavItem({
@@ -112,21 +114,60 @@ class _NavItem extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.color,
+    required this.isPhone,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (isPhone) {
+      // Fixed quarter-width slot: selection never changes the item's size.
+      return SizedBox.expand(
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 6),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: selected
+                    ? color.withValues(alpha: 0.12)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(selected ? activeIcon : icon, size: 22, color: color),
+                  const SizedBox(height: 3),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                      color: color,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    // Keep the existing tablet appearance unchanged.
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(18),
       child: Center(
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          padding: EdgeInsets.symmetric(
-            horizontal: MediaQuery.sizeOf(context).width < 600 ? 10 : 18,
-            vertical: MediaQuery.sizeOf(context).width < 600 ? 6 : 7,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
           decoration: BoxDecoration(
             color: selected
                 ? color.withValues(alpha: 0.12)
@@ -136,18 +177,13 @@ class _NavItem extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                selected ? activeIcon : icon,
-                size: MediaQuery.sizeOf(context).width < 600 ? 22 : 24,
-                color: color,
-              ),
-              SizedBox(height: MediaQuery.sizeOf(context).width < 600 ? 3 : 4),
+              Icon(selected ? activeIcon : icon, size: 24, color: color),
+              const SizedBox(height: 4),
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: MediaQuery.sizeOf(context).width < 600 ? 10 : 11,
-                  fontWeight:
-                      selected ? FontWeight.w700 : FontWeight.w500,
+                  fontSize: 11,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   color: color,
                 ),
               ),
