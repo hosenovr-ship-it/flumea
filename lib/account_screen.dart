@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'flumea_time_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -2827,10 +2828,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             : meal == 'lunch'
                 ? _lunchTime
                 : _dinnerTime;
-    final selected = await showTimePicker(
-      context: context,
+    final selected = await showFlumeaTimePicker(
+      context,
       initialTime: current ?? const TimeOfDay(hour: 8, minute: 0),
-      helpText: _t('حدد وقت تذكير الوجبة'),
+      title: _t('حدد وقت تذكير الوجبة'),
       cancelText: _t('cancel'),
       confirmText: _t('حفظ الوقت'),
     );
@@ -2858,10 +2859,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         context, _t('يمكنك إضافة 10 أوقات للوجبة الخفيفة كحد أقصى'));
       return;
     }
-    final selected = await showTimePicker(
-      context: context,
+    final selected = await showFlumeaTimePicker(
+      context,
       initialTime: const TimeOfDay(hour: 16, minute: 0),
-      helpText: _t('أضف وقت الوجبة الخفيفة'),
+      title: _t('أضف وقت الوجبة الخفيفة'),
       cancelText: _t('cancel'),
       confirmText: _t('إضافة الوقت'),
     );
@@ -2915,10 +2916,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final initial = index != null && index < _waterTimes.length
         ? _waterTimes[index]
         : _waterTime;
-    final selected = await showTimePicker(
-      context: context,
+    final selected = await showFlumeaTimePicker(
+      context,
       initialTime: initial,
-      helpText: index == null ? _t('أضف وقت تذكير شرب الماء') : _t('عدّل وقت التذكير'),
+      title: index == null ? _t('أضف وقت تذكير شرب الماء') : _t('عدّل وقت التذكير'),
       cancelText: _t('cancel'),
       confirmText: _t('حفظ الوقت'),
     );
