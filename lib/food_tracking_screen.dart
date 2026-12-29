@@ -9,6 +9,10 @@ import 'language_controller.dart';
 String _foodText(BuildContext context, String key) {
   final language = Localizations.localeOf(context).languageCode;
   const values = <String, List<String>>{
+    'breakfast': ['الفطور', 'Breakfast', 'Desayuno', 'Petit-déjeuner', 'Frühstück', 'Kahvaltı', 'Pequeno-almoço', '早餐', 'नाश्ता', '朝食', 'Завтрак'],
+    'lunch': ['الغداء', 'Lunch', 'Almuerzo', 'Déjeuner', 'Mittagessen', 'Öğle yemeği', 'Almoço', '午餐', 'दोपहर का भोजन', '昼食', 'Обед'],
+    'snack': ['وجبة خفيفة', 'Snack', 'Merienda', 'Collation', 'Snack', 'Atıştırmalık', 'Lanche', '加餐', 'हल्का नाश्ता', '軽食', 'Перекус'],
+    'dinner': ['العشاء', 'Dinner', 'Cena', 'Dîner', 'Abendessen', 'Akşam yemeği', 'Jantar', '晚餐', 'रात का खाना', '夕食', 'Ужин'],
     'example': ['مثال', 'Example', 'Ejemplo', 'Exemple', 'Beispiel', 'Örnek', 'Exemplo', '示例', 'उदाहरण', '例', 'Пример'],
     'gram': ['جم', 'g', 'g', 'g', 'g', 'g', 'g', '克', 'ग्राम', 'g', 'г'],
     'of': ['من', 'of', 'de', 'sur', 'von', ' / ', 'de', ' / ', 'में से', ' / ', 'из'],
@@ -1001,47 +1005,87 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
   void _showMealPicker() {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
-      builder: (context) {
+      builder: (sheetContext) {
+        final labels = <String, String>{
+          'الفطور': _foodText(sheetContext, 'breakfast'),
+          'الغداء': _foodText(sheetContext, 'lunch'),
+          'وجبة خفيفة': _foodText(sheetContext, 'snack'),
+          'العشاء': _foodText(sheetContext, 'dinner'),
+        };
+        final colors = <String, Color>{
+          'الفطور': const Color(0xFFFFF4D9),
+          'الغداء': const Color(0xFFEAF3FF),
+          'وجبة خفيفة': const Color(0xFFFFECEF),
+          'العشاء': const Color(0xFFEDEFFF),
+        };
         return Directionality(
-          textDirection: (FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr),
+          textDirection: FlumeaLanguageController.isRtl ? TextDirection.rtl : TextDirection.ltr,
           child: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(22),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      FlumeaLocalizations.of(context).text('choose_meal'),
-                      textAlign: TextAlign.right,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                  ),
+                  Container(width: 42, height: 4, decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(20))),
                   const SizedBox(height: 18),
-                  ...meals.map(
-                    (meal) => ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: Icon(meal.icon, color: meal.iconColor),
-                      title: Text(
-                        FlumeaLocalizations.of(context).text(meal.title),
-                        textAlign: TextAlign.right,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(FlumeaLocalizations.of(sheetContext).text('choose_meal'), style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: Theme.of(sheetContext).colorScheme.onSurface)),
+                            const SizedBox(height: 4),
+                            Text(FlumeaLocalizations.of(sheetContext).text('add_meal_food'), style: TextStyle(fontSize: 13, color: Theme.of(sheetContext).colorScheme.onSurface.withValues(alpha: .58))),
+                          ],
+                        ),
                       ),
-                      trailing: const Icon(Icons.chevron_left),
-                      onTap: () {
-                        Navigator.pop(context);
-                        openAddFood(meal);
-                      },
-                    ),
+                      IconButton(onPressed: () => Navigator.pop(sheetContext), icon: const Icon(Icons.close_rounded)),
+                    ],
                   ),
+                  const SizedBox(height: 14),
+                  ...meals.map((meal) {
+                    final color = colors[meal.title] ?? const Color(0xFFEDEFFF);
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Material(
+                        color: color,
+                        borderRadius: BorderRadius.circular(17),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(17),
+                          onTap: () {
+                            Navigator.pop(sheetContext);
+                            openAddFood(meal);
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
+                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(17), border: Border.all(color: meal.iconColor.withValues(alpha: .16))),
+                            child: Row(
+                              children: [
+                                Icon(Icons.chevron_left_rounded, color: Theme.of(sheetContext).colorScheme.onSurface.withValues(alpha: .65)),
+                                const Spacer(),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(labels[meal.title] ?? FlumeaLocalizations.of(sheetContext).text(meal.title), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Theme.of(sheetContext).colorScheme.onSurface)),
+                                    const SizedBox(height: 3),
+                                    Text(meal.title == 'الفطور' ? 'صباحاً' : meal.title == 'الغداء' ? 'ظهراً' : meal.title == 'وجبة خفيفة' ? 'بين الوجبات' : 'مساءً', style: TextStyle(fontSize: 11, color: Theme.of(sheetContext).colorScheme.onSurface.withValues(alpha: .58))),
+                                  ],
+                                ),
+                                const SizedBox(width: 12),
+                                Icon(meal.icon, color: meal.iconColor, size: 24),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
                 ],
               ),
             ),
@@ -1050,6 +1094,7 @@ class _FoodTrackingScreenState extends State<FoodTrackingScreen> {
       },
     );
   }
+
 }
 
 class AddCustomFoodScreen extends StatefulWidget {
