@@ -1548,11 +1548,13 @@ class _PlanScreenState extends State<PlanScreen> {
         ),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GestureDetector(
-            onTap: () => _toggleTask(index),
-            child: Container(
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: GestureDetector(
+              onTap: () => _toggleTask(index),
+              child: Container(
               width: 28,
               height: 28,
               decoration: BoxDecoration(
@@ -1572,6 +1574,7 @@ class _PlanScreenState extends State<PlanScreen> {
                           : 20,
                     )
                   : null,
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -1608,9 +1611,9 @@ class _PlanScreenState extends State<PlanScreen> {
                   const SizedBox(height: 7),
                   Row(
                     mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: FlumeaLanguageController.isRtl
-                        ? MainAxisAlignment.end
-                        : MainAxisAlignment.start,
+                    // Keep category and time under the task title, aligned
+                    // to the same leading edge (right in RTL, left in LTR).
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -1661,7 +1664,10 @@ class _PlanScreenState extends State<PlanScreen> {
             ),
           ),
           const SizedBox(width: 8),
-          _buildTaskMenu(index),
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: _buildTaskMenu(index),
+          ),
         ],
       ),
     );
