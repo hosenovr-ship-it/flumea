@@ -1519,13 +1519,9 @@ class _PlanScreenState extends State<PlanScreen> {
     Map<String, dynamic> task,
     int index,
   ) {
-    final bool completed =
-        _safeBool(
-      task['completed'],
-    );
+    final bool completed = _safeBool(task['completed']);
 
-    final String title =
-        _safeString(
+    final String title = _safeString(
       task['title'],
       fallback: FlumeaLocalizations.of(context).text('مهمة جديدة'),
     );
@@ -1538,16 +1534,8 @@ class _PlanScreenState extends State<PlanScreen> {
       _safeString(task['tag'], fallback: 'عام'),
     );
 
-    final String emoji =
-        _safeString(
-      task['emoji'],
-      fallback: '📝',
-    );
-
-    final Color color =
-        _safeColor(
-      task['color'],
-    );
+    final String emoji = _safeString(task['emoji'], fallback: '📝');
+    final Color color = _safeColor(task['color']);
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
@@ -1560,138 +1548,110 @@ class _PlanScreenState extends State<PlanScreen> {
         ),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           GestureDetector(
-            onTap: () {
-              _toggleTask(index);
-            },
+            onTap: () => _toggleTask(index),
             child: Container(
               width: 28,
               height: 28,
-              decoration:
-                  BoxDecoration(
-                color: completed
-                    ? blue
-                    : _softButton,
-                borderRadius:
-                    BorderRadius.circular(
-                  6,
-                ),
+              decoration: BoxDecoration(
+                color: completed ? blue : _softButton,
+                borderRadius: BorderRadius.circular(6),
                 border: Border.all(
-                  color: completed
-                      ? blue
-                      : _unselectedControlBorder,
+                  color: completed ? blue : _unselectedControlBorder,
                   width: 2,
                 ),
               ),
               child: completed
                   ? Icon(
                       Icons.check,
-                      color:
-                          Colors.white,
-                      size: MediaQuery.sizeOf(context).width < 600 ? 20 * 0.90 : 20,
+                      color: Colors.white,
+                      size: MediaQuery.sizeOf(context).width < 600
+                          ? 20 * 0.90
+                          : 20,
                     )
                   : null,
             ),
           ),
-
-          SizedBox(
-            width: 12,
-          ),
-
+          const SizedBox(width: 12),
           Expanded(
             child: GestureDetector(
-              onTap: () {
-                _toggleTask(index);
-              },
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _toggleTask(index),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: FlumeaLanguageController.isRtl
                     ? CrossAxisAlignment.end
                     : CrossAxisAlignment.start,
                 children: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      title,
+                      textAlign: FlumeaLanguageController.isRtl
+                          ? TextAlign.right
+                          : TextAlign.left,
+                      softWrap: true,
+                      style: TextStyle(
+                        fontSize: 13.2,
+                        fontWeight: FontWeight.w800,
+                        color: completed
+                            ? const Color(0xFF9AA4AE)
+                            : navy,
+                        decoration: completed
+                            ? TextDecoration.lineThrough
+                            : TextDecoration.none,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 7),
                   Row(
+                    mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: FlumeaLanguageController.isRtl
                         ? MainAxisAlignment.end
                         : MainAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Text(
-                          title,
-                          textAlign: FlumeaLanguageController.isRtl
-                              ? TextAlign.right
-                              : TextAlign.left,
-                          maxLines: 1,
-                          overflow:
-                              TextOverflow.ellipsis,
-                          style:
-                              TextStyle(
-                            fontSize: 13.2,
-                            fontWeight:
-                                FontWeight.w800,
-                            color: completed
-                                ? const Color(
-                                    0xFF9AA4AE,
-                                  )
-                                : navy,
-                            decoration:
-                                completed
-                                    ? TextDecoration
-                                        .lineThrough
-                                    : TextDecoration
-                                        .none,
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(
-                        width: 8,
-                      ),
-
                       Container(
-                        padding:
-                            EdgeInsets
-                                .symmetric(
+                        padding: const EdgeInsets.symmetric(
                           horizontal: 9,
                           vertical: 5,
                         ),
-                        decoration:
-                            BoxDecoration(
-                          color:
-                              color.withValues(
-                            alpha: 0.10,
-                          ),
-                          borderRadius:
-                              BorderRadius
-                                  .circular(
-                            18,
-                          ),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(18),
                         ),
                         child: Row(
-                          mainAxisSize:
-                              MainAxisSize.min,
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
                               tag,
-                              style:
-                                  TextStyle(
+                              style: TextStyle(
                                 color: color,
                                 fontSize: 9.2,
-                                fontWeight:
-                                    FontWeight
-                                        .w800,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
-                            SizedBox(
-                              width: 7,
-                            ),
+                            const SizedBox(width: 7),
                             Text(
                               emoji,
-                              style:
-                                  TextStyle(
-                                fontSize: 9.8,
-                              ),
+                              style: const TextStyle(fontSize: 9.8),
                             ),
                           ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: Text(
+                          time,
+                          textAlign: FlumeaLanguageController.isRtl
+                              ? TextAlign.right
+                              : TextAlign.left,
+                          style: const TextStyle(
+                            fontSize: 11.7,
+                            color: Color(0xFF52647A),
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],
@@ -1700,32 +1660,7 @@ class _PlanScreenState extends State<PlanScreen> {
               ),
             ),
           ),
-
-          SizedBox(
-            width: 12,
-          ),
-
-          SizedBox(
-            width: 58,
-            child: Text(
-              time,
-              textAlign:
-                  TextAlign.left,
-              style:
-                  TextStyle(
-                fontSize: 11.7,
-                color:
-                    Color(0xFF52647A),
-                fontWeight:
-                    FontWeight.w600,
-              ),
-            ),
-          ),
-
-          SizedBox(
-            width: 5,
-          ),
-
+          const SizedBox(width: 8),
           _buildTaskMenu(index),
         ],
       ),
